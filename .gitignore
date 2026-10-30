@@ -11,12 +11,14 @@ _site/
 _temp/
 _freeze/
 /site_libs/
-/04-results_files/
+Article/*._files/
 docs/
 *.tex
 
 # Management
-deploy.sh
-adm/
-!adm/README.md
+Adm/
+!Adm/README.md
 /.quarto/
+.agents/
+
+**/*.quarto_ipynb

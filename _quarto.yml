@@ -1,5 +1,10 @@
+lang: en-US
+language:
+  crossref-ch-prefix: "Section"
+  crossref-sec-prefix: "Section"
 project: # https://quarto.org/docs/projects/quarto-projects.html
   type: book # Specifies this project is a book format.
+  execute-dir: project
   # if change this key, maybe you have a problem with the structure output
   output-dir: docs # Directory where the rendered output files will be placed.
   # not change this key if you want to deploy in GitHub Pages
@@ -15,12 +20,13 @@ execute: # https://quarto.org/docs/computations/execution-options.html
   freeze: auto # Automatically manage code execution based on changes.
   warning: false # Prevent R code chunk warnings from appearing in the output.
 book: # https://quarto.org/docs/books/index.html
-  google-analytics: "G-2MWSHLX73Q" # replace with your Google Analytics tracking ID or remove this line
+  #google-analytics: "G-2MWSHLX73Q" # replace with your Google Analytics tracking ID or remove this line
   favicon: cover.jpg # edit or exclude this image/line
-  title: "ARTE" # edit your title
-  subtitle: "Article Reproducibility Template & Environment" # edit your subtitle
+  title: "Reproducible Article on How to Write Reproducible Articles" # edit your title
+  subtitle: "Operationalizing the ARTE Framework Through AI Agent Skill" # edit your subtitle
+  output-file: "ARTE" # edit your output file name
   author: "Pablo Rogers and Ricardo Limongi" # edit your name
-  date: 09/03/2025 # https://quarto.org/docs/reference/dates.html
+  date: today # https://quarto.org/docs/reference/dates.html
   date-format: long # Format for displaying the date (e.g., "August 8, 2024").
   doi: 10.17605/OSF.IO/NJDQ5 # put your DOI
   cover-image: cover.jpg # edit ou exclude this image
@@ -44,16 +50,16 @@ book: # https://quarto.org/docs/books/index.html
   
   chapters: # https://quarto.org/docs/books/book-structure.html
     - index.qmd # The main landing page of the book/website.
-    - 01-intro.qmd # Introduction chapter.
-    - 02-background.qmd # Background/Theory chapter.
-    - 03-methods.qmd # Methods chapter.
-    - 04-results.qmd # Results chapter.
-    - 05-conclusion.qmd # Conclusion chapter.
-    - references.qmd # References/Bibliography page.
+    - Article/01_intro.qmd # Introduction chapter.
+    - Article/02_background.qmd # Background/Theory chapter.
+    - Article/03_methods.qmd # Methods chapter.
+    - Article/04_results.qmd # Results chapter.
+    - Article/05_conclusion.qmd # Conclusion chapter.
+    - Article/references.qmd # References/Bibliography page.
 
-bibliography: references.bib # https://quarto.org/docs/authoring/citations.html
+bibliography: Article/references.bib # https://quarto.org/docs/authoring/citations.html
 # File containing the bibliographic references in BibTeX format.
-csl: apa7ed.csl # Citation Style Language file defining the citation format (APA 7th ed.).
+csl: Article/apa7ed.csl # Citation Style Language file defining the citation format (APA 7th ed.).
 # See others at https://www.zotero.org/styles
 
 format: # https://quarto.org/docs/reference/formats/html.html
@@ -86,9 +92,13 @@ format: # https://quarto.org/docs/reference/formats/html.html
       - textheight=8.25in # Height of the text block.
     toc: false # Disables the table of contents in the PDF output.
     colorlinks: true # Colors hyperlinks in the PDF instead of using boxes.
+    link-citations: true # Links citations in the PDF.
+    linkcolor: blue # Colors hyperlink links in the PDF.
+    citecolor: blue # Colors citation links in the PDF.
     fig-width: 5 # Default width (in inches) for figures in PDF output.
     fig-height: 5 # Default height (in inches) for figures in PDF output.
     fig-align: left # Default horizontal alignment for figures in PDF.
     keep-tex: false # Keeps the intermediate .tex file generated during PDF creation.
+    fig-pos: "H" # Keep figures strictly in-place below their respective headings
 
 editor: source # Sets the default editor mode to source (WYSIWYG) in RStudio.
