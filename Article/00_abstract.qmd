@@ -1,14 +1,10 @@
-This document is an executable deployment of **ARTE 2.0: Article Reproducibility Template & Environment**. It serves simultaneously as a self-exemplifying reproducible research article, an instructional protocol, and a deterministic environment for human researchers and AI agents.
+O presente documento constitui a versão executável do **ARTE 2.0: Article Reproducibility Template & Environment**. Esse compêndio atua simultaneamente como artigo científico autoexemplificador, protocolo instrucional e ambiente determinístico de pesquisa para pesquisadores humanos e agentes de inteligência artificial.
 
-The compendium is organized according to the **TIER Protocol 4.0**, ensuring strict separation between immutable raw data (`Data/`), modular analytical code (`Scripts/`), disposable outputs (`Output/`), and the dynamic narrative (`Article/`). It demonstrates polyglot computational reproducibility across **R** and **Python**, containerized execution via **Docker** and **Dev Containers**, and frictionless cloud deployment via **Quarto CLI** and **MyBinder**.
+A estrutura do projeto adota as diretrizes do **Protocolo TIER 4.0**, assegurando a segregação estrita entre dados brutos imutáveis (`Data/`), rotinas analíticas modulares (`Scripts/`), artefatos descartáveis (`Output/`) e o manuscrito dinâmico (`Article/`). Demonstra-se a interoperabilidade poliglota entre **R** e **Python**, a execução conteinerizada via **Docker** e **Dev Containers**, bem como a publicação simplificada em ambiente web por meio do **Quarto CLI** e do **MyBinder**.
 
-**Keywords:** Open Science, Computational Reproducibility, Quarto, TIER Protocol 4.0, R, Python, Docker, Dev Containers, Agentic AI, GitHub Pages.
+**Palavras-chave:** Ciência Aberta, Reprodutibilidade Computacional, Quarto, Protocolo TIER 4.0, R, Python, Docker, Dev Containers, Agentes de IA, GitHub Pages.
 
-::: {.content-visible unless-format="pdf"}
-{{< video https://youtu.be/3YeX4G1w61E >}}
-:::
-
-**How to cite this compendium:**
+**Como citar este compêndio:**
 
 Rogers, P., & Limongi, R. (2025). Open Science in Three Acts: Foundations, Practice, and Implementation. *BAR - Brazilian Administration Review*.
 

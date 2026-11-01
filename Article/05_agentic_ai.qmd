@@ -1,4 +1,4 @@
-# AI-Assisted Research and the ARTE Skill {#sec-agentic-ai}
+# Pesquisa Assistida por IA {#sec-agentic-ai}
 
 <!--
 Tópicos a cobrir (conforme PLANO_ENREDO.md e Fase 5 do PLANO_INFRA.md):
@@ -8,14 +8,14 @@ Tópicos a cobrir (conforme PLANO_ENREDO.md e Fase 5 do PLANO_INFRA.md):
 4. O fluxo colaborativo pesquisador-agente em R e Python.
 -->
 
-The rapid integration of Large Language Models (LLMs) and autonomous AI coding agents into academic research creates unprecedented productivity opportunities, but also severe risks to scientific integrity. Without structural constraints, autonomous agents frequently suffer from *structural hallucination*—overwriting raw data, hardcoding system-dependent absolute file paths, generating unverified outputs, and breaking environment dependencies.
+A incorporação acelerada de modelos de linguagem de grande escala (LLMs) e de agentes autônomos de programação na rotina acadêmica amplia a capacidade operacional dos pesquisadores, mas introduz riscos críticos à integridade científica. Quando operam sem restrições de arquitetura, agentes autônomos incorrem frequentemente em *alucinação estrutural*: sobrescrevem dados originais, inserem caminhos absolutos atrelados à máquina local, fabricam saídas estatísticas inverificadas e corrompem dependências computacionais.
 
-## ARTE 2.0 as a Deterministic Harness
+## O ARTE como Gaiola Determinística
 
-ARTE 2.0 addresses this vulnerability by transforming the scientific repository into a **deterministic harness** for AI agents:
+O ARTE 2.0 neutraliza essas vulnerabilidades ao converter o compêndio científico em um **ambiente determinístico de contenção** para agentes de IA:
 
-1. **Inviolable I/O Boundaries:** Under the TIER Protocol 4.0, the agent is strictly prohibited from modifying files in `Data/InputData/`. All transformed data must be saved to `Data/AnalysisData/`, and all artifacts to `Output/Results/`.
-2. **Computational Ground Truth:** The agent does not declare an analytical step complete based solely on its own generation; it must validate changes against the Quarto compilation engine (`quarto render`). If compilation fails, the task is marked as unverified.
-3. **Formal Skill Specification:** The project includes a formal Agent Skill (`.agents/skills/arte-protocol/SKILL.md`) that codifies repository rules, relative path requirements, and dual-audience formatting guidelines.
+1. **Fronteiras Invioláveis de Entrada e Saída:** Sob o Protocolo TIER 4.0, o agente é expressamente impedido de modificar arquivos em `Data/InputData/`. Transformações de dados destinam-se exclusivamente a `Data/AnalysisData/`, e artefatos gerados a `Output/Results/`.
+2. **Critério Soberano de Validação Computacional:** O agente não atesta a conclusão de uma tarefa com base em sua própria geração textual. A confirmação de cada etapa depende da compilação bem-sucedida do documento via Quarto CLI (`quarto render`). Caso o render falhe, a modificação é tratada como não homologada.
+3. **Formalização de Skills Canônicas:** O projeto disponibiliza especificações formais de conduta (como `.agents/skills/arte-protocol/SKILL.md`), instruindo o modelo a seguir caminhos relativos ao projeto e a respeitar o padrão de dupla audiência.
 
-By providing explicit behavioral boundaries, ARTE 2.0 enables researchers to safely pair-program with AI agents while guaranteeing complete computational verifiability.
+Ao delimitar o espaço de atuação do modelo de IA por meio de regras estruturais, o ARTE 2.0 viabiliza a coautoria homem-máquina segura, mantendo a auditabilidade e o rigor metodológico.

@@ -1,4 +1,4 @@
-# Theoretical Background {#sec-background}
+# Fundamentação Teórica {#sec-background}
 
 <!--
 Tópicos a cobrir (conforme PLANO_ENREDO.md):
@@ -8,12 +8,12 @@ Tópicos a cobrir (conforme PLANO_ENREDO.md):
 4. Filosofia do Espectro de Reprodutibilidade: adoção incremental (Mínima, Adequada, Completa).
 -->
 
-Open science is not merely a set of compliance mandates, but a systematic transformation of research workflows [@munafo2017; @limongi2025a]. In the initial trilogy published in the *Brazilian Administration Review* (BAR), we traced the trajectory of open science from its foundational philosophy (Act 1: @limongi2025a) and its practical technical toolbox (Act 2: @limongi2025b) to the initial template implementation (Act 3: @rogers2025).
+A ciência aberta transcende a mera conformidade normativa ou formal; trata-se de uma reformulação sistemática dos fluxos de trabalho de pesquisa [@munafo2017; @limongi2025a]. Na trilogia editorial publicada na *Brazilian Administration Review* (BAR), estruturou-se esse percurso a partir dos fundamentos filosóficos e epistemológicos da transparência (Ato 1: @limongi2025a), do ferramental computacional contemporâneo (Ato 2: @limongi2025b) e da proposta inicial do compêndio executável (Ato 3: @rogers2025).
 
-At the core of this framework is the **TIER Protocol 4.0** [@domingos2021], which establishes the fundamental principle of data immutability and functional separation across four mandatory domains:
-- `Data/`: Segregated into immutable raw inputs (`InputData/`), intermediate processing steps (`IntermediateData/`), and analysis-ready datasets (`AnalysisData/`).
-- `Scripts/`: Modular programs organized by processing, analysis, and documentation stages.
-- `Output/`: Strictly disposable and fully regenerable artifacts (figures, tables, logs).
-- `Article/`: The dynamic narrative environment.
+A base estrutural desse ecossistema reside no **Protocolo TIER 4.0** [@domingos2021], que estabelece a imutabilidade estrita dos dados brutos e a separação funcional de responsabilidades em quatro diretórios fundamentais:
+- `Data/`: Segregada em dados originais imutáveis (`InputData/`), etapas intermediárias de transformação (`IntermediateData/`) e bases finais prontas para modelagem (`AnalysisData/`).
+- `Scripts/`: Programas modulares organizados por fases de processamento, análise e documentação.
+- `Output/`: Resultados estritamente descartáveis e inteiramente reprodutíveis por código (figuras, tabelas e sumários).
+- `Article/`: O ambiente dinâmico da narrativa científica.
 
-ARTE 2.0 expands this foundation by moving beyond single-language, single-IDE confines toward an agile, polyglot publishing engine governed by the Quarto CLI.
+O ARTE 2.0 estende essa fundação ao superar o confinamento em uma única linguagem ou editor proprietário. Adota-se o Quarto CLI como motor central de compilação, assegurando interoperabilidade plena entre R e Python em um fluxo de publicação acadêmica reprodutível e ágil.

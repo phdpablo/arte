@@ -1,4 +1,4 @@
-# ARTE 2.0 Architecture {#sec-architecture}
+# Arquitetura do ARTE {#sec-architecture}
 
 <!--
 Tópicos a cobrir (conforme PLANO_ENREDO.md):
@@ -8,18 +8,18 @@ Tópicos a cobrir (conforme PLANO_ENREDO.md):
 4. Nível 3 (Reprodutibilidade Completa): Containerização via Docker (headless batch render) e Dev Containers interativos (.devcontainer).
 -->
 
-The architecture of ARTE 2.0 resolves the friction points identified in traditional academic workflows: setup complexity, project-to-project inconsistency, and the disconnect between computation and narrative writing.
+A arquitetura do ARTE 2.0 soluciona os principais pontos de atrito identificados nos fluxos de trabalho tradicionais: complexidade de configuração, inconsistência estrutural entre projetos e desarticulação entre o código analítico e o texto manuscrito.
 
-## Anatomical Structure of the Compendium
+## Estrutura Anatômica do Compêndio
 
-A primary innovation in ARTE 2.0 is the formal isolation of the manuscript files inside the `Article/` directory. By separating the narrative `.qmd` files from the project root, the root directory remains uncluttered and dedicated exclusively to environment configuration files (`_quarto.yml`, dependency lockfiles, container manifests, and automation scripts).
+Uma inovação central do ARTE 2.0 consiste no isolamento formal dos arquivos do manuscrito no diretório `Article/`. Ao separar os arquivos `.qmd` da raiz do projeto, a raiz permanece desobstruída e dedicada exclusivamente à governança do ambiente computacional (`_quarto.yml`, arquivos de bloqueio de dependências, manifestos de contêineres e automações).
 
-![ARTE 2.0 Folder Anatomy](../Output/arte-folders.jpg){#fig-folders fig-align="center" width="100%"}
+![Anatomia de Pastas do ARTE 2.0](../Output/arte-folders.jpg){#fig-folders fig-align="center" width="100%"}
 
-## The Three-Tier Reproducibility Spectrum
+## Espectro de Reprodutibilidade em Três Níveis
 
-ARTE 2.0 accommodates varying levels of technical expertise through an incremental adoption spectrum:
+O ARTE 2.0 acomoda distintos graus de maturidade técnica por meio de um espectro de adoção incremental:
 
-1. **Minimal Reproducibility (No Git / No Docker):** Focused on structural compliance through the TIER Protocol 4.0, standardized folder documentation (`README.md`), and permanent archiving in public repositories (OSF or Zenodo).
-2. **Adequate Reproducibility (With Git, Quarto & Lockfiles):** Introduces distributed version control via Git/GitHub, dynamic authoring in Quarto, isolated package dependencies (`renv.lock` for R; `requirements.txt` for Python), and one-command web dissemination via `quarto publish gh-pages`.
-3. **Complete Reproducibility (Containerized & Cloud-Executable):** Encapsulates the entire operating system, language runtimes, fonts, and LaTeX engine within Docker containers, supporting both single-command headless compilation and interactive browser development via Dev Containers and MyBinder.
+1. **Reprodutibilidade Mínima (Sem Git / Sem Docker):** Concentra-se na conformidade estrutural orientada pelo Protocolo TIER 4.0, na documentação padronizada por pastas (`README.md`) e no depósito permanente em repositórios abertos (OSF ou Zenodo).
+2. **Reprodutibilidade Adequada (Com Git, Quarto e Lockfiles):** Incorpora controle de versão distribuído via Git/GitHub, redação dinâmica em Quarto, isolamento de dependências (`renv.lock` para R; `requirements.txt` para Python) e publicação em comando único via `quarto publish gh-pages`.
+3. **Reprodutibilidade Completa (Conteinerizada e em Nuvem):** Encapsula o sistema operacional, interpretadores, fontes e distribuição LaTeX em contêineres Docker, viabilizando compilação em lote sem interface gráfica (*headless*) e desenvolvimento interativo no navegador via Dev Containers e MyBinder.

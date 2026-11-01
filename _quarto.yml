@@ -1,7 +1,7 @@
-lang: en-US
+lang: pt-BR
 language:
-  crossref-ch-prefix: "Section"
-  crossref-sec-prefix: "Section"
+  crossref-ch-prefix: "Seção"
+  crossref-sec-prefix: "Seção"
 project: # https://quarto.org/docs/projects/quarto-projects.html
   type: book # Specifies this project is a book format.
   execute-dir: project
@@ -20,8 +20,8 @@ execute: # https://quarto.org/docs/computations/execution-options.html
 book: # https://quarto.org/docs/books/index.html
   #google-analytics: "G-2MWSHLX73Q" # replace with your Google Analytics tracking ID or remove this line
   favicon: cover.jpg # edit or exclude this image/line
-  title: "Reproducible Article on How to Write Reproducible Articles" # edit your title
-  subtitle: "Operationalizing the ARTE Framework Through AI Agent Skill" # edit your subtitle
+  title: "Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis" # edit your title
+  subtitle: "Operacionalizando o Framework ARTE via Skills para Agentes de IA" # edit your subtitle
   output-file: "ARTE" # edit your output file name
   author: "Pablo Rogers and Ricardo Limongi" # edit your name
   date: today # https://quarto.org/docs/reference/dates.html
@@ -36,8 +36,8 @@ book: # https://quarto.org/docs/books/index.html
     collapse-level: 1 # Level of headings to initially collapse in the sidebar.
   page-footer: # https://quarto.org/docs/reference/formats/html.html#appearance
   # edit or exclude this footer
-    left: <a href="https://www.phdpablo.com">by Pablo Rogers</a> # Content for the left side of the footer.
-    right: This article was built with <a href="https://quarto.org/">Quarto</a> # Content for the right side of the footer.
+    left: <a href="https://www.phdpablo.com">por Pablo Rogers</a> # Content for the left side of the footer.
+    right: Este artigo foi desenvolvido com <a href="https://quarto.org/">Quarto</a> # Content for the right side of the footer.
   site-url: "https://phdpablo.github.io/article-template/" # edit your site URL
   # The base URL where the website will be published.
   repo-url: "https://github.com/phdpablo/article-template/" # edit your repo URL

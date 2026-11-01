@@ -1,4 +1,4 @@
-# Conclusion and Governance Agenda {#sec-conclusion}
+# Considerações Finais {#sec-conclusion}
 
 <!--
 Tópicos a cobrir (conforme PLANO_ENREDO.md e Fase 6/7 do PLANO_INFRA.md):
@@ -7,15 +7,16 @@ Tópicos a cobrir (conforme PLANO_ENREDO.md e Fase 6/7 do PLANO_INFRA.md):
 3. Agenda institucional: superação de PDFs/Word estáticos em teses, dissertações e periódicos.
 -->
 
-The transition toward fully open, reproducible, and verifiable research is an ongoing institutional and cultural journey. ARTE 2.0 demonstrates that high standards of computational reproducibility do not require researchers to become full-time DevOps engineers. By organizing projects around community standards (TIER Protocol 4.0), open publishing engines (Quarto), modern container specifications (Dev Containers), and deterministic AI harnesses, the operational friction of open science is substantially lowered.
+A transição rumo a uma pesquisa inteiramente aberta, transparente e reprodutível constitui um desafio tanto cultural quanto institucional. O ARTE 2.0 demonstra que padrões rigorosos de reprodutibilidade computacional não exigem que os pesquisadores se convertam em especialistas em infraestrutura de software. Ao estruturar os projetos a partir de normas comunitárias consolidadas (Protocolo TIER 4.0), motores modernos de publicação (Quarto), ambientes conteinerizados (Dev Containers) e diretrizes para IA, os atritos operacionais da ciência aberta são substancialmente mitigados.
 
-## Self-Auditing Compendium
+## Compêndio Autoauditável
 
-As a self-exemplifying meta-article, this entire document verifies its own claims. The outputs presented throughout this compendium are not static cut-and-paste artifacts, but the direct result of dynamic code execution evaluated at build time. Readers and peer reviewers can independently reproduce the entire manuscript locally via Docker or in the cloud via MyBinder with a single command.
+Enquanto meta-artigo autoexemplificador, o compêndio atesta suas próprias proposições em tempo real de execução. Os resultados exibidos ao longo do texto não decorrem de transferências manuais de figuras ou tabelas estáticas, mas da avaliação dinâmica do código-fonte durante a compilação. Pesquisadores e avaliadores podem reproduzir integralmente o manuscrito tanto localmente, via contêiner, quanto em nuvem, por meio do MyBinder, a partir de um único comando.
 
-## Institutional Agenda for Graduate Programs and Journals
+## Agenda Institucional para Programas e Periódicos
 
-We conclude with a direct call to academic leaders, editorial boards, and graduate programs:
-1. **Move Beyond Static Manuscripts:** Incorporate reproducible compendia as standard submission artifacts for quantitative theses, dissertations, and journal articles.
-2. **Reward the Process, Not Just the Product:** Realign academic evaluation metrics to value transparency, open code, and data curation alongside traditional citation metrics.
-3. **Adopt Deterministic Standards for AI Integration:** Establish clear institutional guidelines that require AI-assisted analyses to be audited within verifiable computational structures like ARTE 2.0.
+Conclui-se este trabalho com proposições voltadas a periódicos acadêmicos, corpos editoriais e programas de pós-graduação:
+
+1. **Superação de Manuscritos Estáticos:** Fomentar a submissão de compêndios reprodutíveis como padrão documental para dissertações, teses e artigos com abordagem quantitativa.
+2. **Valorização do Processo de Pesquisa:** Reavaliar os critérios de mérito acadêmico para reconhecer o esforço despendido na curadoria de dados abertos e no desenvolvimento de códigos auditáveis.
+3. **Adoção de Padrões Determinísticos para Uso de IA:** Estabelecer diretrizes institucionais claras que exijam a verificação de rotinas geradas por inteligência artificial em ambientes computacionalmente reprodutíveis.

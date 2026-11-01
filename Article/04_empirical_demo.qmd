@@ -1,4 +1,4 @@
-# Empirical Demonstration and Dual-Audience Design {#sec-empirical-demo}
+# Demonstrações Empíricas {#sec-empirical-demo}
 
 <!--
 Tópicos a cobrir (conforme PLANO_ENREDO.md e Fase 2 do PLANO_INFRA.md):
@@ -12,27 +12,27 @@ Tópicos a cobrir (conforme PLANO_ENREDO.md e Fase 2 do PLANO_INFRA.md):
    - Prova de coexistência limpa dos motores Knitr e Jupyter.
 -->
 
-To demonstrate the polyglot execution capabilities and the dual-audience architecture of ARTE 2.0, this chapter presents two distinct computational demonstrations derived from real-world empirical workflows.
+Para demonstrar a execução poliglota e a arquitetura de dupla audiência do ARTE 2.0, este capítulo apresenta duas demonstrações computacionais estruturadas a partir de casos reais de análise empírica.
 
-## Demonstration 1: Confirmatory Factor Analysis in R (Dual-Audience Pattern)
+## Demonstração 1: Análise Fatorial Confirmatória em R
 
-This section illustrates an empirical analysis drawn from the *Smart CFA* project. The computational code processes micro-data stored in `Data/InputData/`, estimates the latent construct model, and generates formatted publication-ready tables and figures directly in the narrative.
+Esta seção ilustra uma rotina analítica extraída do projeto *Smart CFA*. O código computacional processa os microdados armazenados em `Data/InputData/`, estima os parâmetros do modelo fatorial confirmatório e gera tabelas e figuras diretamente no fluxo do manuscrito.
 
-Simultaneously, it demonstrates the **dual-audience design**: pedagogical explanations, analytical rationales, and commented syntax are packaged in collapsible callout boxes visible exclusively in the interactive HTML compendium, while automatically suppressed from the clean, submission-ready PDF article.
+Simultaneamente, aplica-se o padrão de **dupla audiência**: detalhamentos pedagógicos, justificativas estatísticas e sintaxes comentadas são organizados em caixas colapsáveis (*callouts*) visíveis exclusivamente no compêndio web em HTML. No documento PDF destinado à submissão editorial, esses blocos são automaticamente suprimidos, preservando a sobriedade exigida pelos periódicos científicos.
 
-<!-- [Demo 1 code and dual-audience callouts will be injected in Phase 2] -->
+<!-- [O código do Demo 1 e os callouts de dupla audiência serão inseridos na Fase 2] -->
 
-## Demonstration 2: Decoupled Data Visualization in Python (TIER Embed Pattern)
+## Demonstração 2: Visualização de Dados em Python
 
-This section demonstrates the strict functional segregation advocated by the TIER Protocol 4.0 for computationally heavy or decoupled workflows. The analytical logic resides entirely within `Scripts/AnalysisScripts/data_visualization_python.qmd` using Python, `pandas`, and `matplotlib`.
+Esta seção demonstra a segregação funcional recomendada pelo Protocolo TIER 4.0 para etapas computacionalmente intensivas ou desacopladas da narrativa. A lógica do tratamento e da visualização reside integralmente em `Scripts/AnalysisScripts/data_visualization_python.qmd`, empregando Python, `pandas` e `matplotlib`.
 
-Rather than copying code into the narrative, the article dynamically incorporates the resulting figure and table using Quarto's native shortcode:
+Em vez de replicar o código analítico dentro do capítulo, o manuscrito consome diretamente os artefatos visuais e tabulares gerados por meio do shortcode nativo do Quarto:
 
 ```markdown
 {{< embed ../Scripts/AnalysisScripts/data_visualization_python.qmd#fig-py-demo >}}
 {{< embed ../Scripts/AnalysisScripts/data_visualization_python.qmd#tbl-py-demo >}}
 ```
 
-This guarantees complete traceability and code isolation while proving that R and Python engines coexist harmoniously within the same project.
+Esse procedimento assegura rastreabilidade integral e modularidade, comprovando a coexistência harmônica dos motores Knitr e Jupyter no mesmo projeto de pesquisa.
 
-<!-- [Demo 2 embed outputs will be injected in Phase 2] -->
+<!-- [Os outputs embutidos do Demo 2 serão inseridos na Fase 2] -->

@@ -1,4 +1,4 @@
-# Introduction {#sec-intro}
+# Introdução {#sec-intro}
 
 <!--
 Tópicos a cobrir (conforme PLANO_ENREDO.md):
@@ -8,8 +8,8 @@ Tópicos a cobrir (conforme PLANO_ENREDO.md):
 4. A tese do artigo: ARTE 2.0 como meta-artigo executável (self-exemplifying), template e ambiente determinístico para agentes de IA.
 -->
 
-The reproducibility crisis in empirical science has underscored the persistent gap between open science principles and daily research routines—the *implementation gap*. While modern computational tools (version control, dynamic publishing, and containers) offer theoretical solutions, their fragmented adoption often generates cognitive overload and analysis paralysis for applied researchers. 
+A crise de reprodutibilidade na pesquisa empírica evidencia o persistente distanciamento entre os princípios teóricos da ciência aberta e a prática cotidiana das investigações científicas — o denominado *implementation gap*. Embora ferramentas computacionais modernas (sistemas de controle de versão, publicação dinâmica e contêineres) ofereçam soluções funcionais, a adoção fragmentada desses recursos frequentemente impõe sobrecarga cognitiva e fadiga técnica aos pesquisadores de ciências sociais aplicadas.
 
-Furthermore, the rapid emergence of generative artificial intelligence and Large Language Models (LLMs) risks accelerating the production of opaque, unverified scientific literature unless bounded by deterministic structural harnesses. 
+Adicionalmente, a disseminação de modelos de linguagem de grande escala (LLMs) e de agentes autônomos de código introduz novos desafios à integridade científica. Sem restrições estruturais explícitas, a automação assistida por inteligência artificial tende a intensificar a opacidade metodológica, gerando códigos inverificáveis e manipulações inadvertidas em bases de dados.
 
-This article introduces **ARTE 2.0**, an open, polyglot, and self-exemplifying reproducible research compendium designed to bridge this divide. ARTE 2.0 operationalizes the TIER Protocol 4.0 within a language- and IDE-agnostic architecture, establishing an automated workflow that serves simultaneously as an empirical research template, an instructional protocol, and a verified environment for AI-assisted computational research.
+Nesse contexto, o presente artigo introduz o **ARTE 2.0**, um compêndio de pesquisa aberto, poliglota e autoexemplificador projetado para mitigar essas barreiras. O ARTE 2.0 operacionaliza o Protocolo TIER 4.0 em uma arquitetura agnóstica de linguagem e de ambiente de desenvolvimento integrado (IDE), estabelecendo um fluxo de trabalho que atua simultaneamente como template empírico, protocolo pedagógico e ambiente determinístico para a pesquisa assistida por inteligência artificial.
