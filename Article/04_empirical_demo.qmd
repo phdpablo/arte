@@ -1,28 +1,216 @@
 # Demonstrações Empíricas {#sec-empirical-demo}
 
-<!--
-Tópicos a cobrir (conforme PLANO_ENREDO.md e Fase 2 do PLANO_INFRA.md):
-1. O Pipeline Computacional em Ação: execução de ponta a ponta em R e Python.
-2. Demo 1 (Caso Real Smart CFA em R / In-line com Dupla Audiência):
-   - Execução in-line com leitura de microdados em Data/InputData/.
-   - Tabela e figura de CFA formatadas para publicação formal.
-   - Bloco condicional de Dupla Audiência (estilo Smart CFA): callout colapsável pedagógico (.callout-note collapse="true") no HTML, suprimido no PDF.
-3. Demo 2 (Data Visualization em Python / Desacoplado via Embed do TIER):
-   - Script em Scripts/AnalysisScripts/data_visualization_python.qmd consumido via {{< embed >}}.
-   - Prova de coexistência limpa dos motores Knitr e Jupyter.
--->
+Para demonstrar a execução poliglota e a arquitetura de dupla audiência do ARTE 2.0, este capítulo apresenta demonstrações computacionais estruturadas a partir de casos reais de análise empírica.
 
-Para demonstrar a execução poliglota e a arquitetura de dupla audiência do ARTE 2.0, este capítulo apresenta duas demonstrações computacionais estruturadas a partir de casos reais de análise empírica.
+## Demonstração 1: Análise Fatorial Confirmatória em R {#sec-demo-r}
 
-## Demonstração 1: Análise Fatorial Confirmatória em R
+Esta demonstração ilustra uma rotina analítica adaptada do compêndio *Smart CFA*, fundamentada nos princípios de programação funcional e nas diretrizes de integridade empírica do Protocolo TIER 4.0. O pipeline estabelece quatro preceitos fundamentais de governança computacional:
 
-Esta seção ilustra uma rotina analítica extraída do projeto *Smart CFA*. O código computacional processa os microdados armazenados em `Data/InputData/`, estima os parâmetros do modelo fatorial confirmatório e gera tabelas e figuras diretamente no fluxo do manuscrito.
+1. **Imutabilidade dos dados de entrada**: Os microdados brutos residem em `Data/InputData/whoqol.csv` e permanecem estritamente inalterados por qualquer rotina analítica.
+2. **Modularização funcional**: A especificação estatística do modelo é declarada em `Scripts/DataAppendixScripts/models.R`, enquanto as rotinas de tabulação e renderização gráfica residem em `Scripts/DataAppendixScripts/helpers.R`. O documento dinâmico restringe-se à orquestração dos fluxos e à interpretação substantiva dos resultados.
+3. **Persistência de saídas descartáveis**: As tabelas e figuras geradas são salvas em `Output/Results/Tables/` e `Output/Results/Figures/`, permitindo auditoria independente e descarte seguro sem perda de integridade analítica.
+4. **Padrão de dupla audiência**: O compêndio em HTML incorpora caixas colapsáveis pedagógicas (*callouts*) que detalham a finalidade, a preparação, o procedimento e a sintaxe de cada etapa. No documento PDF submetido a periódicos, esses blocos são suprimidos via diretivas condicionais do Quarto, preservando a sobriedade exigida pelo formato editorial formal.
 
-Simultaneamente, aplica-se o padrão de **dupla audiência**: detalhamentos pedagógicos, justificativas estatísticas e sintaxes comentadas são organizados em caixas colapsáveis (*callouts*) visíveis exclusivamente no compêndio web em HTML. No documento PDF destinado à submissão editorial, esses blocos são automaticamente suprimidos, preservando a sobriedade exigida pelos periódicos científicos.
+```{r}
+#| label: setup-cfa-demo
+#| include: false
 
-<!-- [O código do Demo 1 e os callouts de dupla audiência serão inseridos na Fase 2] -->
+# Carregar scripts auxiliares com modelos e funcoes funcionais
+source(here::here("Scripts", "DataAppendixScripts", "models.R"))
+source(here::here("Scripts", "DataAppendixScripts", "helpers.R"))
+```
 
-## Demonstração 2: Visualização de Dados em Python
+### Parâmetros estimados {#sec-cfa-parameters}
+
+A análise adota a estrutura clássica de mensuração do WHOQOL-Bref, composta por quatro fatores correlacionados: Psicológico, Físico, Relações Sociais e Meio Ambiente, além de uma covariância residual entre dor física (Q3) e dependência de tratamento médico (Q4). A estimação é executada sobre a base empírica de 1.243 participantes em `Data/InputData/whoqol.csv`.
+
+Emprega-se o estimador de máxima verossimilhança com erros-padrão e teste estatístico robustos a desvios de normalidade (MLR), combinado ao algoritmo FIML (*Full Information Maximum Likelihood*) para acomodar eventuais valores omissos. A escala fatorial é identificada fixando a variância dos construtos latentes na unidade (`std.lv = TRUE`).
+
+A @tbl-cfa-parameters reporta as cargas fatoriais estimadas, os respectivos erros-padrão robustos, as razões críticas $z$ e as cargas padronizadas.
+
+```{r}
+#| label: tbl-cfa-parameters
+#| tbl-cap: "Parâmetros fatoriais estimados no modelo de quatro fatores do WHOQOL-Bref."
+#| echo: false
+
+# Ler os microdados imutaveis em InputData
+whoqol_data <- readr::read_csv2(
+  here::here("Data", "InputData", "whoqol.csv"),
+  na = c("", "NA"),
+  col_types = readr::cols(
+    ID = readr::col_character(),
+    missing_flag = readr::col_integer(),
+    sample_group = readr::col_integer()
+  ),
+  show_col_types = FALSE
+)
+
+# Estimar o modelo fatorial via lavaan com MLR e FIML
+cfa_fit <- lavaan::cfa(
+  model = cfa_model,
+  data = whoqol_data,
+  estimator = "MLR",
+  missing = "fiml",
+  std.lv = TRUE
+)
+
+# Gerar a tabela formatada com rotulos em portugues
+cfa_param_table <- table_par(cfa_fit, lang = "pt")
+
+# Validar e exportar os dados exibidos para Output/Results/Tables
+cfa_param_data <- attr(cfa_param_table, "table_data")
+if (!is.data.frame(cfa_param_data) || nrow(cfa_param_data) == 0L) {
+  stop("table_data is missing. Reload helpers.R and rerun this chunk.")
+}
+dir.create(here::here("Output", "Results", "Tables"), recursive = TRUE, showWarnings = FALSE)
+readr::write_excel_csv2(
+  cfa_param_data,
+  here::here("Output", "Results", "Tables", "tbl-cfa-parameters.csv"),
+  na = "NA"
+)
+
+# Exibir a tabela formatada
+cfa_param_table
+```
+
+:::: {.content-visible unless-format="pdf"}
+
+::: {.callout-note title="Racional da @tbl-cfa-parameters" collapse="true"}
+
+**Finalidade**
+
+Estimar os parâmetros livres do modelo confirmatório sobre a base empírica e apresentar as estimativas de cargas fatoriais com erros-padrão robustos e coeficientes padronizados.
+
+**Preparação**
+
+Carregam-se os microdados imutáveis de `Data/InputData/whoqol.csv`, a sintaxe `cfa_model` de `Scripts/DataAppendixScripts/models.R` e a rotina funcional de extração e formatação `table_par()` de `Scripts/DataAppendixScripts/helpers.R`.
+
+**Procedimento**
+
+O bloco submete a matriz de dados ao estimador MLR com tratamento FIML via pacote `lavaan`. A função `table_par()` filtra as relações de cargas fatoriais (`=~`), extrai os coeficientes padronizados, organiza os erros-padrão robustos e formata o cabeçalho em português. As estimativas geradas são sincronizadas com o diretório `Output/Results/Tables/tbl-cfa-parameters.csv`, assegurando reprodutibilidade tabular completa.
+
+**Execução e resultado**
+
+Execute o bloco para estimar o modelo, inspecionar a convergência estatística e exportar a tabela de parâmetros.
+
+```{r}
+#| eval: false
+#| code-fold: true
+
+# Ler a base de dados observada
+whoqol_data <- readr::read_csv2(
+  here::here("Data", "InputData", "whoqol.csv"),
+  na = c("", "NA"),
+  col_types = readr::cols(
+    ID = readr::col_character(),
+    missing_flag = readr::col_integer(),
+    sample_group = readr::col_integer()
+  ),
+  show_col_types = FALSE
+)
+
+# Ajustar o modelo fatorial confirmatório
+cfa_fit <- lavaan::cfa(
+  model = cfa_model,
+  data = whoqol_data,
+  estimator = "MLR",
+  missing = "fiml",
+  std.lv = TRUE
+)
+
+# Formatar a tabela de estimativas em portugues
+cfa_param_table <- table_par(cfa_fit, lang = "pt")
+
+# Validar e persistir os resultados em Output/Results/Tables
+cfa_param_data <- attr(cfa_param_table, "table_data")
+dir.create(here::here("Output", "Results", "Tables"), recursive = TRUE, showWarnings = FALSE)
+readr::write_excel_csv2(
+  cfa_param_data,
+  here::here("Output", "Results", "Tables", "tbl-cfa-parameters.csv"),
+  na = "NA"
+)
+
+# Exibir a tabela
+cfa_param_table
+```
+
+:::
+
+::::
+
+### Diagrama de caminhos empírico {#sec-cfa-diagram}
+
+A síntese visual do modelo empírico ajustado é apresentada por meio de um diagrama de caminhos. Diferentemente de uma representação puramente teórica, a figura consome o objeto estimado `cfa_fit` e mapeia as cargas fatoriais padronizadas diretamente sobre as trajetórias entre os construtos latentes e os itens observados.
+
+A @fig-cfa-model ilustra a topologia do modelo confirmatório com os coeficientes padronizados e a covariância residual entre Q3 e Q4.
+
+```{r}
+#| label: fig-cfa-model
+#| fig-cap: >-
+#|   Diagrama de caminhos do modelo de quatro fatores do WHOQOL-Bref com estimativas padronizadas.
+#|   *Nota.* PSI = psicológico; FIS = físico; SOC = relações sociais;
+#|   AMB = meio ambiente. Coeficientes nas trajetórias correspondem a cargas fatoriais padronizadas.
+#| fig-alt: "Diagrama de caminhos da análise fatorial confirmatória com estimativas padronizadas."
+#| fig-width: 10
+#| fig-height: 8
+#| fig-align: center
+#| echo: false
+
+# Exportar a figura em alta resolucao para o diretorio de resultados
+dir.create(here::here("Output", "Results", "Figures"), recursive = TRUE, showWarnings = FALSE)
+grDevices::png(
+  filename = here::here("Output", "Results", "Figures", "fig-cfa-model.png"),
+  width = 10, height = 8, units = "in", res = 300
+)
+plot_cfa(cfa_fit, color = "BW", node_labels = LABELS, what_labels = "std")
+invisible(grDevices::dev.off())
+
+# Renderizar o diagrama no fluxo do manuscrito
+plot_cfa(cfa_fit, color = "BW", node_labels = LABELS, what_labels = "std")
+```
+
+:::: {.content-visible unless-format="pdf"}
+
+::: {.callout-note title="Racional da @fig-cfa-model" collapse="true"}
+
+**Finalidade**
+
+Sintetizar graficamente a estrutura do modelo fatorial confirmatório, integrando a topologia dimensional e as cargas fatoriais padronizadas estimadas.
+
+**Preparação**
+
+Utilizam-se o objeto ajustado `cfa_fit`, previamente gerado na etapa de estimação, e a função gráfica `plot_cfa()`, encapsulada em `Scripts/DataAppendixScripts/helpers.R`.
+
+**Procedimento**
+
+A rotina consome o modelo ajustado `cfa_fit` via pacote `semPlot`. O argumento `what_labels = "std"` plota os coeficientes padronizados sobre as trajetórias direcionais e bidirecionais. O parâmetro `color = "BW"` padroniza o traçado em preto e branco com fundo neutro para publicação formal, e `LABELS` renomeia os nós latentes para siglas concisas em português. O diagrama é persistido em alta resolução em `Output/Results/Figures/fig-cfa-model.png`.
+
+**Execução e resultado**
+
+Execute o bloco para renderizar o diagrama com estimativas numéricas e atualizar o arquivo vetorial rasterizado no disco.
+
+```{r}
+#| eval: false
+#| code-fold: true
+
+# Exportar a figura em alta resolucao
+dir.create(here::here("Output", "Results", "Figures"), recursive = TRUE, showWarnings = FALSE)
+grDevices::png(
+  filename = here::here("Output", "Results", "Figures", "fig-cfa-model.png"),
+  width = 10, height = 8, units = "in", res = 300
+)
+plot_cfa(cfa_fit, color = "BW", node_labels = LABELS, what_labels = "std")
+invisible(grDevices::dev.off())
+
+# Exibir no documento
+plot_cfa(cfa_fit, color = "BW", node_labels = LABELS, what_labels = "std")
+```
+
+:::
+
+::::
+
+## Demonstração 2: Visualização de Dados em Python {#sec-demo-python}
 
 Esta seção demonstra a segregação funcional recomendada pelo Protocolo TIER 4.0 para etapas computacionalmente intensivas ou desacopladas da narrativa. A lógica do tratamento e da visualização reside integralmente em `Scripts/AnalysisScripts/data_visualization_python.qmd`, empregando Python, `pandas` e `matplotlib`.
 
@@ -34,5 +222,3 @@ Em vez de replicar o código analítico dentro do capítulo, o manuscrito consom
 ```
 
 Esse procedimento assegura rastreabilidade integral e modularidade, comprovando a coexistência harmônica dos motores Knitr e Jupyter no mesmo projeto de pesquisa.
-
-<!-- [Os outputs embutidos do Demo 2 serão inseridos na Fase 2] -->
