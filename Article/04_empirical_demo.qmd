@@ -1,0 +1,38 @@
+# Empirical Demonstration and Dual-Audience Design {#sec-empirical-demo}
+
+<!--
+Tópicos a cobrir (conforme PLANO_ENREDO.md e Fase 2 do PLANO_INFRA.md):
+1. O Pipeline Computacional em Ação: execução de ponta a ponta em R e Python.
+2. Demo 1 (Caso Real Smart CFA em R / In-line com Dupla Audiência):
+   - Execução in-line com leitura de microdados em Data/InputData/.
+   - Tabela e figura de CFA formatadas para publicação formal.
+   - Bloco condicional de Dupla Audiência (estilo Smart CFA): callout colapsável pedagógico (.callout-note collapse="true") no HTML, suprimido no PDF.
+3. Demo 2 (Data Visualization em Python / Desacoplado via Embed do TIER):
+   - Script em Scripts/AnalysisScripts/data_visualization_python.qmd consumido via {{< embed >}}.
+   - Prova de coexistência limpa dos motores Knitr e Jupyter.
+-->
+
+To demonstrate the polyglot execution capabilities and the dual-audience architecture of ARTE 2.0, this chapter presents two distinct computational demonstrations derived from real-world empirical workflows.
+
+## Demonstration 1: Confirmatory Factor Analysis in R (Dual-Audience Pattern)
+
+This section illustrates an empirical analysis drawn from the *Smart CFA* project. The computational code processes micro-data stored in `Data/InputData/`, estimates the latent construct model, and generates formatted publication-ready tables and figures directly in the narrative.
+
+Simultaneously, it demonstrates the **dual-audience design**: pedagogical explanations, analytical rationales, and commented syntax are packaged in collapsible callout boxes visible exclusively in the interactive HTML compendium, while automatically suppressed from the clean, submission-ready PDF article.
+
+<!-- [Demo 1 code and dual-audience callouts will be injected in Phase 2] -->
+
+## Demonstration 2: Decoupled Data Visualization in Python (TIER Embed Pattern)
+
+This section demonstrates the strict functional segregation advocated by the TIER Protocol 4.0 for computationally heavy or decoupled workflows. The analytical logic resides entirely within `Scripts/AnalysisScripts/data_visualization_python.qmd` using Python, `pandas`, and `matplotlib`.
+
+Rather than copying code into the narrative, the article dynamically incorporates the resulting figure and table using Quarto's native shortcode:
+
+```markdown
+{{< embed ../Scripts/AnalysisScripts/data_visualization_python.qmd#fig-py-demo >}}
+{{< embed ../Scripts/AnalysisScripts/data_visualization_python.qmd#tbl-py-demo >}}
+```
+
+This guarantees complete traceability and code isolation while proving that R and Python engines coexist harmoniously within the same project.
+
+<!-- [Demo 2 embed outputs will be injected in Phase 2] -->

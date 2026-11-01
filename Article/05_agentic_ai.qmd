@@ -1,0 +1,21 @@
+# AI-Assisted Research and the ARTE Skill {#sec-agentic-ai}
+
+<!--
+Tópicos a cobrir (conforme PLANO_ENREDO.md e Fase 5 do PLANO_INFRA.md):
+1. O problema da alucinação estrutural: LLMs quebrando integridade de dados e inventando caminhos.
+2. O ARTE como gaiola determinística: TIER 4.0 como restrição inviolável de I/O e Quarto CLI como ground truth via compilação em lote.
+3. Especificação canônica da Skill do ARTE (.agents/skills/arte-protocol/SKILL.md).
+4. O fluxo colaborativo pesquisador-agente em R e Python.
+-->
+
+The rapid integration of Large Language Models (LLMs) and autonomous AI coding agents into academic research creates unprecedented productivity opportunities, but also severe risks to scientific integrity. Without structural constraints, autonomous agents frequently suffer from *structural hallucination*—overwriting raw data, hardcoding system-dependent absolute file paths, generating unverified outputs, and breaking environment dependencies.
+
+## ARTE 2.0 as a Deterministic Harness
+
+ARTE 2.0 addresses this vulnerability by transforming the scientific repository into a **deterministic harness** for AI agents:
+
+1. **Inviolable I/O Boundaries:** Under the TIER Protocol 4.0, the agent is strictly prohibited from modifying files in `Data/InputData/`. All transformed data must be saved to `Data/AnalysisData/`, and all artifacts to `Output/Results/`.
+2. **Computational Ground Truth:** The agent does not declare an analytical step complete based solely on its own generation; it must validate changes against the Quarto compilation engine (`quarto render`). If compilation fails, the task is marked as unverified.
+3. **Formal Skill Specification:** The project includes a formal Agent Skill (`.agents/skills/arte-protocol/SKILL.md`) that codifies repository rules, relative path requirements, and dual-audience formatting guidelines.
+
+By providing explicit behavioral boundaries, ARTE 2.0 enables researchers to safely pair-program with AI agents while guaranteeing complete computational verifiability.

@@ -1,0 +1,25 @@
+# ARTE 2.0 Architecture {#sec-architecture}
+
+<!--
+Tópicos a cobrir (conforme PLANO_ENREDO.md):
+1. A anatomia do repositório: justificativa técnica do isolamento da pasta Article/ respeitando o TIER 4.0.
+2. Nível 1 (Reprodutibilidade Mínima): TIER 4.0, READMEs e depósito em repositório aberto (OSF/Zenodo).
+3. Nível 2 (Reprodutibilidade Adequada): Git/GitHub, renv/requirements, Quarto CLI e publicação ágil via `quarto publish gh-pages`.
+4. Nível 3 (Reprodutibilidade Completa): Containerização via Docker (headless batch render) e Dev Containers interativos (.devcontainer).
+-->
+
+The architecture of ARTE 2.0 resolves the friction points identified in traditional academic workflows: setup complexity, project-to-project inconsistency, and the disconnect between computation and narrative writing.
+
+## Anatomical Structure of the Compendium
+
+A primary innovation in ARTE 2.0 is the formal isolation of the manuscript files inside the `Article/` directory. By separating the narrative `.qmd` files from the project root, the root directory remains uncluttered and dedicated exclusively to environment configuration files (`_quarto.yml`, dependency lockfiles, container manifests, and automation scripts).
+
+![ARTE 2.0 Folder Anatomy](../Output/arte-folders.jpg){#fig-folders fig-align="center" width="100%"}
+
+## The Three-Tier Reproducibility Spectrum
+
+ARTE 2.0 accommodates varying levels of technical expertise through an incremental adoption spectrum:
+
+1. **Minimal Reproducibility (No Git / No Docker):** Focused on structural compliance through the TIER Protocol 4.0, standardized folder documentation (`README.md`), and permanent archiving in public repositories (OSF or Zenodo).
+2. **Adequate Reproducibility (With Git, Quarto & Lockfiles):** Introduces distributed version control via Git/GitHub, dynamic authoring in Quarto, isolated package dependencies (`renv.lock` for R; `requirements.txt` for Python), and one-command web dissemination via `quarto publish gh-pages`.
+3. **Complete Reproducibility (Containerized & Cloud-Executable):** Encapsulates the entire operating system, language runtimes, fonts, and LaTeX engine within Docker containers, supporting both single-command headless compilation and interactive browser development via Dev Containers and MyBinder.

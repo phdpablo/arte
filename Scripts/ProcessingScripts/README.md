@@ -2,21 +2,24 @@
 
 ## Overview
 
-The `ProcessingScripts` folder holds all scripts for initial processing and cleaning of raw data files. These scripts transform raw data from the `InputData` folder into intermediate forms stored in the `IntermediateData` folder. Good documentation and organization of these scripts are crucial for reproducibility and transparency of data processing.
+The `ProcessingScripts` folder holds all scripts dedicated to initial ingestion, cleaning, harmonization, and preprocessing of raw data files. These scripts read raw files from `Data/InputData/` and write clean, structured datasets to `Data/AnalysisData/` (or intermediate states to `Data/IntermediateData/`).
 
-## Contents
+## Contents and Naming Conventions
 
--   **Processing Scripts**: These scripts handle data cleaning, transformation, and preprocessing. Each script should focus on a specific processing aspect, such as data merging, filtering, or formatting.
+- **Processing Scripts:** Focused on data cleaning, merging, filtering, variable recoding, and imputation.
+- **File Naming:** Use clear, snake_case descriptive filenames:
+  - Examples for R: `import_survey.R`, `clean_financial_data.R`, `merge_sources.R`.
+  - Examples for Python: `import_survey.py`, `clean_financial_data.py`, `merge_sources.py`.
 
-## Guidelines
+## Core Guidelines
 
--   **File Naming**: Use descriptive, consistent names. Names should indicate specific processing tasks. Examples: `clean_data.R`, `merge_datasets.py`, `filter_outliers.R`.
--   **Documentation**: Document each script thoroughly with comments. Explain its purpose, inputs, outputs, and key steps. Note any assumptions or important considerations.
-    -   **Header Comments**: Start each script with a header. Include the script name, author, date, and a brief function description.
-    -   **Inline Comments**: Use inline comments to explain specific lines or sections. This is important for complex tasks.
--   **Modularity**: Write scripts in a modular way. This allows easy updates and code reuse. Separate different processing stages into distinct scripts.
--   **Version Control**: Use version control to track script changes. Record major changes and maintain a version history.
+- **Raw Data Imutability:** Scripts must treat all files in `Data/InputData/` as read-only. Never modify, overwrite, or delete raw input data.
+- **Traceability:** Document every step of data loss or sample reduction (e.g., number of observations excluded due to missingness, filtering criteria, outlier cutoffs).
+- **Functional Paradigm:** Structure processing logic as pure functions or pipeline chains (`|>` in R, `.pipe()` in Pandas).
+- **Style Standards:**
+  - **R:** [Tidyverse Style Guide](https://style.tidyverse.org/).
+  - **Python:** [PEP 8](https://peps.python.org/pep-0008/).
 
 ## Additional Resources
 
-We recommend the [Tidyverse Style Guide](https://style.tidyverse.org/) for standardization. For more detailed instructions, see the [TIER Protocol 4.0 ProcessingScripts Guidelines](https://www.projecttier.org/tier-protocol/protocol-4-0/root/scripts/processing/).
+Consult the [TIER Protocol 4.0 ProcessingScripts Guidelines](https://www.projecttier.org/tier-protocol/protocol-4-0/root/scripts/processing/).

@@ -2,34 +2,29 @@
 
 ## Overview
 
-This folder holds all data files for the project. Its structure supports clear documentation and reproducibility by separating data based on its role in the analysis workflow. It contains three subfolders: `InputData`, `AnalysisData`, and `IntermediateData`.
+The `Data` folder holds all datasets for the research project. Organized in strict compliance with the **TIER Protocol 4.0**, it enforces a clear, auditable separation between raw inputs, intermediate states, and analysis-ready data across three dedicated subfolders.
 
-## Contents
+## Directory Structure
 
-### 1. InputData
+1. **InputData/**
+   - **Purpose:** Stores original, unedited raw data files as collected or received.
+   - **Immutability Rule:** Files in this directory are **strictly read-only**. They must never be edited, overwritten, or cleaned in-place.
+   - **Metadata:** Includes documentation of data provenance, variable codebooks, and licensing/access terms.
+2. **IntermediateData/**
+   - **Purpose:** Stores transient or checkpoint datasets generated during multistage data processing pipelines (e.g., intermediate joins, raw web-scraped dumps, temporary reconciliations).
+3. **AnalysisData/**
+   - **Purpose:** Stores the final, analysis-ready datasets resulting from the processing scripts. All analytical and modeling routines must read from this folder.
+   - **Data Appendix:** Accompanied by data dictionaries and transformation logs describing variables and constructed measures.
 
--   **Purpose**: Stores raw data files used as input for the analysis.
--   **Contents**:
-    -   `Input Data Files`: Raw data files in their original format.
-    -   `Metadata`: Documentation about the data sources, including a `Data Sources Guide` and `Codebooks`.
+## Core Guidelines
 
-### 2. AnalysisData
-
--   **Purpose**: Stores processed data files ready for analysis after cleaning and transformation.
--   **Contents**:
-    -   `Analysis Data Files`: Data files prepared for analysis.
-    -   `The Data Appendix`: Detailed descriptions of the data files, including modifications made from the raw data.
-
-### 3. IntermediateData
-
--   **Purpose**: Stores data files created during processing steps. These are neither raw nor final data, but intermediary products of data transformation processes.
-
-## Guidelines
-
--   **File Naming**: Use descriptive names to easily identify file contents and processing stages. We use PascalCase for subfolder names. For your files, syntax, and functions, we recommend following the standardization proposed by the Tidyverse Style Guide.
--   **Documentation**: Include documentation for each data file. Note its source, transformations applied, and relevance to the analysis.
--   **Version Control**: Use version control to track changes, especially for intermediate and analysis data.
+- **Immutability of Raw Inputs:** All preprocessing scripts must read from `InputData/` and write outputs exclusively to `IntermediateData/` or `AnalysisData/`.
+- **Open Formats:** Whenever possible, store data in non-proprietary open formats (`.csv`, `.tsv`, `.parquet`) alongside explicit encoding standards (UTF-8).
+- **Naming Conventions:** Use clear, consistent filenames in snake_case (e.g., `survey_wave1_clean.csv`).
+- **Style Standards:**
+  - **R:** [Tidyverse Style Guide](https://style.tidyverse.org/).
+  - **Python:** [PEP 8](https://peps.python.org/pep-0008/).
 
 ## Additional Resources
 
-Refer to the [TIER Protocol 4.0 Data Directory Guidelines](https://www.projecttier.org/tier-protocol/protocol-4.0/root/data/) for detailed instructions and best practices.
+Consult the [TIER Protocol 4.0 Data Directory Guidelines](https://www.projecttier.org/tier-protocol/protocol-4.0/root/data/).

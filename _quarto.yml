@@ -8,8 +8,6 @@ project: # https://quarto.org/docs/projects/quarto-projects.html
   # if change this key, maybe you have a problem with the structure output
   output-dir: docs # Directory where the rendered output files will be placed.
   # not change this key if you want to deploy in GitHub Pages
-  post-render: render_cleanup.R # Script to run automatically after rendering is complete.
-  # for clean the output directory after render
 resources: # https://quarto.org/docs/projects/quarto-projects.html#project-resources
   # List of directories containing files needed for rendering (e.g., data, scripts).
   # These are copied to the output directory.
@@ -51,10 +49,11 @@ book: # https://quarto.org/docs/books/index.html
   chapters: # https://quarto.org/docs/books/book-structure.html
     - index.qmd # The main landing page of the book/website.
     - Article/01_intro.qmd # Introduction chapter.
-    - Article/02_background.qmd # Background/Theory chapter.
-    - Article/03_methods.qmd # Methods chapter.
-    - Article/04_results.qmd # Results chapter.
-    - Article/05_conclusion.qmd # Conclusion chapter.
+    - Article/02_background.qmd # Theoretical background and synthesis of the Three Acts.
+    - Article/03_architecture.qmd # ARTE 2.0 architecture and adoption protocol.
+    - Article/04_empirical_demo.qmd # Empirical demonstration and dual-audience design.
+    - Article/05_agentic_ai.qmd # AI-assisted research and the ARTE agent skill.
+    - Article/06_conclusion.qmd # Conclusion and governance agenda.
     - Article/references.qmd # References/Bibliography page.
 
 bibliography: Article/references.bib # https://quarto.org/docs/authoring/citations.html

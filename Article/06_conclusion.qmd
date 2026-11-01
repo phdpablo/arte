@@ -1,0 +1,21 @@
+# Conclusion and Governance Agenda {#sec-conclusion}
+
+<!--
+Tópicos a cobrir (conforme PLANO_ENREDO.md e Fase 6/7 do PLANO_INFRA.md):
+1. Auto-auditoria do compêndio executável (badges, links de replicação, snapshot Zenodo/OSF).
+2. Declaração formal de uso de IA e tecnologias assistivas na pesquisa.
+3. Agenda institucional: superação de PDFs/Word estáticos em teses, dissertações e periódicos.
+-->
+
+The transition toward fully open, reproducible, and verifiable research is an ongoing institutional and cultural journey. ARTE 2.0 demonstrates that high standards of computational reproducibility do not require researchers to become full-time DevOps engineers. By organizing projects around community standards (TIER Protocol 4.0), open publishing engines (Quarto), modern container specifications (Dev Containers), and deterministic AI harnesses, the operational friction of open science is substantially lowered.
+
+## Self-Auditing Compendium
+
+As a self-exemplifying meta-article, this entire document verifies its own claims. The outputs presented throughout this compendium are not static cut-and-paste artifacts, but the direct result of dynamic code execution evaluated at build time. Readers and peer reviewers can independently reproduce the entire manuscript locally via Docker or in the cloud via MyBinder with a single command.
+
+## Institutional Agenda for Graduate Programs and Journals
+
+We conclude with a direct call to academic leaders, editorial boards, and graduate programs:
+1. **Move Beyond Static Manuscripts:** Incorporate reproducible compendia as standard submission artifacts for quantitative theses, dissertations, and journal articles.
+2. **Reward the Process, Not Just the Product:** Realign academic evaluation metrics to value transparency, open code, and data curation alongside traditional citation metrics.
+3. **Adopt Deterministic Standards for AI Integration:** Establish clear institutional guidelines that require AI-assisted analyses to be audited within verifiable computational structures like ARTE 2.0.
