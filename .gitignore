@@ -12,8 +12,15 @@ _temp/
 _freeze/
 /site_libs/
 Article/*._files/
+*_files/
+**/*_files/
 docs/
 *.tex
+
+# Python
+.venv/
+__pycache__/
+*.pyc
 
 # Management
 Adm/

@@ -145,29 +145,21 @@ A síntese visual do modelo empírico ajustado é apresentada por meio de um dia
 A @fig-cfa-model ilustra a topologia do modelo confirmatório com os coeficientes padronizados e a covariância residual entre Q3 e Q4.
 
 ```{r}
-#| label: fig-cfa-model
-#| fig-cap: >-
-#|   Diagrama de caminhos do modelo de quatro fatores do WHOQOL-Bref com estimativas padronizadas.
-#|   *Nota.* PSI = psicológico; FIS = físico; SOC = relações sociais;
-#|   AMB = meio ambiente. Coeficientes nas trajetórias correspondem a cargas fatoriais padronizadas.
-#| fig-alt: "Diagrama de caminhos da análise fatorial confirmatória com estimativas padronizadas."
-#| fig-width: 10
-#| fig-height: 8
-#| fig-align: center
-#| echo: false
+#| label: export-cfa-model
+#| include: false
 
 # Exportar a figura em alta resolucao para o diretorio de resultados
 dir.create(here::here("Output", "Results", "Figures"), recursive = TRUE, showWarnings = FALSE)
+cfa_fig_path <- here::here("Output", "Results", "Figures", "fig-cfa-model.png")
 grDevices::png(
-  filename = here::here("Output", "Results", "Figures", "fig-cfa-model.png"),
+  filename = cfa_fig_path,
   width = 10, height = 8, units = "in", res = 300
 )
 plot_cfa(cfa_fit, color = "BW", node_labels = LABELS, what_labels = "std")
 invisible(grDevices::dev.off())
-
-# Renderizar o diagrama no fluxo do manuscrito
-plot_cfa(cfa_fit, color = "BW", node_labels = LABELS, what_labels = "std")
 ```
+
+![Diagrama de caminhos do modelo de quatro fatores do WHOQOL-Bref com estimativas padronizadas. *Nota.* PSI = psicológico; FIS = físico; SOC = relações sociais; AMB = meio ambiente. Coeficientes nas trajetórias correspondem a cargas fatoriais padronizadas.](../Output/Results/Figures/fig-cfa-model.png){#fig-cfa-model width="80%" fig-align="center" fig-alt="Diagrama de caminhos da análise fatorial confirmatória com estimativas padronizadas."}
 
 :::: {.content-visible unless-format="pdf"}
 
@@ -212,13 +204,63 @@ plot_cfa(cfa_fit, color = "BW", node_labels = LABELS, what_labels = "std")
 
 ## Demonstração 2: Visualização de Dados em Python {#sec-demo-python}
 
-Esta seção demonstra a segregação funcional recomendada pelo Protocolo TIER 4.0 para etapas computacionalmente intensivas ou desacopladas da narrativa. A lógica do tratamento e da visualização reside integralmente em `Scripts/AnalysisScripts/data_visualization_python.qmd`, empregando Python, `pandas` e `matplotlib`.
+Esta seção demonstra a segregação funcional recomendada pelo Protocolo TIER 4.0 para rotinas analíticas desacopladas da narrativa textual. Enquanto no Demo 1 o código foi executado *in-line* via motor Knitr (R), esta demonstração executa rotinas em Python via motor Jupyter, consumindo os microdados imutáveis de precificação de gemas em `Data/InputData/diamonds.csv`.
 
-Em vez de replicar o código analítico dentro do capítulo, o manuscrito consome diretamente os artefatos visuais e tabulares gerados por meio do shortcode nativo do Quarto:
+A lógica computacional reside integralmente no Jupyter Notebook `Scripts/AnalysisScripts/demo_python.ipynb`. O manuscrito atua exclusivamente como orquestrador editorial, ilustrando duas modalidades distintas de incorporação de resultados:
 
-```markdown
-{{< embed ../Scripts/AnalysisScripts/data_visualization_python.qmd#fig-py-demo >}}
-{{< embed ../Scripts/AnalysisScripts/data_visualization_python.qmd#tbl-py-demo >}}
-```
+1. **Ingestão via Shortcode Nativo (`{{< embed >}}`)**: Utilizada para extrair diretamente células executadas de cadernos Jupyter (`.ipynb`), preservando a formatação estruturada da tabela e viabilizando a referência cruzada nativa (@tbl-diamonds-summary) sem duplicação de sintaxe no texto.
+2. **Ingestão de Artefatos Persistidos em Disco com Layout Responsivo**: Utilizada para composições gráficas avançadas, alternando entre abas interativas no formato HTML (`.panel-tabset`) e matriz balanceada de subfiguras no formato impresso em PDF (`layout-ncol=2`).
 
-Esse procedimento assegura rastreabilidade integral e modularidade, comprovando a coexistência harmônica dos motores Knitr e Jupyter no mesmo projeto de pesquisa.
+### Estatísticas descritivas por qualidade de lapidação {#sec-diamonds-table}
+
+A @tbl-diamonds-summary sintetiza o volume de observações, os preços médios e medianos, a dispersão estatística e o peso médio em quilates para cada uma das cinco classes de corte (*Fair* a *Ideal*). A tabela é capturada diretamente do caderno computacional Python via shortcode de embutimento:
+
+{{< embed ../Scripts/AnalysisScripts/demo_python.ipynb#tbl-diamonds-summary >}}
+
+Observa-se a clássica dinâmica de precificação do setor: pedras com lapidação *Fair* apresentam preço médio superior decorrente do maior peso médio em quilates (`Quilate`), ao passo que pedras de corte *Ideal* concentram-se em tamanhos menores com maior valor agregado por unidade de massa.
+
+### Análise multidimensional dos 4 Cs {#sec-diamonds-figures}
+
+A avaliação de diamantes na literatura de gemologia e economia de bens de luxo apoia-se convencionalmente nos **4 Cs**: Quilate (*Carat*), Lapidação (*Cut*), Cor (*Color*) e Claridade (*Clarity*). 
+
+Para apresentar as quatro distribuições sem poluir o fluxo de leitura, aplica-se o padrão responsivo demonstrado no projeto *CIER*:
+- **No compêndio web (HTML)**: O leitor navega entre as dimensões por meio de um painel de abas interativo (`.panel-tabset`), inspecionando cada atributo no mesmo espaço visual.
+- **No manuscrito de submissão (PDF)**: O documento reorganiza automaticamente os quatro artefatos salvos em `Output/Results/Figures/` em uma grade balanceada de duas colunas (`layout-ncol=2`), garantindo diagramação editorial enxuta.
+
+::: {.content-visible when-format="html"}
+::: {.panel-tabset}
+
+#### Quilate (Carat)
+
+![Dispersão de Preço vs. Peso em Quilates com curva de tendência](../Output/Results/Figures/fig-diamonds-carat.png){#fig-diamonds-carat width="75%" fig-align="center" fig-alt="Dispersão de preço versus peso em quilates com reta de regressão."}
+
+#### Lapidação (Cut)
+
+![Distribuição de preços por qualidade de corte](../Output/Results/Figures/fig-diamonds-cut.png){#fig-diamonds-cut width="75%" fig-align="center" fig-alt="Boxplot de preço por qualidade de lapidação."}
+
+#### Cor (Color)
+
+![Distribuição de preços por escala de cor (J a D)](../Output/Results/Figures/fig-diamonds-color.png){#fig-diamonds-color width="75%" fig-align="center" fig-alt="Boxplot de preço por escala de cor."}
+
+#### Claridade (Clarity)
+
+![Distribuição de preços por grau de pureza](../Output/Results/Figures/fig-diamonds-clarity.png){#fig-diamonds-clarity width="75%" fig-align="center" fig-alt="Boxplot de preço por pureza microscópica."}
+
+:::
+:::
+
+::: {.content-visible unless-format="html"}
+::: {#fig-diamonds-panel layout-ncol=2}
+
+![Quilate (*Carat*)](../Output/Results/Figures/fig-diamonds-carat.png){#fig-diamonds-carat-pdf}
+
+![Lapidação (*Cut*)](../Output/Results/Figures/fig-diamonds-cut.png){#fig-diamonds-cut-pdf}
+
+![Cor (*Color*)](../Output/Results/Figures/fig-diamonds-color.png){#fig-diamonds-color-pdf}
+
+![Claridade (*Clarity*)](../Output/Results/Figures/fig-diamonds-clarity.png){#fig-diamonds-clarity-pdf}
+
+Painel dos 4 Cs da precificação de diamantes: Quilate, Lapidação, Cor e Claridade.
+:::
+:::
+

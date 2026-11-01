@@ -17,7 +17,7 @@ cfa_model <- '
   social =~ Q20 + Q21 + Q22
   environment =~ Q8 + Q9 + Q12 + Q13 + Q14 + Q23 + Q24 + Q25
 
-  # Freely estimated factor covariances; unit latent variances (std.lv = TRUE)
+  # Freely estimated factor covariances
   psycho ~~ physical + social + environment
   physical ~~ social + environment
   social ~~ environment
