@@ -1,12 +1,11 @@
 @echo off
 setlocal
 
-:: Use the parent directory's name as the project name
 for %%i in ("%cd%\..") do set PROJECT_NAME=%%~ni
 
-echo Stopping and removing the RStudio container for project '%PROJECT_NAME%'...
-docker-compose -p %PROJECT_NAME% down
-echo Environment stopped.
+echo Interrompendo ambiente ARTE 2.0 para o projeto '%PROJECT_NAME%'...
+docker compose -f "%~dp0docker-compose.yml" -p %PROJECT_NAME% down
+echo Ambiente finalizado com seguranca. Seus dados e caches foram preservados.
 
 endlocal
 exit /b 0

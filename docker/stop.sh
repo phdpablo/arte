@@ -1,8 +1,11 @@
 #!/bin/bash
+set -e
 
-# Use the parent directory's name as the project name
-PROJECT_NAME=$(basename "$(dirname "$PWD")")
+COMPOSE_FILE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/docker-compose.yml"
+export PROJECT_NAME=$(basename "$(dirname "$PWD")")
 
-echo "🛑 Stopping and removing the RStudio container for project '$PROJECT_NAME'..."
-docker-compose -p "$PROJECT_NAME" down
-echo "✅ Environment stopped."
+echo "Interrompendo ambiente ARTE 2.0 para o projeto '$PROJECT_NAME'..."
+docker compose -f "$COMPOSE_FILE" -p "$PROJECT_NAME" down
+echo "Ambiente finalizado com seguranca. Seus dados e caches foram preservados."
+
+exit 0

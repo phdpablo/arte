@@ -8,6 +8,9 @@ project: # https://quarto.org/docs/projects/quarto-projects.html
   # if change this key, maybe you have a problem with the structure output
   output-dir: docs # Directory where the rendered output files will be placed.
   # not change this key if you want to deploy in GitHub Pages
+  render:
+    - index.qmd
+    - Article/*.qmd
   pre-render:
     - jupyter nbconvert --execute --to notebook --inplace Scripts/AnalysisScripts/demo_python.ipynb
 resources: # https://quarto.org/docs/projects/quarto-projects.html#project-resources
