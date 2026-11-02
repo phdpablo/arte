@@ -1,0 +1,33 @@
+# Git
+.git/
+.gitignore
+
+# Python local environments and cache
+.venv/
+__pycache__/
+*.pyc
+_environment
+
+# R local libraries and caches
+renv/library/
+renv/local/
+renv/staging/
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Quarto builds and caches
+.quarto/
+_book/
+_site/
+_temp/
+_freeze/
+docs/
+*.tex
+
+# Docker cache
+docker/cache/
+
+# Admin and internal docs
+Adm/

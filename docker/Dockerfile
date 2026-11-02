@@ -1,71 +1,95 @@
-# This file defines how to build a custom Docker image
-# based on the rocker/verse image for the article template.
+# =============================================================================
+# ARTE 2.0 - Article Reproducible Template & Environment (R + Python + Quarto)
+# =============================================================================
+# Base Image: Official Rocker Verse matching project R version (4.5.2)
+FROM rocker/verse:4.5.2
 
-# --- Base Image ---
-# Use the official rocker/verse version 4.5.1 as the starting point.
-# This image includes R, RStudio Server, Quarto, Pandoc, and TinyTeX pre-installed.
-FROM rocker/verse:4.5.1
-
-# --- Image Metadata ---
-# Add labels to the image for identification and documentation purposes.
-# These are useful metadata but do not affect the container's functionality.
 LABEL maintainer="Pablo Rogers <pablorogers@ufu.br>" \
-      version="4.5.1" \
-      description="RStudio/Quarto with TIER Protocol 4.0 environment for reproducible research projects."
+      version="2.0.0" \
+      description="Container for the ARTE 2.0 executable research compendium."
 
-# --- renv Configuration ---
-# Set environment variables to configure where renv stores its cache
-# and the installed package library.
-# These paths are used later to create directories and mount volumes.
+USER root
+
+# 1. Instalar dependencias de sistema e runtime Python
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    python3 \
+    python3-pip \
+    python3-venv \
+    python3-dev \
+    build-essential \
+    libxml2-dev \
+    libssl-dev \
+    libcurl4-openssl-dev \
+    libzmq3-dev \
+    uuid-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# 2. Atualizar Quarto CLI para a versao canonica do projeto (1.9.37)
+ARG QUARTO_VERSION="1.9.37"
+RUN curl -o quarto.deb -fsSL "https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-amd64.deb" && \
+    (dpkg -i quarto.deb || apt-get install -fy) && \
+    rm quarto.deb
+
+# 3. Criar ambiente virtual Python isolado (/opt/venv) e caminhos de cache
+ENV VIRTUAL_ENV=/opt/venv
+RUN python3 -m venv $VIRTUAL_ENV && \
+    chown -R rstudio:rstudio $VIRTUAL_ENV
+
+ENV PATH="$VIRTUAL_ENV/bin:$PATH"
+ENV QUARTO_PYTHON=/opt/venv/bin/python
 ENV RENV_PATHS_CACHE=/renv/cache
-# Path for the global renv cache (stores .tar.gz of downloaded packages).
 ENV RENV_PATHS_LIBRARY=/renv/library
-# Path for the R package library installed by renv for this project.
 
-# --- Create Directories and Set Permissions ---
-# Create the necessary directories for the project and renv paths.
-# Ensure the 'rstudio' user (default for rocker/verse) has read and write
-# permissions on these directories.
-# /project: Main working directory where the project will be mounted.
-RUN mkdir -p /project ${RENV_PATHS_CACHE} ${RENV_PATHS_LIBRARY} && \
-    chown -R rstudio:rstudio /project ${RENV_PATHS_CACHE} ${RENV_PATHS_LIBRARY}
+# Configurar diretorio do projeto em /home/rstudio/project com link em /project
+RUN mkdir -p /home/rstudio/project ${RENV_PATHS_CACHE} ${RENV_PATHS_LIBRARY} && \
+    ln -s /home/rstudio/project /project && \
+    chown -R rstudio:rstudio /home/rstudio/project ${RENV_PATHS_CACHE} ${RENV_PATHS_LIBRARY}
 
-# --- Set Working Directory ---
-# Set the default working directory inside the container.
-# All subsequent commands (COPY, RUN) will be executed here.
-WORKDIR /project
+WORKDIR /home/rstudio/project
 
-# --- Copy renv Configuration Files ---
-# Copy necessary renv files from the build context (your local system)
-# to the working directory inside the container.
-# These files are essential for renv to function correctly.
-COPY ../renv.lock renv.lock
-# The lock file defining the exact versions of R packages.
-COPY ../.Rprofile .Rprofile
-# The profile file that activates renv when R starts.
-COPY ../renv/activate.R renv/activate.R
-# The renv activation script.
-COPY ../renv/settings.json renv/settings.json
-# The renv settings for the project.
+# 4. Copiar manifestos de dependencia (R e Python)
+COPY renv.lock renv.lock
+COPY .Rprofile .Rprofile
+COPY _dependencies.R _dependencies.R
+COPY renv/activate.R renv/activate.R
+COPY renv/settings.json renv/settings.json
+COPY requirements.txt requirements.txt
 
-# --- Restore R Packages via renv ---
-# Run the R command to restore R packages listed in renv.lock.
-# This installs the packages at the versions specified into the directory
-# defined by RENV_PATHS_LIBRARY.
-# The -s flag makes the R execution quieter.
+# 5. Instalar dependencias Python e expor binarios globalmente
+RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
+    pip install --no-cache-dir -r requirements.txt && \
+    ln -sf /opt/venv/bin/* /usr/local/bin/
+
+# 6. Restaurar dependencias R via renv e registrar IRkernel
 RUN R -s -e "renv::restore()"
+RUN R --vanilla -e "install.packages('IRkernel', repos = 'https://p3m.dev/cran/latest'); IRkernel::installspec(user = FALSE)" || true
 
-# --- Install Additional LaTeX Packages ---
-# Run an R command to install specific LaTeX packages using TinyTeX.
-# These packages are often needed for rendering Quarto documents
-# to PDF and might not be included in the default TinyTeX installation
-# or are not managed directly by renv (which manages R packages).
-# tinytex::tlmgr_install is the R function from the 'tinytex' package
-# that calls the TeX Live manager (tlmgr) to install LaTeX packages.
-# Update tlmgr and LaTeX kernel first
-RUN tlmgr update --self --all
-# Then install the required packages
-RUN R -e "tinytex::tlmgr_install(c('amsfonts', 'unicode-math', 'booktabs', 'caption', 'float', 'pgf', 'environ', 'pdfcol', 'fontawesome5', 'tcolorbox'))"
+# 7. Instalar e configurar TinyTeX com todas as fontes e pacotes de idioma
+RUN su - rstudio -c "quarto install tinytex --no-prompt" && \
+    ln -sf /home/rstudio/.TinyTeX/bin/x86_64-linux/* /usr/local/bin/ && \
+    tlmgr update --self --all && \
+    tlmgr install amsfonts unicode-math booktabs caption float pgf environ pdfcol fontawesome5 tcolorbox luatexbase babel-portuges selnolig hyphen-portuguese && \
+    chown -R rstudio:rstudio /home/rstudio/.TinyTeX
 
-# Note: Port 8787 (default for RStudio Server) is automatically exposed by the base image.
-# An explicit CMD is not needed as the base image already defines the command to start RStudio Server.
+# 8. Configurar RStudio Server e JupyterLab para abrir no projeto e exibir HTML formatado
+RUN mkdir -p /etc/rstudio /home/rstudio/.config/rstudio /etc/jupyter /home/rstudio/.jupyter && \
+    echo "session-default-working-dir=/home/rstudio/project" >> /etc/rstudio/rsession.conf && \
+    echo '{"initial_working_directory": "/home/rstudio/project"}' > /home/rstudio/.config/rstudio/rstudio-prefs.json && \
+    chown -R rstudio:rstudio /home/rstudio/.config /home/rstudio/.jupyter
+
+COPY docker/jupyter_server_config.py /etc/jupyter/jupyter_server_config.py
+RUN cp /etc/jupyter/jupyter_server_config.py /home/rstudio/.jupyter/jupyter_server_config.py && \
+    chown rstudio:rstudio /home/rstudio/.jupyter/jupyter_server_config.py
+
+# 9. Copiar script de orquestracao e compendio completo (Modo Publicacao / Self-Contained)
+COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh && chmod +x /usr/local/bin/entrypoint.sh
+
+COPY --chown=rstudio:rstudio . /home/rstudio/project
+
+# Expor portas de servico: 8787 (RStudio Server) e 8888 (JupyterLab)
+EXPOSE 8787 8888
+
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+CMD ["all"]
