@@ -145,21 +145,26 @@ A síntese visual do modelo empírico ajustado é apresentada por meio de um dia
 A @fig-cfa-model ilustra a topologia do modelo confirmatório com os coeficientes padronizados e a covariância residual entre Q3 e Q4.
 
 ```{r}
-#| label: export-cfa-model
-#| include: false
+#| label: fig-cfa-model
+#| fig-cap: >-
+#|   Diagrama de caminhos do modelo de quatro fatores do WHOQOL-Bref com estimativas padronizadas.
+#|   *Nota.* PSI = psicológico; FIS = físico; SOC = relações sociais; AMB = meio ambiente. Coeficientes
+#|   nas trajetórias correspondem a cargas fatoriais padronizadas.
+#| fig-alt: "Diagrama de caminhos da análise fatorial confirmatória com estimativas padronizadas."
+#| fig-width: 10
+#| fig-height: 8
+#| fig-align: center
+#| echo: false
 
-# Exportar a figura em alta resolucao para o diretorio de resultados
-dir.create(here::here("Output", "Results", "Figures"), recursive = TRUE, showWarnings = FALSE)
-cfa_fig_path <- here::here("Output", "Results", "Figures", "fig-cfa-model.png")
-grDevices::png(
-  filename = cfa_fig_path,
-  width = 10, height = 8, units = "in", res = 300
+# Renderizar no documento e salvar copia em Output/Results/Figures
+plot_cfa(
+  cfa_fit,
+  color = "BW",
+  node_labels = LABELS,
+  what_labels = "std",
+  filename = here::here("Output", "Results", "Figures", "fig-cfa-model.png")
 )
-plot_cfa(cfa_fit, color = "BW", node_labels = LABELS, what_labels = "std")
-invisible(grDevices::dev.off())
 ```
-
-![Diagrama de caminhos do modelo de quatro fatores do WHOQOL-Bref com estimativas padronizadas. *Nota.* PSI = psicológico; FIS = físico; SOC = relações sociais; AMB = meio ambiente. Coeficientes nas trajetórias correspondem a cargas fatoriais padronizadas.](../Output/Results/Figures/fig-cfa-model.png){#fig-cfa-model width="80%" fig-align="center" fig-alt="Diagrama de caminhos da análise fatorial confirmatória com estimativas padronizadas."}
 
 :::: {.content-visible unless-format="pdf"}
 
@@ -175,27 +180,24 @@ Utilizam-se o objeto ajustado `cfa_fit`, previamente gerado na etapa de estimaç
 
 **Procedimento**
 
-A rotina consome o modelo ajustado `cfa_fit` via pacote `semPlot`. O argumento `what_labels = "std"` plota os coeficientes padronizados sobre as trajetórias direcionais e bidirecionais. O parâmetro `color = "BW"` padroniza o traçado em preto e branco com fundo neutro para publicação formal, e `LABELS` renomeia os nós latentes para siglas concisas em português. O diagrama é persistido em alta resolução em `Output/Results/Figures/fig-cfa-model.png`.
+A rotina consome o modelo ajustado `cfa_fit` via pacote `semPlot`. O argumento `what_labels = "std"` plota os coeficientes padronizados sobre as trajetórias direcionais e bidirecionais. O parâmetro `color = "BW"` padroniza o traçado em preto e branco com fundo neutro para publicação formal, e `LABELS` renomeia os nós latentes para siglas concisas em português. O argumento opcional `filename` persiste automaticamente o arquivo em alta resolução (300 DPI) em `Output/Results/Figures/fig-cfa-model.png` para conformidade com o Protocolo TIER 4.0, enquanto a renderização no documento é governada nativamente pelas diretivas de bloco do Quarto (`#| fig-width`, `#| fig-height`, `#| fig-cap`).
 
 **Execução e resultado**
 
-Execute o bloco para renderizar o diagrama com estimativas numéricas e atualizar o arquivo vetorial rasterizado no disco.
+Execute o bloco para compilar diretamente o diagrama no documento dinâmico e sincronizar o arquivo de alta resolução no disco.
 
 ```{r}
 #| eval: false
 #| code-fold: true
 
-# Exportar a figura em alta resolucao
-dir.create(here::here("Output", "Results", "Figures"), recursive = TRUE, showWarnings = FALSE)
-grDevices::png(
-  filename = here::here("Output", "Results", "Figures", "fig-cfa-model.png"),
-  width = 10, height = 8, units = "in", res = 300
+# Renderizar no documento e persistir copia em Output/Results/Figures
+plot_cfa(
+  cfa_fit,
+  color = "BW",
+  node_labels = LABELS,
+  what_labels = "std",
+  filename = here::here("Output", "Results", "Figures", "fig-cfa-model.png")
 )
-plot_cfa(cfa_fit, color = "BW", node_labels = LABELS, what_labels = "std")
-invisible(grDevices::dev.off())
-
-# Exibir no documento
-plot_cfa(cfa_fit, color = "BW", node_labels = LABELS, what_labels = "std")
 ```
 
 :::

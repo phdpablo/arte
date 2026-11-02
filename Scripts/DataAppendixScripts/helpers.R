@@ -20,7 +20,11 @@ plot_cfa <- function(
   what_labels = "est",
   node_labels = NULL,
   layout = "circle",
-  color = "color"
+  color = "color",
+  filename = NULL,
+  width = 10,
+  height = 8,
+  res = 300
 ) {
   color <- match.arg(color, c("color", "BW"))
 
@@ -78,6 +82,20 @@ plot_cfa <- function(
     arguments$label.color <- "black"
     arguments$edge.label.color <- "black"
   }
+
+  if (!is.null(filename)) {
+    dir.create(dirname(filename), recursive = TRUE, showWarnings = FALSE)
+    grDevices::png(
+      filename = filename,
+      width = width,
+      height = height,
+      units = "in",
+      res = res
+    )
+    do.call(semPlot::semPaths, arguments)
+    invisible(grDevices::dev.off())
+  }
+
   do.call(semPlot::semPaths, arguments)
 }
 
