@@ -15,9 +15,6 @@ services:
   # SERVIÇO PRINCIPAL: Desenvolvimento Ativo (Dual IDE + Cache Local por Projeto)
   # ===========================================================================
   dev:
-    build:
-      context: ..
-      dockerfile: docker/Dockerfile
     image: phdpablo/arte:2.0
     container_name: ${PROJECT_NAME:-arte}-dev
     ports:
@@ -63,9 +60,6 @@ services:
   # SERVIÇO DEDICADO: RStudio Server (Porta 8787)
   # ===========================================================================
   rstudio:
-    build:
-      context: ..
-      dockerfile: docker/Dockerfile
     image: phdpablo/arte:2.0
     container_name: ${PROJECT_NAME:-arte}-rstudio
     ports:
@@ -101,9 +95,6 @@ services:
   # SERVIÇO DEDICADO: JupyterLab (Porta 8888)
   # ===========================================================================
   jupyter:
-    build:
-      context: ..
-      dockerfile: docker/Dockerfile
     image: phdpablo/arte:2.0
     container_name: ${PROJECT_NAME:-arte}-jupyter
     ports:
@@ -141,9 +132,6 @@ services:
   # SERVIÇO DE AUDITORIA: Headless Compilation (Para Avaliadores e Periódicos)
   # ===========================================================================
   audit:
-    build:
-      context: ..
-      dockerfile: docker/Dockerfile
     image: phdpablo/arte:2.0
     container_name: ${PROJECT_NAME:-arte}-audit
     volumes:

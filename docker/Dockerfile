@@ -63,7 +63,7 @@ RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
 
 # 6. Restaurar dependencias R via renv e registrar IRkernel
 RUN R -s -e "renv::restore()"
-RUN R --vanilla -e "install.packages('IRkernel', repos = 'https://p3m.dev/cran/latest'); IRkernel::installspec(user = FALSE)" || true
+RUN R --vanilla -e "install.packages(c('IRkernel', 'languageserver', 'httpgd'), repos = 'https://p3m.dev/cran/latest'); IRkernel::installspec(user = FALSE)" || true
 
 # 7. Instalar e configurar TinyTeX com todas as fontes e pacotes de idioma
 RUN su - rstudio -c "quarto install tinytex --no-prompt" && \

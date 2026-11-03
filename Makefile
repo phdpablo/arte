@@ -71,4 +71,4 @@ docker-down:
 	docker compose -f $(COMPOSE_FILE) down
 
 docker-build:
-	docker compose -f $(COMPOSE_FILE) build dev
+	docker build -t phdpablo/arte:2.0 -f docker/Dockerfile .
