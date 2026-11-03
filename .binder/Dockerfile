@@ -24,7 +24,11 @@ ENV PATH="/opt/venv/bin:/home/rstudio/.TinyTeX/bin/x86_64-linux:${PATH}"
 
 WORKDIR ${HOME}/project
 
-# Limpar o ENTRYPOINT para que o MyBinder (repo2docker) execute jupyterhub-singleuser diretamente
+# Copiar arquivos atualizados do repositorio para dentro do workspace do usuario
+COPY --chown=rstudio:rstudio . ${HOME}/project
+
+# Limpar o ENTRYPOINT herdado e definir o comando padrao esperado pelo MyBinder
 ENTRYPOINT []
+CMD ["jupyterhub-singleuser"]
 
 USER ${NB_USER}
