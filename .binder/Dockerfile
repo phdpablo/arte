@@ -1,34 +1,27 @@
 # =============================================================================
 # ARTE 2.0 - MyBinder.org Environment
 # =============================================================================
-# Base Image: Imagem temporaria de teste no Docker Hub (phdpablo/arte:teste)
-# Contem R 4.5.2, Python 3.12, Quarto 1.9.37, TinyTeX 2026, IRkernel e bibliotecas.
-# Elimina a necessidade de compilar pacotes do zero no MyBinder (reduz de 15min para segundos).
-FROM phdpablo/arte:teste
+# Imagem oficial canonica do Rocker para MyBinder:
+# - R 4.4.2 + RStudio Server pre-instalados
+# - Python + JupyterLab + jupyter-rsession-proxy pre-configurados em /opt/venv
+# - Quarto CLI pre-instalado
+# Projetada nativamente para compatibilidade com o Kubernetes do MyBinder.org
+FROM rocker/binder:4.4.2
 
 LABEL maintainer="Pablo Rogers <pablorogers@ufu.br>" \
       description="Ambiente MyBinder para reproducao interativa do ARTE 2.0"
 
-USER root
+# Copiar arquivos do compendio para o diretorio inicial do usuario rstudio
+COPY --chown=rstudio:rstudio . /home/rstudio
 
-# Instalar jupyterhub (fornece jupyterhub-singleuser para o MyBinder) e jupyter-rsession-proxy
-RUN /opt/venv/bin/pip install --no-cache-dir jupyterhub jupyter-rsession-proxy && \
-    ln -sf /opt/venv/bin/* /usr/local/bin/
+WORKDIR /home/rstudio
 
-# Configuracao de usuario compativel com o repo2docker do MyBinder
-ARG NB_USER=rstudio
-ARG NB_UID=1000
-ENV USER=${NB_USER}
-ENV HOME=/home/${NB_USER}
-ENV PATH="/opt/venv/bin:/home/rstudio/.TinyTeX/bin/x86_64-linux:${PATH}"
+# Restaurar dependencias do R (renv)
+RUN R -s -e "renv::restore(prompt = FALSE)"
 
-WORKDIR ${HOME}/project
+# Instalar dependencias Python do compendio no venv padrao do Jupyter
+RUN if [ -f requirements.txt ]; then /opt/venv/bin/pip install --no-cache-dir -r requirements.txt; fi
 
-# Copiar arquivos atualizados do repositorio para dentro do workspace do usuario
-COPY --chown=rstudio:rstudio . ${HOME}/project
+# Instalar TinyTeX via Quarto para renderizacao de PDF
+RUN quarto install tinytex --no-prompt || true
 
-# Limpar o ENTRYPOINT herdado e definir o comando padrao esperado pelo MyBinder
-ENTRYPOINT []
-CMD ["jupyterhub-singleuser"]
-
-USER ${NB_USER}

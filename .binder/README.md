@@ -26,7 +26,7 @@ Clique no badge abaixo para inicializar o ARTE 2.0 diretamente no seu navegador:
 
 ## Como Utilizar no MyBinder
 
-1. **Inicialização Instantânea:** Graças à imagem canônica `phdpablo/arte:2.0`, o MyBinder não precisa compilar dezenas de bibliotecas do zero. A sessão inicia em poucos segundos.
+1. **Inicialização Automatizada:** Graças à imagem oficial `rocker/binder:4.4.2` e ao cache do MyBinder, o ambiente é instanciado com RStudio Server, JupyterLab e Python pré-configurados.
 2. **Ambiente Poliglota no JupyterLab:** A interface padrão abre no **JupyterLab**, onde você pode:
    - Executar cadernos Python (`Scripts/AnalysisScripts/demo_python.ipynb`);
    - Abrir cadernos em R usando o kernel nativo `IRkernel`;
