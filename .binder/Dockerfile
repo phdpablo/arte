@@ -11,8 +11,8 @@ LABEL maintainer="Pablo Rogers <pablorogers@ufu.br>" \
 
 USER root
 
-# Instalar jupyter-rsession-proxy para exibir o botao do RStudio Server dentro do JupyterLab
-RUN /opt/venv/bin/pip install --no-cache-dir jupyter-rsession-proxy && \
+# Instalar jupyterhub (fornece jupyterhub-singleuser para o MyBinder) e jupyter-rsession-proxy
+RUN /opt/venv/bin/pip install --no-cache-dir jupyterhub jupyter-rsession-proxy && \
     ln -sf /opt/venv/bin/* /usr/local/bin/
 
 # Configuracao de usuario compativel com o repo2docker do MyBinder
@@ -20,6 +20,11 @@ ARG NB_USER=rstudio
 ARG NB_UID=1000
 ENV USER=${NB_USER}
 ENV HOME=/home/${NB_USER}
+ENV PATH="/opt/venv/bin:/home/rstudio/.TinyTeX/bin/x86_64-linux:${PATH}"
 
 WORKDIR ${HOME}/project
+
+# Limpar o ENTRYPOINT para que o MyBinder (repo2docker) execute jupyterhub-singleuser diretamente
+ENTRYPOINT []
+
 USER ${NB_USER}
