@@ -1,0 +1,28 @@
+{
+  "name": "ARTE 2.0 (R + Python + Quarto)",
+  "dockerComposeFile": [
+    "../docker/docker-compose.yml"
+  ],
+  "service": "dev",
+  "workspaceFolder": "/home/rstudio/project",
+  "remoteUser": "rstudio",
+  "overrideCommand": false,
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "r.rpath.linux": "/usr/local/bin/R",
+        "python.defaultInterpreterPath": "/opt/venv/bin/python",
+        "quarto.path": "/opt/quarto/bin/quarto",
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "quarto.render.browser": "none"
+      },
+      "extensions": [
+        "quarto.quarto",
+        "REditorSupport.r",
+        "ms-python.python",
+        "ms-toolsai.jupyter"
+      ]
+    }
+  },
+  "forwardPorts": [8787, 8888]
+}

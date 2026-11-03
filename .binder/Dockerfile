@@ -1,44 +1,25 @@
-# This file defines how to build a custom Docker image
-# based on the rocker/binder image for MyBinder.org compatibility. 
-# Unlike the docker/Dockerfile (for local development with RStudio),
-# this image is designed for ephemeral, read-only reproducibility checks.
+# =============================================================================
+# ARTE 2.0 - MyBinder.org Environment
+# =============================================================================
+# Base Image: Imagem temporaria de teste no Docker Hub (phdpablo/arte:teste)
+# Contem R 4.5.2, Python 3.12, Quarto 1.9.37, TinyTeX 2026, IRkernel e bibliotecas.
+# Elimina a necessidade de compilar pacotes do zero no MyBinder (reduz de 15min para segundos).
+FROM phdpablo/arte:teste
 
-# --- Base Image ---
-# Use the official rocker/binder version 4.4.2 as the starting point. 
-# This image includes R, RStudio Server, Quarto, Pandoc, and JupyterHub
-# pre-installed, and is specifically designed for MyBinder.org. 
-FROM rocker/binder:4.4.2
-
-# --- Image Metadata ---
-# Add labels to the image for identification and documentation purposes.
-# These are useful metadata but do not affect the container's functionality. 
 LABEL maintainer="Pablo Rogers <pablorogers@ufu.br>" \
-      description="MyBinder environment for ARTE"
+      description="Ambiente MyBinder para reproducao interativa do ARTE 2.0"
 
-# --- Copy Project Files ---
-# Copy the entire project to the container's home directory. 
-# This includes all source files, data, and documentation. 
-COPY --chown=rstudio .  /home/rstudio
+USER root
 
-# --- Restore R Packages via renv ---
-# Run the R command to restore R packages listed in renv.lock.
-# This installs the packages at the versions specified into the directory
-# defined by RENV_PATHS_LIBRARY. 
-# The -s flag makes the R execution quieter. 
-RUN R -s -e "renv::restore()"
+# Instalar jupyter-rsession-proxy para exibir o botao do RStudio Server dentro do JupyterLab
+RUN /opt/venv/bin/pip install --no-cache-dir jupyter-rsession-proxy && \
+    ln -sf /opt/venv/bin/* /usr/local/bin/
 
-# --- Install TinyTeX via Quarto ---
-# Install TinyTeX using Quarto's built-in installer.
-# This provides a lightweight LaTeX distribution (~150MB) that is
-# compatible with current CTAN repositories and automatically installs
-# missing LaTeX packages during PDF rendering.
-# Note: rocker/binder comes with TeX Live, but it may have version
-# incompatibilities with remote repositories.  TinyTeX from Quarto
-# ensures a consistent and up-to-date LaTeX environment. 
-RUN quarto install tinytex
+# Configuracao de usuario compativel com o repo2docker do MyBinder
+ARG NB_USER=rstudio
+ARG NB_UID=1000
+ENV USER=${NB_USER}
+ENV HOME=/home/${NB_USER}
 
-# Note: Unlike docker/Dockerfile, this image does not require
-# explicit port exposure or CMD instructions, as rocker/binder
-# already configures JupyterHub and RStudio Server for MyBinder.org. 
-# This environment is ephemeral (max ~12h) and non-persistent,
-# intended only for reproducibility verification, not active development.
+WORKDIR ${HOME}/project
+USER ${NB_USER}

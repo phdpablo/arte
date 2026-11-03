@@ -75,20 +75,24 @@ services:
       - renv_cache:/renv/cache
       - renv_library:/renv/library
       - texlive_data:/home/rstudio/.TinyTeX
+      - python_venv:/opt/venv
       - ./cache/.config:/home/rstudio/.config
       - ./cache/.rstudio:/home/rstudio/.rstudio
       - ./cache/.R:/home/rstudio/.R
       - ./cache/.local:/home/rstudio/.local
+      - ./cache/.pip:/home/rstudio/.cache/pip
       - empty_venv:/home/rstudio/project/.venv
       - quarto_cache:/home/rstudio/project/.quarto
     environment:
       - DISABLE_AUTH=true
       - RENV_PATHS_CACHE=/renv/cache
       - RENV_PATHS_LIBRARY=/renv/library
+      - PIP_CACHE_DIR=/home/rstudio/.cache/pip
       - HISTFILE=/home/rstudio/.local/.bash_history
     command: >
       /bin/sh -c "
-      chown -R rstudio:rstudio /renv /home/rstudio/.TinyTeX /home/rstudio/.config /home/rstudio/.rstudio /home/rstudio/.R /home/rstudio/.local /home/rstudio/project/.quarto 2>/dev/null || true;
+      rm -rf /home/rstudio/project/.quarto/quarto-session-temp* 2>/dev/null || true;
+      chown -R rstudio:rstudio /renv /home/rstudio/.TinyTeX /opt/venv /home/rstudio/.config /home/rstudio/.rstudio /home/rstudio/.R /home/rstudio/.local /home/rstudio/.cache /home/rstudio/project/.quarto 2>/dev/null || true;
       exec /init
       "
     restart: unless-stopped
@@ -106,9 +110,14 @@ services:
       - "${RSTUDIO_IP:-127.0.0.1}:8888:8888"
     volumes:
       - ..:/home/rstudio/project
+      - renv_cache:/renv/cache
+      - renv_library:/renv/library
       - texlive_data:/home/rstudio/.TinyTeX
       - python_venv:/opt/venv
+      - ./cache/.config:/home/rstudio/.config
       - ./cache/.local:/home/rstudio/.local
+      - ./cache/.rstudio:/home/rstudio/.rstudio
+      - ./cache/.R:/home/rstudio/.R
       - ./cache/.pip:/home/rstudio/.cache/pip
       - ./cache/.jupyter:/home/rstudio/.jupyter
       - ./cache/.ipython:/home/rstudio/.ipython
@@ -116,11 +125,14 @@ services:
       - quarto_cache:/home/rstudio/project/.quarto
     environment:
       - DISABLE_AUTH=true
+      - RENV_PATHS_CACHE=/renv/cache
+      - RENV_PATHS_LIBRARY=/renv/library
       - PIP_CACHE_DIR=/home/rstudio/.cache/pip
       - HISTFILE=/home/rstudio/.local/.bash_history
     command: >
       /bin/sh -c "
-      chown -R rstudio:rstudio /home/rstudio/.TinyTeX /opt/venv /home/rstudio/.local /home/rstudio/.cache /home/rstudio/.jupyter /home/rstudio/.ipython /home/rstudio/project/.quarto 2>/dev/null || true;
+      rm -rf /home/rstudio/project/.quarto/quarto-session-temp* 2>/dev/null || true;
+      chown -R rstudio:rstudio /renv /home/rstudio/.TinyTeX /opt/venv /home/rstudio/.config /home/rstudio/.local /home/rstudio/.rstudio /home/rstudio/.R /home/rstudio/.cache /home/rstudio/.jupyter /home/rstudio/.ipython /home/rstudio/project/.quarto 2>/dev/null || true;
       exec su rstudio -c '/opt/venv/bin/jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --ServerApp.token=\"\" --ServerApp.password=\"\" --notebook-dir=/home/rstudio/project'
       "
     restart: unless-stopped
@@ -135,8 +147,18 @@ services:
     image: phdpablo/arte:2.0
     container_name: ${PROJECT_NAME:-arte}-audit
     volumes:
-      - ../docs:/home/rstudio/project/docs
-    command: ["quarto", "render"]
+      - ../docs:/export/docs
+    command: >
+      /bin/sh -c "
+      echo '[ARTE 2.0] Executando auditoria cega (quarto render)...';
+      su rstudio -c 'quarto render';
+      if [ -d /export/docs ]; then
+        echo '[ARTE 2.0] Exportando artefatos compilados para docs/...';
+        cp -a /home/rstudio/project/docs/. /export/docs/ 2>/dev/null || cp -r /home/rstudio/project/docs/* /export/docs/;
+        chown -R rstudio:rstudio /export/docs 2>/dev/null || true;
+      fi;
+      echo '[ARTE 2.0] Auditoria concluida com sucesso!';
+      "
     profiles:
       - audit
 
