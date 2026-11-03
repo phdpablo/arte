@@ -10,6 +10,7 @@
   "workspaceFolder": "/home/rstudio/project",
   "remoteUser": "rstudio",
   "overrideCommand": false,
+  "postStartCommand": "git config --global --add safe.directory /home/rstudio/project && git config core.filemode false && git config core.autocrlf true",
   "customizations": {
     "vscode": {
       "settings": {

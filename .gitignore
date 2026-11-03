@@ -24,6 +24,7 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Management
+Adm
 Adm/
 !Adm/README.md
 /.quarto/
