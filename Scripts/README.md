@@ -2,34 +2,29 @@
 
 ## Overview
 
-The `Scripts` folder holds all scripts for data processing, analysis, and result generation. Scripts are organized into subfolders by function and workflow stage. Good organization and documentation here are key for research reproducibility and transparency.
+The `Scripts` folder holds all computational scripts for data processing, analysis, and result generation. Scripts are organized into subfolders according to workflow stage and function, following the **TIER Protocol 4.0**. Proper organization and documentation here are essential for computational reproducibility and verification across languages.
 
-## Contents
+## Directory Structure
 
-### Subfolders
+1. **ProcessingScripts/**
+   - **Purpose:** Scripts for initial ingestion, cleaning, and preprocessing of raw data.
+   - **Workflow:** Reads raw data from `Data/InputData/` and writes clean, analysis-ready datasets to `Data/AnalysisData/` (or intermediate states to `Data/IntermediateData/`). Raw data files are never modified in-place.
+2. **AnalysisScripts/**
+   - **Purpose:** Scripts that execute statistical estimations, econometric models, and data visualizations.
+   - **Workflow:** Reads processed data from `Data/AnalysisData/` and generates final analytical outputs (figures, tables, model summaries) saved in `Output/Results/`.
+3. **DataAppendixScripts/**
+   - **Purpose:** Scripts that produce metadata, codebooks, and descriptive data summaries for the Data Appendix.
+   - **Workflow:** Automates documentation of variables, missing data patterns, and transformation histories.
 
-1.  **ProcessingScripts**
-    -   **Purpose**: Scripts for initial processing and cleaning of raw data.
-    -   **Description**: These transform raw data from the `InputData` folder into intermediate forms in the `IntermediateData` folder.
-2.  **DataAppendixScripts**
-    -   **Purpose**: Scripts to generate Data Appendix documentation for processed data.
-    -   **Description**: These automate documentation, accurately recording all transformations and steps.
-3.  **AnalysisScripts**
-    -   **Purpose**: Scripts for actual data analysis.
-    -   **Description**: These take intermediate data and apply statistical or analytical methods. They produce final outputs stored in the `Output` folder.
+## Core Guidelines
 
-### Master Script
-
--   **Purpose**: The main script that orchestrates execution of all other scripts.
--   **Description**: This script typically runs all processing, analysis, and documentation scripts in order. It reproduces the entire workflow from raw data to final results.
-
-## Guidelines
-
--   **Organization**: Keep scripts organized in their subfolders by function. Use clear, descriptive names that reflect purpose.
--   **Documentation**: Document each script thoroughly with comments. Explain the purpose, inputs, outputs, and key steps. Include usage instructions if needed.
--   **Modularity**: Write scripts in a modular way. This allows easy updates and code reuse. Separate different processing and analysis stages into distinct scripts.
--   **Version Control**: Use version control to track script changes. Record major changes and maintain a version history.
+- **Functional Programming Paradigm:** Structure computational logic using pure functions, explicit inputs and outputs, and immutable data handling. Avoid modifying variables in global state.
+- **Modularity:** Separate distinct analytical steps into dedicated script files. Avoid monolithic multi-stage scripts.
+- **Relative Path Resolution:** Always use project-relative paths (e.g., `Data/InputData/raw_data.csv`). Never hardcode operating-system-dependent absolute paths.
+- **Language-Specific Style Guides:**
+  - **R Code:** Follow the [Tidyverse Style Guide](https://style.tidyverse.org/) (enforced with `styler` or `lintr`).
+  - **Python Code:** Follow [PEP 8](https://peps.python.org/pep-0008/) (enforced with formatters such as `ruff` or `black`).
 
 ## Additional Resources
 
-We recommend the [Tidyverse Style Guide](https://style.tidyverse.org/) for standardization. For more detailed instructions, see the [TIER Protocol 4.0 Scripts Guidelines](https://www.projecttier.org/tier-protocol/protocol-4-0/root/scripts/).
+For detailed instructions on script curation, see the [TIER Protocol 4.0 Scripts Guidelines](https://www.projecttier.org/tier-protocol/protocol-4-0/root/scripts/).
