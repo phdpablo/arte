@@ -1,11 +1,45 @@
-# R/RStudio
-.Rproj.user/
+# ==============================================================================
+# CANONICAL .gitignore FOR ARTE 2.0 EMPIRICAL COMPENDIUM
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Project Management & Private Coauthorship Sandboxes
+# ------------------------------------------------------------------------------
+Adm
+Adm/
+!Adm/README.md
+scratch/
+notes/
+
+# ------------------------------------------------------------------------------
+# 2. R Environment, History & Local State
+# ------------------------------------------------------------------------------
 .Rhistory
 .RData
 .Ruserdata
+.Renviron
+.Rproj.user/
+renv/library/
+renv/staging/
+renv/local/
 
-# Quarto and builds
+# ------------------------------------------------------------------------------
+# 3. Python Environment & Virtual Environments
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ------------------------------------------------------------------------------
+# 4. Quarto & Dynamic Compendium Builds & Caches
+# ------------------------------------------------------------------------------
 .quarto/
+/.quarto/
 _book/
 _site/
 _temp/
@@ -16,18 +50,52 @@ Article/*._files/
 **/*_files/
 docs/
 *.tex
-
-# Python
-.venv/
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-
-# Management
-Adm
-Adm/
-!Adm/README.md
-/.quarto/
-.agents/
-
 **/*.quarto_ipynb
+
+# ------------------------------------------------------------------------------
+# 5. Docker Local Caches & Ephemeral Storage
+# ------------------------------------------------------------------------------
+docker/cache/
+
+# ------------------------------------------------------------------------------
+# 6. Operating System & Editor Metadata
+# ------------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ------------------------------------------------------------------------------
+# 7. Data Governance & Security Shield
+# ------------------------------------------------------------------------------
+# Protect sensitive, confidential, and large raw data (> 50 MB)
+*.pem
+*.key
+*.secret
+*.token
+credentials.json
+*.id_rsa
+
+# ------------------------------------------------------------------------------
+# 8. AI Agent Skills Suite (Allowlist: ARTE Canonical Skills Only)
+# ------------------------------------------------------------------------------
+# Ignore all personal, experimental, or third-party developer skills by default
+.agents/*
+!.agents/skills/
+
+.agents/skills/*
+# Whitelist ONLY official ARTE 2.0 skills and compendium satellites:
+!.agents/skills/arte-protocol/
+!.agents/skills/tier-protocol/
+!.agents/skills/git-research-patterns/
+!.agents/skills/zenodo-publish/
+!.agents/skills/renv-patterns/
+!.agents/skills/python-env-patterns/
+!.agents/skills/quarto-authoring/
+!.agents/skills/tidyverse-patterns/
+!.agents/skills/r-style-guide/
+!.agents/skills/python-patterns/
+!.agents/skills/critical-code-reviewer/

@@ -1,0 +1,121 @@
+# ==============================================================================
+# CANONICAL .gitignore FOR EMPIRICAL SCIENTIFIC COMPENDIUMS (ARTE / TIER 4.0)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Project Management & Private Coauthorship Sandboxes
+# ------------------------------------------------------------------------------
+Adm
+Adm/
+!Adm/README.md
+scratch/
+notes/
+
+# ------------------------------------------------------------------------------
+# 2. R Environment, History & Local State
+# ------------------------------------------------------------------------------
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+.Rproj.user/
+renv/library/
+renv/staging/
+renv/local/
+
+# ------------------------------------------------------------------------------
+# 3. Python Environment & Virtual Environments
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ------------------------------------------------------------------------------
+# 4. Quarto & Dynamic Compendium Builds & Caches
+# ------------------------------------------------------------------------------
+.quarto/
+/.quarto/
+_book/
+_site/
+_temp/
+_freeze/
+/site_libs/
+Article/*._files/
+*_files/
+**/*_files/
+docs/
+*.tex
+**/*.quarto_ipynb
+
+# ------------------------------------------------------------------------------
+# 5. Docker Local Caches & Ephemeral Storage
+# ------------------------------------------------------------------------------
+docker/cache/
+
+# ------------------------------------------------------------------------------
+# 6. LaTeX Intermediate Build Artifacts
+# ------------------------------------------------------------------------------
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+
+# ------------------------------------------------------------------------------
+# 7. Operating System & Editor Metadata
+# ------------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ------------------------------------------------------------------------------
+# 8. Data Governance & Security Shield
+# ------------------------------------------------------------------------------
+# Protect sensitive, confidential, and large raw data (> 50 MB)
+*.pem
+*.key
+*.secret
+*.token
+credentials.json
+*.id_rsa
+
+# If raw data exceeds 50 MB, do not commit directly to Git.
+# Store in a data repository (Zenodo/OSF/Dataverse) and download via script.
+# Example:
+# Data/InputData/large_survey_microdata.csv
+
+# ------------------------------------------------------------------------------
+# 9. AI Agent Skills Suite (Allowlist: ARTE Canonical Skills Only)
+# ------------------------------------------------------------------------------
+# Ignore all personal, experimental, or third-party developer skills by default
+.agents/*
+!.agents/skills/
+
+.agents/skills/*
+# Whitelist ONLY official ARTE 2.0 skills and compendium satellites:
+!.agents/skills/arte-protocol/
+!.agents/skills/tier-protocol/
+!.agents/skills/git-research-patterns/
+!.agents/skills/zenodo-publish/
+!.agents/skills/renv-patterns/
+!.agents/skills/python-env-patterns/
+!.agents/skills/quarto-authoring/
+!.agents/skills/tidyverse-patterns/
+!.agents/skills/r-style-guide/
+!.agents/skills/python-patterns/
+!.agents/skills/critical-code-reviewer/
