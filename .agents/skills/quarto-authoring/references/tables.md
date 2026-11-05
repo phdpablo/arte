@@ -1,4 +1,4 @@
-﻿# Tables
+# Tables
 
 Quarto supports multiple table formats including pipe tables, list tables, and computational tables with extensive styling options.
 

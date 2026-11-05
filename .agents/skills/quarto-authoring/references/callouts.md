@@ -1,4 +1,4 @@
-﻿# Callouts
+# Callouts
 
 Callouts are specially formatted blocks for notes, warnings, tips, and other highlighted content.
 

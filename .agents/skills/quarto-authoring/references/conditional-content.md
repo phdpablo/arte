@@ -1,4 +1,4 @@
-﻿# Conditional Content
+# Conditional Content
 
 Quarto allows content to be shown or hidden based on output format, metadata, or profiles.
 

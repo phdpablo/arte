@@ -1,4 +1,4 @@
-﻿# Diagrams
+# Diagrams
 
 Quarto natively supports Mermaid and Graphviz diagrams, rendering them automatically across output formats.
 

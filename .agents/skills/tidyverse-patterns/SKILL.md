@@ -1,7 +1,9 @@
-﻿---
+---
 name: tidyverse-patterns
 description: Modern tidyverse patterns for R including pipes, joins, grouping, purrr, and stringr. Use when writing tidyverse R code.
 ---
+
+**ARTE integration:** When used in the ARTE suite, apply the [shared policy](../arte-protocol/references/shared-policy.md) for authority, domain ownership, path contexts, verification stages and reporting. Consult only the relevant specialists; generic examples do not override project decisions.
 
 # Modern Tidyverse Patterns
 
@@ -9,14 +11,14 @@ description: Modern tidyverse patterns for R including pipes, joins, grouping, p
 
 ## Core Principles
 
-1. **Use modern tidyverse patterns** - Prioritize dplyr 1.1+ features, native pipe, and current APIs
+1. **Respect the project versions** - Check the installed/locked versions before suggesting APIs. Sections marked dplyr 1.2+ require that version; preserve compatible alternatives on older projects and do not upgrade packages merely to apply a style preference.
 2. **Profile before optimizing** - Use profvis and bench to identify real bottlenecks
 3. **Write readable code first** - Optimize only when necessary and after profiling
 4. **Follow tidyverse style guide** - Consistent naming, spacing, and structure
 
 ## Pipe Usage (`|>` not `%>%`)
 
-- **Always use native pipe `|>` instead of magrittr `%>%`**
+- Prefer native pipe `|>` for new code when supported; preserve an existing pipe convention in narrowly scoped edits.
 - R 4.3+ provides all needed features
 
 ```r
@@ -206,15 +208,15 @@ mutate(data, grade = case_when(
 
 ## Serialization
 
-- **Use `qs2` for fast serialization** — successor to `qs`, not backwards-compatible
+- Preserve the project's existing serialization format (including RDS). Consider `qs2` only when a measured need justifies adding a dependency and migrating readers/writers; it is not backwards-compatible with `qs`. The examples below are optional alternatives.
 
 ```r
 # Good - qs2 (use .qs2 extension)
 qs2::qs_save(object, "data/results.qs2")
 object <- qs2::qs_read("data/results.qs2")
 
-# Avoid - older qs package
-qs::qsave(object, "data/results.qs")   # outdated
+# Existing qs readers/writers: retain unless migration is requested
+qs::qsave(object, "data/results.qs")   # retain for existing workflows
 ```
 
 ## Modern purrr Patterns

@@ -1,13 +1,15 @@
 ---
 name: renv-patterns
-description: Governs hermetic R package dependency management with renv for scientific research compendiums and Quarto projects. Enforces lockfile integrity (renv.lock), project isolation, global caching, safe snapshot-after-render protocols, and clean environment restoration without hardcoding specific analysis packages.
+description: Governs hermetic R package dependency management with renv for scientific research compendiums and Quarto projects. Enforces lockfile integrity (renv.lock), project isolation, global caching, validated snapshot protocols, and clean environment restoration without hardcoding specific analysis packages.
 ---
+
+**ARTE integration:** When used in the ARTE suite, apply the [shared policy](../arte-protocol/references/shared-policy.md) for authority, domain ownership, path contexts, verification stages and reporting. Consult only the relevant specialists; generic examples do not override project decisions.
 
 # renv Patterns for Scientific Compendiums
 
 Hermetic R environment management engineered for reproducible scientific research, dynamic Quarto compendiums, and multi-user or AI-assisted coauthorship.
 
-This skill guarantees **Level 2 of the Reproducibility Spectrum (Adequate Reproducibility)**: bit-for-bit restoration of identical package versions across different machines without requiring containerization.
+This skill records package versions and sources and supports restoration into an isolated project library. R versions, system libraries and platforms can still affect installation and results; a lockfile does not guarantee bit-for-bit equivalence. Read-only diagnosis does not authorize installation, snapshot, commits or publication.
 
 ---
 
@@ -39,17 +41,16 @@ The `renv.lock` file is the machine-readable ground truth of all R dependencies,
 
 ---
 
-### Guardrail 3: Safe Snapshot Protocol (Render Before Snapshot)
-A snapshot must **never** be taken on an untested or broken environment.
-- The agent must enforce the sequence:
-  $$\text{Install package in session} \longrightarrow \text{Execute analysis script} \longrightarrow \text{quarto render = 0} \longrightarrow \text{renv::snapshot()}$$
-- If `quarto render` fails, the lockfile must NOT be updated.
+### Guardrail 3: Snapshot the Verified Dependency Change
+- Check package loading and the affected analysis, and render when the requested change affects document execution.
+- Snapshot the intended package state after relevant checks. If an unrelated prose/LaTeX error prevents rendering, record that limitation; it need not block a verified dependency repair from being recorded.
+- Inspect the lockfile diff and distinguish dependency verification from full manuscript verification. Do not claim a successful full build unless it was observed.
 
 ---
 
 ### Guardrail 4: Template Independence (No Hardcoded Packages)
 This skill governs the **lifecycle mechanism**, not specific analytical libraries:
-- In a demonstration repository (like the ARTE meta-article), `renv.lock` tracks the demonstration packages (`lavaan`, `tidyverse`, etc.).
+- In any repository, `renv.lock` records the packages required by its actual analyses and execution tooling. The article's demonstrations do not define dependencies for other projects.
 - In a clean starter repository (`starter` branch), `renv.lock` starts minimal or bare.
 - The agent must never assume or force specific analytical packages upon a new project.
 
@@ -72,8 +73,8 @@ Use when onboarding to an existing repository or investigating compilation failu
    ```
 2. Interpret outcomes:
    - **"No issues found":** The local library matches `renv.lock` perfectly. Proceed with analysis.
-   - **"The following package(s) are recorded in renv.lock but not installed":** Missing packages detected. Execute Mode 2 (`renv::restore()`).
-   - **"The following package(s) are used in your project, but are not recorded in the lockfile":** New packages detected in scripts. Execute Mode 3.
+   - **"The following package(s) are recorded in renv.lock but not installed":** Report missing packages; use Mode 2 (`renv::restore()`) only when restoration is requested.
+   - **"The following package(s) are used in your project, but are not recorded in the lockfile":** Report unrecorded packages; use Mode 3 only when dependency changes are requested.
 
 ---
 
@@ -103,15 +104,15 @@ Use when an empirical method requires a new R library:
    ```r
    library(package_name)
    ```
-3. Run the complete build check to ensure no regressions:
+3. Validate the affected analysis and run the full build when appropriate to the requested scope:
    ```bash
    quarto render
    ```
-4. Only upon successful compilation (exit code 0), record the new state into the lockfile:
+4. Record the verified dependency state, reporting any unrelated build failure:
    ```r
    renv::snapshot(prompt = FALSE)
    ```
-5. Commit both the script change and `renv.lock` using the academic commit format:
+5. Report the script and lockfile changes. Commit them only when requested, using the academic commit format:
    ```bash
    git add renv.lock Scripts/AnalysisScripts/01_analysis.R
    git commit -m "infra(renv): record package_name version X.Y in renv.lock"
@@ -143,16 +144,18 @@ Use when initializing a brand new research paper from scratch:
 | :--- | :---: | :--- | :--- |
 | **`install.packages()` inside `.qmd`** | Critical | Breaks non-interactive compilation; hangs rendering. | Remove command from `.qmd`. Install via console, then snapshot. |
 | **Manual Editing of `renv.lock`** | High | Corrupts JSON hash, schema, or dependency graph. | Revert lockfile. Use `renv::install()` followed by `renv::snapshot()`. |
-| **Snapshotting on Broken Code** | Critical | Commits broken dependency state to Git. | Always enforce `quarto render = 0` before running `renv::snapshot()`. |
+| **Snapshotting an unverified dependency change** | High | Records a package state without checking its intended behavior. | Validate package loading and affected analysis; record unrelated build failures separately. |
 | **Committing `renv/library/` to Git** | High | Commits hundreds of megabytes of compiled binaries. | Ensure `.gitignore` ignores `renv/library/`. Track only `renv.lock` and `renv/activate.R`. |
 | **Bypassing the Cache** | Medium | Wastes gigabytes of disk space and download time. | Enable `renv::settings$use.cache(TRUE)`. |
 
 ---
 
-## 5. Guardrail Matrix Mapping
+## 5. Shared policy responsibilities
 
-This skill strictly enforces the following guardrails from [`Adm/GUARDRAILS_MATRIX.md`](file:///c:/Github/arte/Adm/GUARDRAILS_MATRIX.md):
-- **[ENV-01]** Package Snapshot Freezing (strict synchronization between code and `renv.lock`).
-- **[CODE-01]** No Manual Code Adjustments (prohibits editing lockfile by hand).
-- **[COMP-01]** Sovereign Build Command (`quarto render = 0` is prerequisite to snapshot).
-- **[COMP-02]** Regenerable Outputs (guarantees package state can be reproduced bit-for-bit).
+Apply the [shared policy](../arte-protocol/references/shared-policy.md):
+- **ENV-01:** Record package versions and sources through the existing lock mechanism; use programmatic lock updates. This is an environment rule, not CODE-01 (which concerns empirical outputs).
+- **ENV-02 / ENV-05:** Preserve the selected project library, cache and other users' work.
+- **COMP-01:** Verify the affected dependency/analysis and report full-build status separately.
+- **COMP-02:** Document the environment used to regenerate outputs without promising platform-independent byte identity.
+
+A requested save of a verified repair, main-branch integration and public release are distinct stages; return evidence and unresolved gaps for the applicable stage.

@@ -1,7 +1,7 @@
 # Data Appendix: [Project Title]
 > **Protocol:** Project TIER Protocol 4.0  
 > **Target Files:** `Data/AnalysisData/[analysis_dataset.csv]`  
-> **Purpose:** Detailed descriptive statistics, distributions, and transformations for all model-ready variables.
+> **Purpose:** Document the analysis inputs and their preparation. Adapt the sections to the project's data and methods; no particular analysis or variable type is required.
 
 ---
 
@@ -14,7 +14,9 @@
 
 ---
 
-## 2. Descriptive Statistics Table
+## 2. Data Characteristics (Adapt to the Project)
+
+The numeric table below is an optional illustration, not a required analysis. Replace its variables and summaries with suitable documentation for the actual data; omit numerical summaries when they do not apply.
 
 | Variable | Mean | Std. Dev. | Median | Min | Max | Missing (%) | Definition in Model |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -24,4 +26,4 @@
 ---
 
 ## 3. Data Transformations Log
-- List all constructed, interaction, dummy, or normalized variables created from raw inputs.
+- Record the transformations actually applied, their purpose and the scripts that reproduce them. If no transformation was needed, state that explicitly.

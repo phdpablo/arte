@@ -1,4 +1,4 @@
-﻿# Shortcodes
+# Shortcodes
 
 Shortcodes are special commands that expand into content at render time. Quarto provides several built-in shortcodes.
 

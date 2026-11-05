@@ -43,6 +43,8 @@ env/
 _book/
 _site/
 _temp/
+# ARTE default: local frozen artifacts. If distributing frozen results is
+# explicitly selected, review contents and remove this rule intentionally.
 _freeze/
 /site_libs/
 Article/*._files/
@@ -87,6 +89,11 @@ ehthumbs.db
 # 8. Data Governance & Security Shield
 # ------------------------------------------------------------------------------
 # Protect sensitive, confidential, and large raw data (> 50 MB)
+.env
+.env.*
+!.env.example
+!.env.template
+!.env.sample
 *.pem
 *.key
 *.secret

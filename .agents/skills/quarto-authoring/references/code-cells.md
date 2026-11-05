@@ -1,4 +1,4 @@
-﻿# Code Cells
+# Code Cells
 
 Quarto uses a hashpipe (`#|`) syntax for code cell options, providing a clean, YAML-based approach that works across R, Python, Julia, and other languages.
 
@@ -172,6 +172,9 @@ execute:
 For details see <https://quarto.org/docs/projects/code-execution.html#cache>.
 
 ### Project-Level Freeze
+
+In ARTE, first apply the [shared cache/freeze policy](../../arte-protocol/references/shared-policy.md#cache-and-freeze-policy): preserve local defaults; intentionally version `_freeze` only when frozen-output distribution is selected. A frozen render is not evidence of analysis reexecution.
+
 
 In `_quarto.yml`:
 

@@ -1,4 +1,4 @@
-﻿# Compute Engines
+# Compute Engines
 
 Quarto separates the authoring layer (YAML front matter, hashpipe options, cross-references, layouts) from the compute engine that executes code cells.
 All cell options, figure/table options, and cross-reference syntax are identical across engines.
@@ -92,8 +92,11 @@ Inline code syntax differs by engine:
 
 ### Caching
 
-Both knitr and jupyter engines support cell-level caching with `cache: true`.
+Knitr supports cell-level caching with `#| cache: true`. Jupyter Cache stores notebook outputs as a group: configure `execute: cache: true` at document/project level and install `jupyter-cache` in the selected environment. Changes to code cells invalidate the notebook cache. See [Quarto caching](https://quarto.org/docs/computations/caching.html).
 For project-level freeze (skip re-execution when source is unchanged):
+
+In ARTE, first apply the [shared cache/freeze policy](../../arte-protocol/references/shared-policy.md#cache-and-freeze-policy): preserve local defaults; intentionally version `_freeze` only when frozen-output distribution is selected. A frozen render is not evidence of analysis reexecution.
+
 
 ```yaml
 execute:

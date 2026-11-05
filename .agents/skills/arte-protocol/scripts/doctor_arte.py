@@ -1,170 +1,83 @@
 #!/usr/bin/env python3
+"""Read-only ARTE structure/configuration diagnostic. Publication is a requested audit,
+not a state that can be inferred from file presence. YAML validation uses PyYAML;
+if unavailable, validation is explicitly reported incomplete (exit 2).
 """
-doctor_arte.py - Diagnostic Engine and Health Inspector for ARTE 2.0 Compendiums
-
-Inspects:
-1. Directory Architecture: Checks Article/, Data/, Scripts/, Output/, Adm/.
-2. Configuration: Validates _quarto.yml presence and formatting.
-3. Language Environments: Checks R (renv.lock, .Rprofile) and Python (.venv, requirements.txt).
-4. Build Tools: Checks Quarto CLI, Docker, and Makefile.
-5. Operating Mode Detection: Determines whether the project is in:
-   - MODE 1: SCAFFOLD (Empty or incomplete structure)
-   - MODE 2: ONBOARDING (Cloned template with default placeholder metadata)
-   - MODE 3: ACTIVE RESEARCH (Populated manuscript, scripts, and data)
-   - MODE 4: AUDIT & PUBLICATION READY (All checks pass, ready for freeze and DOI)
-
-Usage:
-    python doctor_arte.py
-    python doctor_arte.py --json
-"""
-
-import sys
-import os
+import argparse
+import json
 import shutil
 import subprocess
-import json
-import argparse
+from pathlib import Path
 
-if hasattr(sys.stdout, 'reconfigure'):
-    sys.stdout.reconfigure(encoding='utf-8')
+REQUIRED_DIRS = ['Article', 'Data/InputData', 'Data/AnalysisData', 'Scripts/ProcessingScripts', 'Scripts/AnalysisScripts', 'Output/Results']
 
-REQUIRED_DIRS = [
-    "Article",
-    "Data/InputData",
-    "Data/AnalysisData",
-    "Scripts/ProcessingScripts",
-    "Scripts/AnalysisScripts",
-    "Output/Results",
-    "Adm",
-]
-
-def check_command(cmd):
-    return shutil.which(cmd) is not None
-
-def get_quarto_version():
-    if not check_command("quarto"):
-        return None
-    try:
-        res = subprocess.run(["quarto", "--version"], capture_output=True, text=True, check=True)
-        return res.stdout.strip()
-    except Exception:
-        return "installed (unknown version)"
-
-def inspect_repository():
-    report = {
-        "architecture": {},
-        "environments": {},
-        "tools": {},
-        "metadata": {},
-        "detected_mode": "UNKNOWN",
-        "warnings": [],
-        "errors": []
-    }
-
-    # 1. Architecture Check
-    missing_dirs = []
-    present_dirs = []
-    for d in REQUIRED_DIRS:
-        if os.path.exists(d) and os.path.isdir(d):
-            present_dirs.append(d)
-        else:
-            missing_dirs.append(d)
-    
-    report["architecture"]["present"] = present_dirs
-    report["architecture"]["missing"] = missing_dirs
-
-    # 2. Tools Check
-    q_ver = get_quarto_version()
-    report["tools"]["quarto"] = q_ver if q_ver else "NOT FOUND"
-    report["tools"]["docker"] = "AVAILABLE" if check_command("docker") else "NOT FOUND"
-    report["tools"]["make"] = "AVAILABLE" if check_command("make") else "NOT FOUND"
-    report["tools"]["git"] = "AVAILABLE" if check_command("git") else "NOT FOUND"
-
-    if not q_ver:
-        report["errors"].append("Quarto CLI is not installed or not in PATH. Quarto is the sovereign engine.")
-
-    # 3. Environment Check
-    has_renv = os.path.exists("renv.lock")
-    has_venv = os.path.exists(".venv")
-    has_req = os.path.exists("requirements.txt")
-    
-    report["environments"]["r_renv"] = "FOUND (renv.lock)" if has_renv else "NOT INITIALIZED"
-    report["environments"]["python_venv"] = "FOUND (.venv)" if has_venv else "NOT INITIALIZED"
-    report["environments"]["python_requirements"] = "FOUND (requirements.txt)" if has_req else "NOT FOUND"
-
-    # 4. Config & Metadata Check
-    has_quarto_yml = os.path.exists("_quarto.yml")
-    report["metadata"]["quarto_yml"] = has_quarto_yml
-
-    # 5. Operational Mode Detection
-    if len(missing_dirs) >= 3 or not has_quarto_yml:
-        report["detected_mode"] = "MODE 1: SCAFFOLD (Needs directory and config initialization)"
+def inspect_repository(repo_dir=Path('.')):
+    root = Path(repo_dir).resolve()
+    report = {'architecture': {'present': [], 'missing': []}, 'environments': {}, 'tools': {}, 'metadata': {}, 'detected_mode': '', 'warnings': [], 'errors': []}
+    for rel in REQUIRED_DIRS:
+        report['architecture']['present' if (root / rel).is_dir() else 'missing'].append(rel)
+    for tool in ['quarto', 'docker', 'make', 'git']:
+        report['tools'][tool] = 'AVAILABLE' if shutil.which(tool) else 'NOT FOUND'
+    if report['tools']['quarto'] == 'NOT FOUND':
+        report['errors'].append('Quarto CLI is unavailable; rendering was not checked.')
     else:
-        # Check if onboarding or active
-        is_default_title = False
-        if has_quarto_yml:
-            try:
-                with open("_quarto.yml", "r", encoding="utf-8") as f:
-                    content = f.read()
-                    if "Article Title Template" in content or "Author Name" in content:
-                        is_default_title = True
-            except Exception:
-                pass
-
-        article_files = [f for f in os.listdir("Article") if f.endswith(".qmd")] if os.path.exists("Article") else []
-
-        if is_default_title or len(article_files) <= 1:
-            report["detected_mode"] = "MODE 2: ONBOARDING (Structure present, customize metadata & title in _quarto.yml)"
+        try:
+            report['tools']['quarto'] = subprocess.run(['quarto', '--version'], capture_output=True, text=True, check=True, timeout=20).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            report['errors'].append('Quarto version check failed.')
+    for key, rel in [('r_renv', 'renv.lock'), ('python_venv', '.venv'), ('python_requirements', 'requirements.txt')]:
+        report['environments'][key] = 'FOUND' if (root / rel).exists() else 'NOT FOUND'
+    config = root / '_quarto.yml'
+    report['metadata']['quarto_yml'] = config.is_file()
+    report['metadata']['yaml_validation'] = 'not_run'
+    parsed = None
+    if not config.is_file():
+        report['errors'].append('Missing _quarto.yml.')
+    else:
+        try:
+            import yaml
+        except ImportError:
+            report['warnings'].append('PyYAML unavailable: configuration syntax was not validated. Use the project tooling environment with PyYAML.')
         else:
-            # Check if active research or audit ready
-            report["detected_mode"] = "MODE 3: ACTIVE RESEARCH (Empirical workflow and writing active)"
-
+            try:
+                parsed = yaml.safe_load(config.read_text(encoding='utf-8-sig'))
+                if not isinstance(parsed, dict):
+                    raise ValueError('configuration must be a YAML mapping')
+                report['metadata']['yaml_validation'] = 'passed'
+            except (yaml.YAMLError, ValueError, OSError, UnicodeError):
+                report['metadata']['yaml_validation'] = 'failed'
+                report['errors'].append('Invalid or unreadable YAML configuration.')
+    if report['architecture']['missing']:
+        report['errors'].append('Missing required directories: ' + ', '.join(report['architecture']['missing']))
+    chapters = list((root / 'Article').glob('*.qmd'))
+    title = str(parsed or {})
+    if report['architecture']['missing'] or not config.is_file():
+        report['detected_mode'] = 'MODE 1: SCAFFOLD'
+    elif len(chapters) <= 1 or 'Article Title Template' in title or 'Author Name' in title:
+        report['detected_mode'] = 'MODE 2: ONBOARDING'
+    else:
+        report['detected_mode'] = 'MODE 3: ACTIVE RESEARCH'
+    report['publication_readiness'] = 'NOT ASSESSED: mode 4 requires an explicit publication audit'
+    report['scope'] = 'Structure and YAML syntax only; no render, package restore or scientific validation.'
     return report
 
 def main():
-    parser = argparse.ArgumentParser(description="ARTE 2.0 Doctor & Compendium Inspector")
-    parser.add_argument("--json", action="store_true", help="Output diagnostic report in JSON")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--json', action='store_true')
+    parser.add_argument('--repo-dir', type=Path, default=Path.cwd())
     args = parser.parse_args()
-
-    rep = inspect_repository()
-
+    report = inspect_repository(args.repo_dir)
     if args.json:
-        print(json.dumps(rep, indent=2))
-        sys.exit(0)
-
-    print("=================================================================")
-    print("           ARTE 2.0 COMPENDIUM HEALTH & DOCTOR REPORT            ")
-    print("=================================================================")
-    print(f"Operational State: {rep['detected_mode']}\n")
-
-    print("[1] Directory Architecture:")
-    for d in rep["architecture"]["present"]:
-        print(f"  [PASS] {d}/")
-    for d in rep["architecture"]["missing"]:
-        print(f"  [FAIL] Missing required folder: {d}/")
-
-    print("\n[2] Sovereign Compendium Tools:")
-    print(f"  Quarto CLI:     {rep['tools']['quarto']}")
-    print(f"  Docker:         {rep['tools']['docker']}")
-    print(f"  Make:           {rep['tools']['make']}")
-    print(f"  Git:            {rep['tools']['git']}")
-
-    print("\n[3] Language Environments:")
-    print(f"  R (renv):       {rep['environments']['r_renv']}")
-    print(f"  Python (.venv): {rep['environments']['python_venv']}")
-    print(f"  Requirements:   {rep['environments']['python_requirements']}")
-
-    if rep["errors"]:
-        print("\n[CRITICAL ERRORS]")
-        for err in rep["errors"]:
-            print(f"  ! {err}")
-
-    print("\n=================================================================")
-    if not rep["errors"]:
-        print("  Status: COMPENDIUM INTEGRITY OPERATIONAL")
+        print(json.dumps(report, indent=2))
     else:
-        print("  Status: ATTENTION REQUIRED BEFORE COMPILATION")
-    print("=================================================================")
+        print('ARTE structure/configuration diagnostic')
+        print(report['detected_mode'])
+        for level in ['errors', 'warnings']:
+            for message in report[level]:
+                print(f'[{level.upper()}] {message}')
+        print(report['scope'])
+        print(report['publication_readiness'])
+    return 1 if report['errors'] else (2 if report['warnings'] else 0)
 
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    raise SystemExit(main())

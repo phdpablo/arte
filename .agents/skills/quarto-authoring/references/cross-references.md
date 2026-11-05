@@ -1,4 +1,4 @@
-﻿# Cross-References
+# Cross-References
 
 Quarto provides a unified cross-reference system for figures, tables, equations, sections, theorems, and more.
 

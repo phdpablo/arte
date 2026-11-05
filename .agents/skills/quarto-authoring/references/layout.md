@@ -1,4 +1,4 @@
-﻿# Layout
+# Layout
 
 Quarto provides column classes for controlling content width and placement, including margin content.
 

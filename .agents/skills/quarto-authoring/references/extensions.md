@@ -1,4 +1,4 @@
-﻿# Extensions
+# Extensions
 
 Quarto extensions add custom functionality including shortcodes, filters, formats, and RevealJS plugins.
 

@@ -40,7 +40,9 @@ ALL CONTENTS ARE 100% DISPOSABLE AND REGENERABLE.
 - `DataAppendixOutput/`: Descriptive statistics and distribution tables for the data appendix.
 """
 
-def scaffold_tier(target_dir: Path, track: str = "dynamic"):
+def scaffold_tier(target_dir: Path, track: str = "dynamic", language: str | None = None):
+    if track == "classic" and language not in {"r", "python", "stata", "spss"}:
+        raise ValueError("Classic track requires --language r|python|stata|spss")
     target_dir = target_dir.resolve()
     print(f"Scaffolding Project TIER Protocol 4.0 in: {target_dir}")
     print(f"Track selected: {track.upper()}")
@@ -69,9 +71,12 @@ def scaffold_tier(target_dir: Path, track: str = "dynamic"):
             gitkeep.touch()
 
     # 2. README Files
-    (target_dir / "Data" / "README.md").write_text(README_DATA, encoding="utf-8")
-    (target_dir / "Scripts" / "README.md").write_text(README_SCRIPTS, encoding="utf-8")
-    (target_dir / "Output" / "README.md").write_text(README_OUTPUT, encoding="utf-8")
+    for folder, content in [("Data", README_DATA), ("Scripts", README_SCRIPTS), ("Output", README_OUTPUT)]:
+        readme = target_dir / folder / "README.md"
+        if not readme.exists():
+            readme.write_text(content, encoding="utf-8")
+        else:
+            print(f"  Preserved existing documentation: {readme.relative_to(target_dir)}")
 
     # 3. Metadata Templates
     metadata_dir = target_dir / "Data" / "InputData" / "Metadata"
@@ -86,7 +91,7 @@ def scaffold_tier(target_dir: Path, track: str = "dynamic"):
 - **Query / Extraction Parameters:** 
 - **License / Terms of Use:** 
 - **Original File Format:** CSV / XLSX / Other
-- **Corresponding Processing Script:** `Scripts/ProcessingScripts/01_clean_data.R`
+- **Corresponding Processing Script:** `Scripts/ProcessingScripts/<processing-script>`
 """, encoding="utf-8")
 
     codebook_file = metadata_dir / "Codebooks" / "Codebook_template.md"
@@ -101,24 +106,22 @@ def scaffold_tier(target_dir: Path, track: str = "dynamic"):
 
     # 4. Track-specific files
     if track == "classic":
-        master_file = target_dir / "Scripts" / "run_all.R"
-        if not master_file.exists():
-            master_file.write_text("""# Master Script - Project TIER Protocol 4.0 (Classic Track)
-# Executes all processing and analysis scripts sequentially in batch
-
-message("Executing Project TIER 4.0 Pipeline...")
-
-# Step 1: Data Processing
-# source(here::here("Scripts/ProcessingScripts/01_clean_data.R"))
-
-# Step 2: Empirical Analysis
-# source(here::here("Scripts/AnalysisScripts/01_regressions.R"))
-
-message("Pipeline completed successfully. Results saved in Output/Results/")
-""", encoding="utf-8")
-            print("  Created: Scripts/run_all.R (Master Script)")
+        templates = {
+            "r": ("run_all.R", '# Add explicit source("Scripts/ProcessingScripts/01_clean_data.R") calls in order.\nstop("Configure the pipeline before running it.")\n'),
+            "python": ("run_all.py", '# Add explicit calls to processing and analysis routines in order.\nraise SystemExit("Configure the pipeline before running it.")\n'),
+            "stata": ("master.do", '* Add do "Scripts/ProcessingScripts/01_clean_data.do" calls in order.\nexit 1\n'),
+            "spss": ("master.sps", '* Configure INSERT FILE calls for processing and analysis before execution.\n'),
+        }
+        name, content = templates[language]
+        existing = [target_dir / "Scripts" / name for name in ["run_all.R", "run_all.py", "master.do", "master.sps"]]
+        if not any(path.exists() for path in existing):
+            master_file = target_dir / "Scripts" / name
+            master_file.write_text(content, encoding="utf-8")
+            print(f"  Created starter: Scripts/{name} (requires pipeline configuration)")
+        else:
+            print("  Preserved existing master script; no competing entry point created.")
     else:
-        print("  Dynamic Track: Master script omitted. Quarto CLI ('quarto render') serves as orchestrator.")
+        print("  Dynamic track: configure the existing Quarto/notebook workflow; no master script created.")
 
     print("Success: Project TIER 4.0 hierarchy scaffolded successfully.")
 
@@ -127,8 +130,11 @@ def main():
     parser.add_argument("--target-dir", type=Path, default=Path.cwd(), help="Target directory (default: CWD)")
     parser.add_argument("--track", choices=["dynamic", "classic"], default="dynamic",
                         help="Execution track: 'dynamic' (Quarto/ARTE) or 'classic' (Stata/Word/run_all.R)")
+    parser.add_argument("--language", choices=["r", "python", "stata", "spss"], help="Required for classic track")
     args = parser.parse_args()
-    scaffold_tier(args.target_dir, args.track)
+    if args.track == "classic" and args.language is None:
+        parser.error("--language is required for --track classic")
+    scaffold_tier(args.target_dir, args.track, args.language)
 
 if __name__ == "__main__":
     main()

@@ -1,4 +1,4 @@
-﻿# Converting xaringan to Quarto RevealJS
+# Converting xaringan to Quarto RevealJS
 
 Guide for converting xaringan presentations to Quarto RevealJS format.
 

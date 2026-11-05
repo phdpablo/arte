@@ -1,4 +1,4 @@
-﻿# Citations and Footnotes
+# Citations and Footnotes
 
 Quarto uses Pandoc's citation system with support for BibTeX, CSL styles, and flexible citation formatting.
 

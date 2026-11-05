@@ -1,4 +1,4 @@
-﻿# Figures
+# Figures
 
 Quarto provides comprehensive support for figures including sizing, layout, subfigures, and accessibility features.
 

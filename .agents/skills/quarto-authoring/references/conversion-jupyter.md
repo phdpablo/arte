@@ -1,4 +1,4 @@
-﻿# Jupyter Notebook (.ipynb) and Quarto (.qmd) Interoperability
+# Jupyter Notebook (.ipynb) and Quarto (.qmd) Interoperability
 
 ## Direct Rendering
 

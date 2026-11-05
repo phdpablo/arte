@@ -1,4 +1,4 @@
-﻿# Converting R Markdown to Quarto
+# Converting R Markdown to Quarto
 
 Guide for converting R Markdown (.Rmd) documents to Quarto (.qmd).
 

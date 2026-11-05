@@ -1,7 +1,9 @@
-﻿---
+---
 name: r-style-guide
 description: R style guide covering naming conventions, spacing, layout, and function design best practices. Use when writing R code.
 ---
+
+**ARTE integration:** When used in the ARTE suite, apply the [shared policy](../arte-protocol/references/shared-policy.md) for authority, domain ownership, path contexts, verification stages and reporting. Consult only the relevant specialists; generic examples do not override project decisions.
 
 # R Style Guide & Function Writing Best Practices
 

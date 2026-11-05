@@ -8,6 +8,8 @@ metadata:
   version: "1.0.0"
 ---
 
+**ARTE integration:** When used in the ARTE suite, apply the [shared policy](../arte-protocol/references/shared-policy.md) for authority, domain ownership, path contexts, verification stages and reporting. Consult only the relevant specialists; generic examples do not override project decisions.
+
 # Zenodo Publish
 
 Prepare research codebases for Zenodo deposition. Three modes: **audit** (score readiness), **metadata** (generate files), **integrate** (GitHub↔Zenodo setup).
@@ -45,7 +47,7 @@ Score the repo's Zenodo-readiness. **Report only — make NO changes.**
 
 ### What to Scan
 
-Scan the repo root and up to 2 levels deep. Check these 4 dimensions:
+Inspect the files belonging to the intended release snapshot, including nested data/scripts/metadata. Use the versioned file inventory (for example `git ls-tree -r --name-only <tag-or-commit>`) and do not substitute a shallow two-level directory scan. Exclude unarchived caches/private files, report any coverage limits, and check these four dimensions:
 
 #### 1. Metadata (40% weight)
 
@@ -68,13 +70,13 @@ Scan the repo root and up to 2 levels deep. Check these 4 dimensions:
 | Data separated from code | ✅ `data/` dir or external data refs | ⚠️ Data mixed with scripts |
 | No junk files | ✅ Clean | ❌ `.DS_Store`, `__pycache__`, `Thumbs.db`, `.Rhistory`, etc. |
 | `.gitignore` present | ✅ Found | ⚠️ Missing |
-| No IDE/editor configs committed | ✅ Clean | ⚠️ `.vscode/`, `.idea/`, `.Rproj.user/` |
+| Editor configuration reviewed | ✅ Shared reproducible configuration documented | ⚠️ Personal/session state or secrets in editor configuration |
 
 #### 3. Reproducibility (20% weight)
 
 | Check | Pass | Fail |
 |-------|------|------|
-| Environment lock file | ✅ `renv.lock` / `requirements.txt` / `environment.yml` / `conda.lock` | ❌ Missing |
+| Resolved environment | ✅ `renv.lock`, `conda.lock`, or documented exact Python resolution | ⚠️ Direct manifests/ranges alone do not lock resolved versions |
 | No hardcoded absolute paths | ✅ Relative paths or `here::here()` | ❌ `/home/user/...`, `C:\Users\...` |
 | Random seeds documented | ✅ `set.seed()` / `random_state=` present | ⚠️ Stochastic code without seeds |
 | Software versions recorded | ✅ `sessionInfo()` / version pins | ⚠️ No version info |
@@ -92,7 +94,9 @@ Scan the repo root and up to 2 levels deep. Check these 4 dimensions:
 
 ### Scoring
 
-Each dimension: count passes / total checks → percentage.
+Each dimension: count passes / total checks → percentage. Report unperformed checks as unknown; do not count them as passed.
+
+**Blocking conditions override the score:** confirmed exposed credentials, unauthorized sensitive data, unresolved rights to redistribute, or a required reproduction check that failed mean **Not Ready**, regardless of the weighted score. Essential checks not performed mean **Not Assessed / Needs Review**, never Ready. The score summarizes completed checks; it cannot certify publication readiness by itself.
 
 **Weighted total** = (Metadata × 0.40) + (Structure × 0.25) + (Reproducibility × 0.20) + (Content × 0.15)
 
@@ -277,7 +281,7 @@ Report all validation results. Fix any issues interactively.
 
 ## Mode 3: INTEGRATE
 
-Guide GitHub↔Zenodo integration. Validate existing metadata first.
+Guide GitHub↔Zenodo integration. Validate metadata at the intended release reference first, following the [shared release policy](../arte-protocol/references/shared-policy.md#release-provenance).
 
 ### Step 1: Validate Existing Metadata
 
@@ -320,9 +324,11 @@ Always display these warnings after the instructions:
 1. **Pre-releases are ignored** — Zenodo only processes full releases.
    Draft releases and pre-releases will NOT trigger a deposit.
 
-2. **Metadata comes from the default branch** — Zenodo reads .zenodo.json
-   from your DEFAULT branch (usually main/master) at the time of release,
-   NOT from the tagged commit. Merge metadata changes before releasing.
+2. **Inspect metadata at the release tag** — Verify `.zenodo.json` and
+   `CITATION.cff` in the exact tagged snapshot being archived. Updating the
+   default branch does not update the contents of an existing tag. The
+   verified code, data references, locks and metadata must identify the same
+   intended release commit.
 
 3. **`.zenodo.json` overrides everything** — If .zenodo.json exists,
    CITATION.cff and GitHub repo metadata are completely ignored.

@@ -1,4 +1,4 @@
-﻿# Divs and Spans
+# Divs and Spans
 
 Divs and spans are Pandoc's fenced syntax for applying classes, IDs, and attributes to blocks and inline content.
 

@@ -1,4 +1,4 @@
-﻿# Converting blogdown to Quarto
+# Converting blogdown to Quarto
 
 Guide for converting blogdown (Hugo-based) sites to Quarto websites or blogs.
 

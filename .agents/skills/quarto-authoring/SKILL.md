@@ -1,4 +1,4 @@
-﻿---
+---
 name: quarto-authoring
 description: Use when the user is explicitly working with Quarto, .qmd files, _quarto.yml, Quarto projects, or Quarto features such as callouts, cross-references, citations, Mermaid diagrams, extensions, websites, books, presentations, and reports. Also use for explicit migration from or comparison with R Markdown, bookdown, blogdown, xaringan, distill, or Jupyter notebooks to Quarto. Do not use for general R Markdown or related-format questions unless Quarto or migration to Quarto is explicitly mentioned.
 metadata:
@@ -6,6 +6,8 @@ metadata:
   version: "1.4"
 license: MIT
 ---
+
+**ARTE integration:** When used in the ARTE suite, apply the [shared policy](../arte-protocol/references/shared-policy.md) for authority, domain ownership, path contexts, verification stages and reporting. Consult only the relevant specialists; generic examples do not override project decisions.
 
 # Quarto Authoring
 
@@ -141,8 +143,7 @@ execute:
 ```
 
 **Caching — critical engine difference:** Only suggest `#| cache: true` for R code cells (knitr engine).
-Never suggest it for other language cells — it does not work and will be silently ignored.
-The only correct approach is `execute: cache: true` in the top-level YAML front matter when using engines other than `knitr`.
+For the Jupyter engine, use `execute: cache: true` in document/project YAML; do not describe it as independent cell-level caching. For other engines, consult that engine's documentation rather than generalizing from Jupyter.
 Python/Jupyter requires `jupyter-cache` (`pip install jupyter-cache`):
 
 ```yaml
