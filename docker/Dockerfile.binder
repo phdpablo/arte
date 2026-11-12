@@ -1,0 +1,76 @@
+# =============================================================================
+# ARTE 2.0 - Imagem Base para MyBinder.org (phdpablo/arte:binder)
+# =============================================================================
+# Baseada na imagem oficial rocker/binder:4.4.2 (Ubuntu 24.04 Noble).
+# Integra:
+#   - R 4.4.2 + RStudio Server + JupyterLab + jupyter-rsession-proxy
+#   - Quarto CLI atualizado para 1.9.37
+#   - Python 3.12 em /opt/venv com pandas, matplotlib, seaborn, tabulate
+#   - TinyTeX v2026.11 com pacotes LaTeX essenciais para compilação Quarto
+#   - Pacotes R do compêndio pré-restaurados via renv
+# =============================================================================
+FROM rocker/binder:4.4.2
+
+LABEL maintainer="Pablo Rogers <pablorogers@ufu.br>" \
+      org.opencontainers.image.title="ARTE 2.0 (Binder Base)" \
+      version="2.0.0" \
+      description="Ambiente base MyBinder para reprodução interativa do ARTE 2.0"
+
+USER root
+
+# 1. Atualizar o Quarto CLI para a versao 1.9.37
+ENV QUARTO_VERSION=1.9.37
+RUN curl -fsSL "https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-amd64.deb" -o /tmp/quarto.deb \
+    && dpkg -i /tmp/quarto.deb \
+    && rm /tmp/quarto.deb
+
+# 2. Configurar caminhos do renv e permissoes
+ENV RENV_PATHS_CACHE=/renv/cache \
+    RENV_PATHS_LIBRARY=/renv/library \
+    RENV_CONFIG_SANDBOX_ENABLED=FALSE \
+    HOME=/home/rstudio \
+    USER=rstudio \
+    NB_USER=rstudio \
+    NB_UID=1000
+
+RUN mkdir -p /home/rstudio /renv/cache /renv/library \
+    && chown -R rstudio:rstudio /home/rstudio /renv
+
+# 3. Instalar dependencias Python em /opt/venv
+COPY requirements.txt /tmp/requirements.txt
+RUN /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt \
+    && rm /tmp/requirements.txt
+
+# 4. Instalar TinyTeX 2026 via Quarto CLI e pacotes LaTeX para PDF
+USER rstudio
+RUN quarto install tinytex --no-prompt
+
+ENV PATH="/home/rstudio/.TinyTeX/bin/x86_64-linux:${PATH}"
+
+RUN tlmgr update --self \
+    && tlmgr install amsfonts unicode-math booktabs caption float pgf environ pdfcol \
+        fontawesome5 tcolorbox fvextra footnotehyper lm luatexbase babel-portuges \
+        selnolig tikzfill hyphen-portuguese \
+    && luaotfload-tool --update --force || true
+
+# 5. Restaurar dependencias R (renv)
+WORKDIR /home/rstudio
+COPY --chown=rstudio:rstudio renv.lock .Rprofile ./
+COPY --chown=rstudio:rstudio renv/activate.R renv/settings.json ./renv/
+
+RUN R -s -e "renv::restore(prompt = FALSE)"
+
+# 6. Configurar Renviron.site para que sessoes do RStudio Server herdem renv e TinyTeX
+USER root
+RUN printf '%s\n' \
+    'RENV_PATHS_CACHE=/renv/cache' \
+    'RENV_PATHS_LIBRARY=/renv/library' \
+    'RENV_CONFIG_SANDBOX_ENABLED=FALSE' \
+    'PATH=/opt/venv/bin:/home/rstudio/.TinyTeX/bin/x86_64-linux:${PATH}' \
+    >> /usr/local/lib/R/etc/Renviron.site
+
+# 7. Manter configuracao canonica de execucao do MyBinder
+USER rstudio
+WORKDIR /home/rstudio
+ENTRYPOINT []
+CMD ["jupyter", "lab", "--ip=0.0.0.0", "--no-browser"]
