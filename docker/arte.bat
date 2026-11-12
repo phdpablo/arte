@@ -2,11 +2,11 @@
 setlocal enabledelayedexpansion
 
 :: =============================================================================
-:: ARTE 2.0 - Launcher Unificado Docker (Windows)
+:: ARTE 2.0 - Unified Docker Launcher (Windows)
 :: =============================================================================
-:: Suporte duplo:
-::   1. Modo Interativo (duplo-clique no Explorer ou sem argumentos no terminal)
-::   2. Modo CLI / Agente (argumentos diretos: audit, rstudio, jupyter, dev, down...)
+:: Dual Support:
+::   1. Interactive Mode (double-click in Explorer or run without arguments in terminal)
+::   2. CLI / Agent Mode (direct arguments: audit, rstudio, jupyter, dev, down...)
 :: =============================================================================
 
 set "SCRIPT_DIR=%~dp0"
@@ -17,7 +17,7 @@ for %%i in ("%SCRIPT_DIR%..") do (
   set "PROJECT_NAME=%%~nxi"
 )
 
-:: Se nenhum argumento for passado, entrar no modo interativo
+:: If no arguments are passed, enter interactive mode
 if "%~1"=="" (
   set "INTERACTIVE=1"
   goto menu
@@ -28,30 +28,30 @@ if "%~1"=="" (
 )
 
 :: -----------------------------------------------------------------------------
-:: Ajuda CLI
+:: CLI Help
 :: -----------------------------------------------------------------------------
 :do_help
 echo =============================================================================
-echo   ARTE 2.0 - Launcher Unificado Docker (Windows)
+echo   ARTE 2.0 - Unified Docker Launcher (Windows)
 echo =============================================================================
-echo   Uso CLI:
-echo     docker\arte.bat [comando]
+echo   CLI Usage:
+echo     docker\arte.bat [command]
 echo.
-echo   Comandos disponiveis:
-echo     audit     - Executa auditoria cega de reprodutibilidade (quarto render)
-echo     rstudio   - Inicia o RStudio Server (porta 8787)
-echo     jupyter   - Inicia o JupyterLab (porta 8888)
-echo     dev       - Inicia o ambiente completo (RStudio 8787 + JupyterLab 8888)
-echo     down      - Encerra os conteineres preservando dados e caches (alias: stop)
-echo     build     - Reconstroi a imagem Docker localmente (phdpablo/arte:2.0)
-echo     help      - Exibe esta mensagem de ajuda (aliases: -h, --help)
+echo   Available commands:
+echo     audit     - Run headless reproducibility audit (quarto render)
+echo     rstudio   - Start RStudio Server (port 8787)
+echo     jupyter   - Start JupyterLab (port 8888)
+echo     dev       - Start full development environment (RStudio 8787 + JupyterLab 8888)
+echo     down      - Stop containers safely preserving data and caches (alias: stop)
+echo     build     - Rebuild Docker image locally (phdpablo/arte:2.0)
+echo     help      - Display this help message (aliases: -h, --help)
 echo.
-echo   Sem argumentos: Abre o menu interativo para selecao amigavel.
+echo   Without arguments: Opens the interactive menu for user-friendly selection.
 echo =============================================================================
 exit /b 0
 
 :: -----------------------------------------------------------------------------
-:: Despacho CLI
+:: CLI Dispatch
 :: -----------------------------------------------------------------------------
 :dispatch
 if /i "%ACTION%"=="help" goto do_help
@@ -59,7 +59,7 @@ if /i "%ACTION%"=="--help" goto do_help
 if /i "%ACTION%"=="-h" goto do_help
 if /i "%ACTION%"=="/?" goto do_help
 
-:: Validar se o comando e conhecido antes de checar o Docker
+:: Validate command before checking Docker daemon
 set "VALID_CMD=0"
 if /i "%ACTION%"=="audit" set "VALID_CMD=1"
 if /i "%ACTION%"=="rstudio" set "VALID_CMD=1"
@@ -70,12 +70,12 @@ if /i "%ACTION%"=="stop" set "VALID_CMD=1"
 if /i "%ACTION%"=="build" set "VALID_CMD=1"
 
 if "!VALID_CMD!"=="0" (
-  echo [ERRO] Comando invalido: '%ACTION%'
-  echo Execute 'docker\arte.bat help' para ver os comandos disponiveis.
+  echo [ERROR] Invalid command: '%ACTION%'
+  echo Run 'docker\arte.bat help' to see available commands.
   exit /b 1
 )
 
-:: Verificacao do Docker para comandos operacionais
+:: Docker pre-flight check for operational commands
 call :check_docker
 if errorlevel 1 exit /b 1
 
@@ -88,25 +88,25 @@ if /i "%ACTION%"=="stop" goto do_down
 if /i "%ACTION%"=="build" goto do_build
 
 :: -----------------------------------------------------------------------------
-:: Menu Interativo
+:: Interactive Menu
 :: -----------------------------------------------------------------------------
 :menu
 cls
 echo =============================================================================
-echo   ARTE 2.0 - Launcher Unificado de Pesquisa Reproduzivel
-echo   Projeto: %PROJECT_NAME%
+echo   ARTE 2.0 - Unified Reproducible Research Launcher
+echo   Project: %PROJECT_NAME%
 echo =============================================================================
 echo.
-echo   [1] Auditoria de Reprodutibilidade (Headless Quarto Render)
-echo   [2] RStudio Server (Porta 8787)
-echo   [3] JupyterLab (Porta 8888)
-echo   [4] Ambiente Completo Dev (RStudio + JupyterLab)
-echo   [5] Parar Ambiente (Docker Down)
-echo   [6] Reconstruir Imagem Docker (Build)
-echo   [0] Sair
+echo   [1] Reproducibility Audit (Headless Quarto Render)
+echo   [2] RStudio Server (Port 8787)
+echo   [3] JupyterLab (Port 8888)
+echo   [4] Full Dev Environment (RStudio + JupyterLab)
+echo   [5] Stop Environment (Docker Down)
+echo   [6] Rebuild Docker Image (Build)
+echo   [0] Exit
 echo.
 echo =============================================================================
-choice /c 1234560 /n /m "Escolha uma opcao [0-6]: "
+choice /c 1234560 /n /m "Choose an option [0-6]: "
 if errorlevel 7 goto do_exit
 if errorlevel 6 goto do_interactive_build
 if errorlevel 5 goto do_interactive_down
@@ -166,33 +166,33 @@ if errorlevel 1 (
 goto do_build
 
 :: -----------------------------------------------------------------------------
-:: Verificacoes Pre-flight do Docker
+:: Docker Pre-flight Checks
 :: -----------------------------------------------------------------------------
 :check_docker
 where docker >nul 2>&1
 if errorlevel 1 (
-  echo [ERRO] Docker nao encontrado no PATH do sistema.
-  echo Por favor, instale o Docker Desktop: https://www.docker.com/products/docker-desktop
+  echo [ERROR] Docker was not found in system PATH.
+  echo Please install Docker Desktop: https://www.docker.com/products/docker-desktop
   exit /b 1
 )
 
 docker info >nul 2>&1
 if errorlevel 1 (
-  echo [ERRO] O Docker Desktop nao esta respondendo.
-  echo Inicie o Docker Desktop e aguarde a inicializacao completa do servico.
+  echo [ERROR] Docker Desktop daemon is not responding.
+  echo Please start Docker Desktop and wait for the engine to initialize.
   exit /b 1
 )
 exit /b 0
 
 :: -----------------------------------------------------------------------------
-:: Acoes
+:: Actions
 :: -----------------------------------------------------------------------------
 
 :do_audit
 echo.
 echo =============================================================================
-echo   Executando Auditoria Cega de Reprodutibilidade (ARTE 2.0)
-echo   Compilando compendio completo (HTML + PDF)...
+echo   Running Headless Reproducibility Audit (ARTE 2.0)
+echo   Rendering complete compendium (HTML + PDF)...
 echo =============================================================================
 
 docker compose -f "%COMPOSE_FILE%" -p "%PROJECT_NAME%" --profile audit run --rm audit
@@ -200,11 +200,11 @@ set "EXIT_CODE=%errorlevel%"
 
 if !EXIT_CODE! equ 0 (
   echo.
-  echo [SUCESSO] Auditoria concluida com sucesso!
-  echo Os artefatos foram sincronizados em: docs/
+  echo [SUCCESS] Audit completed successfully!
+  echo Output artifacts synchronized in: docs/
 ) else (
   echo.
-  echo [ERRO] A auditoria falhou. Verifique os logs de erro acima.
+  echo [ERROR] Reproducibility audit failed. Check error logs above.
 )
 goto end_action
 
@@ -217,7 +217,7 @@ netstat -an | find "%BASE_IP%!IP_SUFFIX!:8787" > nul
 if not errorlevel 1 (
   set /a IP_SUFFIX+=1
   if !IP_SUFFIX! gtr 254 (
-    echo [ERRO] Nao foi possivel encontrar um IP de loopback disponivel na faixa 127.0.0.1-254.
+    echo [ERROR] Could not find an available loopback IP in the range 127.0.0.1-254.
     set "EXIT_CODE=1"
     goto end_action
   )
@@ -228,18 +228,18 @@ set "RSTUDIO_IP=%BASE_IP%!IP_SUFFIX!"
 
 echo.
 echo =============================================================================
-echo   Iniciando ARTE 2.0 (rstudio) para o projeto '%PROJECT_NAME%'
+echo   Starting ARTE 2.0 (rstudio) for project '%PROJECT_NAME%'
 echo   - RStudio Server: http://%RSTUDIO_IP%:8787
 echo =============================================================================
 
 docker compose -f "%COMPOSE_FILE%" -p "%PROJECT_NAME%" up -d rstudio
 set "EXIT_CODE=%errorlevel%"
 if !EXIT_CODE! neq 0 (
-  echo [ERRO] Falha ao subir o container do RStudio Server.
+  echo [ERROR] Failed to start RStudio Server container.
   goto end_action
 )
 
-echo Aguardando inicializacao do RStudio Server...
+echo Waiting for RStudio Server to initialize...
 set "SERVER_READY=0"
 for /l %%i in (1,1,60) do (
   if "!SERVER_READY!"=="0" (
@@ -254,12 +254,12 @@ for /l %%i in (1,1,60) do (
 
 if "!SERVER_READY!"=="1" (
   echo.
-  echo [SUCESSO] RStudio Server pronto! Abrindo no navegador: http://%RSTUDIO_IP%:8787
+  echo [SUCCESS] RStudio Server ready! Opening in browser: http://%RSTUDIO_IP%:8787
   start http://%RSTUDIO_IP%:8787
 ) else (
   echo.
-  echo [AVISO] Tempo limite de espera atingido. O container continua inicializando em segundo plano.
-  echo Acesse manualmente quando pronto: http://%RSTUDIO_IP%:8787
+  echo [WARNING] Wait timeout reached. Container continues initializing in the background.
+  echo Access manually when ready: http://%RSTUDIO_IP%:8787
 )
 goto end_action
 
@@ -272,7 +272,7 @@ netstat -an | find "%BASE_IP%!IP_SUFFIX!:8888" > nul
 if not errorlevel 1 (
   set /a IP_SUFFIX+=1
   if !IP_SUFFIX! gtr 254 (
-    echo [ERRO] Nao foi possivel encontrar um IP de loopback disponivel na faixa 127.0.0.1-254.
+    echo [ERROR] Could not find an available loopback IP in the range 127.0.0.1-254.
     set "EXIT_CODE=1"
     goto end_action
   )
@@ -283,18 +283,18 @@ set "RSTUDIO_IP=%BASE_IP%!IP_SUFFIX!"
 
 echo.
 echo =============================================================================
-echo   Iniciando ARTE 2.0 (jupyter) para o projeto '%PROJECT_NAME%'
+echo   Starting ARTE 2.0 (jupyter) for project '%PROJECT_NAME%'
 echo   - JupyterLab: http://%RSTUDIO_IP%:8888/lab
 echo =============================================================================
 
 docker compose -f "%COMPOSE_FILE%" -p "%PROJECT_NAME%" up -d jupyter
 set "EXIT_CODE=%errorlevel%"
 if !EXIT_CODE! neq 0 (
-  echo [ERRO] Falha ao subir o container do JupyterLab.
+  echo [ERROR] Failed to start JupyterLab container.
   goto end_action
 )
 
-echo Aguardando inicializacao do JupyterLab...
+echo Waiting for JupyterLab to initialize...
 set "SERVER_READY=0"
 for /l %%i in (1,1,60) do (
   if "!SERVER_READY!"=="0" (
@@ -309,12 +309,12 @@ for /l %%i in (1,1,60) do (
 
 if "!SERVER_READY!"=="1" (
   echo.
-  echo [SUCESSO] JupyterLab pronto! Abrindo no navegador: http://%RSTUDIO_IP%:8888/lab
+  echo [SUCCESS] JupyterLab ready! Opening in browser: http://%RSTUDIO_IP%:8888/lab
   start http://%RSTUDIO_IP%:8888/lab
 ) else (
   echo.
-  echo [AVISO] Tempo limite de espera atingido. O container continua inicializando em segundo plano.
-  echo Acesse manualmente quando pronto: http://%RSTUDIO_IP%:8888/lab
+  echo [WARNING] Wait timeout reached. Container continues initializing in the background.
+  echo Access manually when ready: http://%RSTUDIO_IP%:8888/lab
 )
 goto end_action
 
@@ -327,7 +327,7 @@ netstat -an | find "%BASE_IP%!IP_SUFFIX!:8787" > nul
 if not errorlevel 1 (
   set /a IP_SUFFIX+=1
   if !IP_SUFFIX! gtr 254 (
-    echo [ERRO] Nao foi possivel encontrar um IP de loopback disponivel na faixa 127.0.0.1-254.
+    echo [ERROR] Could not find an available loopback IP in the range 127.0.0.1-254.
     set "EXIT_CODE=1"
     goto end_action
   )
@@ -337,7 +337,7 @@ netstat -an | find "%BASE_IP%!IP_SUFFIX!:8888" > nul
 if not errorlevel 1 (
   set /a IP_SUFFIX+=1
   if !IP_SUFFIX! gtr 254 (
-    echo [ERRO] Nao foi possivel encontrar um IP de loopback disponivel na faixa 127.0.0.1-254.
+    echo [ERROR] Could not find an available loopback IP in the range 127.0.0.1-254.
     set "EXIT_CODE=1"
     goto end_action
   )
@@ -348,7 +348,7 @@ set "RSTUDIO_IP=%BASE_IP%!IP_SUFFIX!"
 
 echo.
 echo =============================================================================
-echo   Iniciando ARTE 2.0 (dev) para o projeto '%PROJECT_NAME%'
+echo   Starting ARTE 2.0 (dev) for project '%PROJECT_NAME%'
 echo   - RStudio Server: http://%RSTUDIO_IP%:8787
 echo   - JupyterLab:     http://%RSTUDIO_IP%:8888/lab
 echo =============================================================================
@@ -356,11 +356,11 @@ echo ===========================================================================
 docker compose -f "%COMPOSE_FILE%" -p "%PROJECT_NAME%" up -d dev
 set "EXIT_CODE=%errorlevel%"
 if !EXIT_CODE! neq 0 (
-  echo [ERRO] Falha ao subir o container dev.
+  echo [ERROR] Failed to start dev container.
   goto end_action
 )
 
-echo Aguardando inicializacao dos servicos...
+echo Waiting for services to initialize...
 set "SERVER_READY=0"
 for /l %%i in (1,1,60) do (
   if "!SERVER_READY!"=="0" (
@@ -375,13 +375,13 @@ for /l %%i in (1,1,60) do (
 
 if "!SERVER_READY!"=="1" (
   echo.
-  echo [SUCESSO] Servicos prontos! Abrindo no navegador...
+  echo [SUCCESS] Services ready! Opening in browser...
   start http://%RSTUDIO_IP%:8787
   start http://%RSTUDIO_IP%:8888/lab
 ) else (
   echo.
-  echo [AVISO] Tempo limite de espera atingido. Os containers continuam inicializando em segundo plano.
-  echo Acesse manualmente quando pronto:
+  echo [WARNING] Wait timeout reached. Containers continue initializing in the background.
+  echo Access manually when ready:
   echo   - RStudio Server: http://%RSTUDIO_IP%:8787
   echo   - JupyterLab:     http://%RSTUDIO_IP%:8888/lab
 )
@@ -389,38 +389,38 @@ goto end_action
 
 :do_down
 echo.
-echo Interrompendo ambiente ARTE 2.0 para o projeto '%PROJECT_NAME%'...
+echo Stopping ARTE 2.0 environment for project '%PROJECT_NAME%'...
 docker compose -f "%COMPOSE_FILE%" -p "%PROJECT_NAME%" down
 set "EXIT_CODE=%errorlevel%"
 
 if !EXIT_CODE! equ 0 (
   echo.
-  echo [SUCESSO] Ambiente finalizado com seguranca. Seus dados e caches foram preservados.
+  echo [SUCCESS] Environment stopped safely. Data and caches were preserved.
 ) else (
   echo.
-  echo [ERRO] Falha ao finalizar os conteineres do projeto '%PROJECT_NAME%'.
+  echo [ERROR] Failed to stop containers for project '%PROJECT_NAME%'.
 )
 goto end_action
 
 :do_build
 echo.
 echo =============================================================================
-echo   Reconstruindo imagem Docker oficial phdpablo/arte:2.0
+echo   Rebuilding official Docker image phdpablo/arte:2.0
 echo =============================================================================
 docker build -t phdpablo/arte:2.0 -f "%SCRIPT_DIR%Dockerfile" "%PROJECT_DIR%"
 set "EXIT_CODE=%errorlevel%"
 
 if !EXIT_CODE! equ 0 (
   echo.
-  echo [SUCESSO] Imagem phdpablo/arte:2.0 reconstruida com sucesso!
+  echo [SUCCESS] Image phdpablo/arte:2.0 rebuilt successfully!
 ) else (
   echo.
-  echo [ERRO] Falha na construcao da imagem Docker.
+  echo [ERROR] Failed to build Docker image.
 )
 goto end_action
 
 :: -----------------------------------------------------------------------------
-:: Finalizacao
+:: Exit & Cleanup
 :: -----------------------------------------------------------------------------
 :end_action
 if "%INTERACTIVE%"=="1" (

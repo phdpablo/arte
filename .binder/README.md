@@ -1,40 +1,42 @@
-# Configuração do MyBinder (ARTE 2.0)
+# MyBinder Configuration (ARTE 2.0)
 
-Esta pasta contém os arquivos de configuração necessários para executar o compêndio ARTE 2.0 no [MyBinder.org](https://mybinder.org/), serviço gratuito em nuvem que instancia ambientes interativos executáveis diretamente a partir de repositórios do GitHub.
-
----
-
-## Finalidade
-
-Ao contrário da pasta `docker/` (projetada para desenvolvimento ativo local no host com persistência de caches e volumes), a configuração `.binder/` cria um **ambiente efêmero e hermético** em nuvem para verificação imediata de reprodutibilidade por revisores, pareceristas e leitores:
-
-- Reproduzir o compêndio sem instalar Docker, R ou Python localmente;
-- Explorar interativamente o manuscrito, os cadernos Jupyter e os scripts em R no navegador;
-- Testar a compilação completa via Quarto CLI em um clique.
-
-> **Nota:** As sessões do MyBinder são temporárias (até ~12 horas) e não persistentes. O objetivo é a inspeção e validação do artigo publicado.
+This directory contains the configuration files required to run the ARTE 2.0 executable research compendium on [MyBinder.org](https://mybinder.org/), a free public cloud service that instantiates interactive, executable computational environments directly from GitHub repositories.
 
 ---
 
-## Acesso em 1 Clique
+## Purpose
 
-Clique no badge abaixo para inicializar o ARTE 2.0 diretamente no seu navegador:
+Unlike the `docker/` directory (designed for local host active development with persistent caches and volumes), the `.binder/` configuration establishes an **ephemeral and hermetic** cloud environment for immediate verification of reproducibility by reviewers, editors, and readers:
+
+- Replicate the compendium without installing Docker, R, or Python locally;
+- Interactively explore the manuscript, Jupyter notebooks, and R scripts in your browser;
+- Test complete document compilation via the Quarto CLI with a single click.
+
+> **Note:** MyBinder sessions are temporary (up to ~12 hours) and non-persistent. The primary goal is inspection and validation of the published research article.
+
+---
+
+## 1-Click Launch
+
+Click the badge below to launch ARTE 2.0 directly in your browser:
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/phdpablo/arte/new_infra)
 
 ---
 
-## Como Utilizar no MyBinder
+## How to Use on MyBinder
 
-1. **Inicialização Instantânea (~1 minuto):** Graças à imagem canônica pré-compilada `phdpablo/arte:binder` no Docker Hub, o MyBinder não precisa restaurar dezenas de bibliotecas de R, Python ou LaTeX do zero. O ambiente é carregado em segundos com RStudio Server, JupyterLab, Quarto CLI e TinyTeX 2026 prontos para execução.
-2. **Ambiente Poliglota no JupyterLab:** A interface padrão abre no **JupyterLab**, onde você pode:
-   - Executar cadernos Python (`Scripts/AnalysisScripts/demo_python.ipynb`);
-   - Abrir cadernos em R usando o kernel nativo `IRkernel`;
-   - Clicar no ícone **RStudio** no Launcher para abrir uma sessão completa do **RStudio Server** em nova aba (via `jupyter-rsession-proxy`).
-3. **Compilação do Compêndio via Terminal:**
-   Abra um Terminal no JupyterLab (ou RStudio) e execute:
+1. **Instant Startup (~1 minute):** Thanks to the pre-compiled canonical base image `phdpablo/arte:binder` on Docker Hub, MyBinder does not need to restore dozens of R, Python, or LaTeX libraries from scratch. The environment loads in seconds with RStudio Server, JupyterLab, Quarto CLI 1.9.37, and TinyTeX 2026 ready to execute.
+2. **Polyglot Environment in JupyterLab:** The default interface opens in **JupyterLab**, where you can:
+   - Run Python computational notebooks (`Scripts/AnalysisScripts/demo_python.ipynb`);
+   - Open and execute R notebooks using the native `IRkernel`;
+   - Click the **RStudio** icon in the Launcher to open a full **RStudio Server** session in a new browser tab (via `jupyter-rsession-proxy`).
+3. **Compiling the Compendium via Terminal:**
+   Open a Terminal inside JupyterLab (or RStudio Server) and run:
    ```bash
    quarto render
    ```
-4. **Visualização dos Resultados:**
-   Os arquivos compilados estarão disponíveis na pasta `docs/` (`index.html` e `ARTE.pdf`).
+4. **Inspecting Rendered Outputs:**
+   Compiled artifacts are placed in the `docs/` folder:
+   - Dynamic interactive web book: `docs/index.html`
+   - Editorial submission PDF: `docs/ARTE.pdf`
