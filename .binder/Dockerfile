@@ -15,24 +15,35 @@ LABEL maintainer="Pablo Rogers <pablorogers@ufu.br>" \
 
 USER root
 
-# Instalar jupyterhub compativel com o cluster MyBinder (v5.x) e jupyter-rsession-proxy
-RUN /opt/venv/bin/pip install --no-cache-dir "jupyterhub>=5.0.0,<6.0.0" jupyter-rsession-proxy && \
+# Instalar jupyter-rsession-proxy para habilitar o launcher do RStudio Server no JupyterLab
+RUN /opt/venv/bin/pip install --no-cache-dir jupyter-rsession-proxy && \
     ln -sf /opt/venv/bin/* /usr/local/bin/
+
+# Configurar Renviron.site para garantir que sessoes do RStudio herdem renv e TinyTeX
+RUN printf '%s\n' \
+    'RENV_PATHS_CACHE=/renv/cache' \
+    'RENV_PATHS_LIBRARY=/renv/library' \
+    'RENV_CONFIG_SANDBOX_ENABLED=FALSE' \
+    'PATH=/opt/venv/bin:/home/rstudio/.TinyTeX/bin/x86_64-linux:${PATH}' \
+    >> /usr/local/lib/R/etc/Renviron.site
 
 # Configuracao de usuario compativel com o repo2docker do MyBinder
 ARG NB_USER=rstudio
 ARG NB_UID=1000
-ENV USER=${NB_USER}
-ENV HOME=/home/${NB_USER}
-ENV PATH="/opt/venv/bin:/home/rstudio/.TinyTeX/bin/x86_64-linux:${PATH}"
+ENV USER=${NB_USER} \
+    NB_USER=${NB_USER} \
+    NB_UID=${NB_UID} \
+    HOME=/home/${NB_USER} \
+    PATH="/opt/venv/bin:/home/rstudio/.TinyTeX/bin/x86_64-linux:${PATH}"
 
-WORKDIR ${HOME}/project
+WORKDIR /home/rstudio
 
-# Copiar arquivos atualizados da branch ativa para o diretorio do projeto
-COPY --chown=rstudio:rstudio . ${HOME}/project
+# Copiar arquivos atualizados da branch ativa para o diretorio inicial
+COPY --chown=rstudio:rstudio . .
 
-# Desativar ENTRYPOINT herdado e definir o comando padrao exigido pelo JupyterHub/MyBinder
-ENTRYPOINT []
-CMD ["jupyterhub-singleuser"]
+# Criar link simbolico para compatibilidade retroativa com caminhos apontando para /home/rstudio/project
+RUN rm -rf /home/rstudio/project && ln -sfn /home/rstudio /home/rstudio/project
 
 USER ${NB_USER}
+ENTRYPOINT []
+CMD ["jupyter", "lab", "--ip=0.0.0.0", "--no-browser"]
