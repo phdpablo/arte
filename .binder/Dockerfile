@@ -15,8 +15,8 @@ LABEL maintainer="Pablo Rogers <pablorogers@ufu.br>" \
 
 USER root
 
-# Instalar jupyterhub e jupyter-rsession-proxy para compatibilidade nativa com o MyBinder
-RUN /opt/venv/bin/pip install --no-cache-dir jupyterhub jupyter-rsession-proxy && \
+# Instalar jupyterhub compativel com o cluster MyBinder (v5.x) e jupyter-rsession-proxy
+RUN /opt/venv/bin/pip install --no-cache-dir "jupyterhub>=5.0.0,<6.0.0" jupyter-rsession-proxy && \
     ln -sf /opt/venv/bin/* /usr/local/bin/
 
 # Configuracao de usuario compativel com o repo2docker do MyBinder
@@ -31,8 +31,8 @@ WORKDIR ${HOME}/project
 # Copiar arquivos atualizados da branch ativa para o diretorio do projeto
 COPY --chown=rstudio:rstudio . ${HOME}/project
 
-# Desativar ENTRYPOINT herdado para permitir que o MyBinder execute diretamente o comando singleuser
+# Desativar ENTRYPOINT herdado e definir o comando padrao exigido pelo JupyterHub/MyBinder
 ENTRYPOINT []
-CMD ["jupyter", "lab", "--ip=0.0.0.0", "--no-browser"]
+CMD ["jupyterhub-singleuser"]
 
 USER ${NB_USER}
