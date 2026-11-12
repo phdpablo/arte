@@ -1,18 +1,18 @@
 # =============================================================================
-# ARTE 2.0 - Orquestrador Docker Compose Multisserviço (R + Python + Quarto)
+# ARTE 2.0 - Multi-Service Docker Compose Orchestrator (R + Python + Quarto)
 # =============================================================================
-# Arquitetura com suporte a paralelismo de projetos e isolamento local de cache:
-#   - dev      -> Ambiente completo (RStudio + Jupyter + Cache local do projeto)
-#   - rstudio  -> Ambiente focado em R / RStudio Server (Porta 8787)
-#   - jupyter  -> Ambiente focado em Python / JupyterLab (Porta 8888)
-#   - audit    -> Auditoria cega de reprodutibilidade (executa 'quarto render')
+# Multi-project isolation and local cache architecture:
+#   - dev      -> Full environment (RStudio + JupyterLab + Local project cache)
+#   - rstudio  -> Dedicated R environment / RStudio Server (Port 8787)
+#   - jupyter  -> Dedicated Python environment / JupyterLab (Port 8888)
+#   - audit    -> Blind reproducibility audit (executes 'quarto render')
 # =============================================================================
 
 name: arte
 
 services:
   # ===========================================================================
-  # SERVIÇO PRINCIPAL: Desenvolvimento Ativo (Dual IDE + Cache Local por Projeto)
+  # MAIN SERVICE: Active Development (Dual IDE + Local Cache per Project)
   # ===========================================================================
   dev:
     image: phdpablo/arte:2.0
@@ -21,16 +21,16 @@ services:
       - "${RSTUDIO_IP:-127.0.0.1}:8787:8787"
       - "${RSTUDIO_IP:-127.0.0.1}:8888:8888"
     volumes:
-      # Espelhamento bidirecional da pasta raiz do projeto
+      # Bidirectional bind mount of project root
       - ..:/home/rstudio/project
       
-      # Persistência de bibliotecas pesadas (R, LaTeX e Python Virtualenv)
+      # Heavy dependency volume persistence (R, LaTeX, and Python Virtualenv)
       - renv_cache:/renv/cache
       - renv_library:/renv/library
       - texlive_data:/home/rstudio/.TinyTeX
       - python_venv:/opt/venv
       
-      # Caches locais e configurações de usuário (criados em docker/cache)
+      # Local IDE user configurations and caches (created in docker/cache)
       - ./cache/.config:/home/rstudio/.config
       - ./cache/.local:/home/rstudio/.local
       - ./cache/.rstudio:/home/rstudio/.rstudio
@@ -39,7 +39,7 @@ services:
       - ./cache/.jupyter:/home/rstudio/.jupyter
       - ./cache/.ipython:/home/rstudio/.ipython
 
-      # Otimização: Isolar cache do Quarto e mascarar .venv do host
+      # Optimization: Isolate Quarto cache and mask host .venv
       - empty_venv:/home/rstudio/project/.venv
       - quarto_cache:/home/rstudio/project/.quarto
     environment:
@@ -57,7 +57,7 @@ services:
     restart: unless-stopped
 
   # ===========================================================================
-  # SERVIÇO DEDICADO: RStudio Server (Porta 8787)
+  # DEDICATED SERVICE: RStudio Server (Port 8787)
   # ===========================================================================
   rstudio:
     image: phdpablo/arte:2.0
@@ -92,7 +92,7 @@ services:
     restart: unless-stopped
 
   # ===========================================================================
-  # SERVIÇO DEDICADO: JupyterLab (Porta 8888)
+  # DEDICATED SERVICE: JupyterLab (Port 8888)
   # ===========================================================================
   jupyter:
     image: phdpablo/arte:2.0
@@ -129,7 +129,7 @@ services:
     restart: unless-stopped
 
   # ===========================================================================
-  # SERVIÇO DE AUDITORIA: Headless Compilation (Para Avaliadores e Periódicos)
+  # AUDIT SERVICE: Headless Compilation (For Reviewers, Editors, and CI/CD)
   # ===========================================================================
   audit:
     image: phdpablo/arte:2.0
@@ -138,20 +138,20 @@ services:
       - ../docs:/export/docs
     command: >
       /bin/sh -c "
-      echo '[ARTE 2.0] Executando auditoria cega (quarto render)...';
+      echo '[ARTE 2.0] Running blind reproducibility audit (quarto render)...';
       su rstudio -c 'quarto render';
       if [ -d /export/docs ]; then
-        echo '[ARTE 2.0] Exportando artefatos compilados para docs/...';
+        echo '[ARTE 2.0] Exporting compiled artifacts to docs/...';
         cp -a /home/rstudio/project/docs/. /export/docs/ 2>/dev/null || cp -r /home/rstudio/project/docs/* /export/docs/;
         chown -R rstudio:rstudio /export/docs 2>/dev/null || true;
       fi;
-      echo '[ARTE 2.0] Auditoria concluida com sucesso!';
+      echo '[ARTE 2.0] Audit completed successfully!';
       "
     profiles:
       - audit
 
 # =============================================================================
-# VOLUMES GLOBAIS E LOCAIS DE DEPENDÊNCIA (Compartilhados para Reuso Eficiente)
+# GLOBAL & LOCAL DEPENDENCY VOLUMES (Shared for Efficient Reuse)
 # =============================================================================
 volumes:
   renv_cache:

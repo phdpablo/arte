@@ -24,13 +24,13 @@ This directory contains the containerization and orchestration files to create a
 #### On Windows
 
 1.  **Interactive Mode:** Double-click `docker\arte.bat` (or run `docker\arte.bat` in Command Prompt / PowerShell) to open the interactive menu:
-    -   `[1]` Auditoria de Reprodutibilidade (Headless Quarto Render)
-    -   `[2]` RStudio Server (Porta 8787)
-    -   `[3]` JupyterLab (Porta 8888)
-    -   `[4]` Ambiente Completo Dev (RStudio + JupyterLab)
-    -   `[5]` Parar Ambiente (Docker Down)
-    -   `[6]` Reconstruir Imagem Docker (Build)
-    -   `[0]` Sair
+    -   `[1]` Reproducibility Audit (Headless Quarto Render)
+    -   `[2]` RStudio Server (Port 8787)
+    -   `[3]` JupyterLab (Port 8888)
+    -   `[4]` Full Dev Environment (RStudio + JupyterLab)
+    -   `[5]` Stop Environment (Docker Down)
+    -   `[6]` Rebuild Docker Image (Build)
+    -   `[0]` Exit
 2.  **CLI Mode:** Run commands directly from terminal:
     -   `docker\arte.bat audit`
     -   `docker\arte.bat rstudio`

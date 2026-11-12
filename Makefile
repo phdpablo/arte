@@ -1,7 +1,7 @@
 # =============================================================================
-# ARTE 2.0 - Makefile de Automacao de Pesquisa Reproduzivel
+# ARTE 2.0 - Reproducible Research Automation Makefile
 # =============================================================================
-# Comandos locais (Nivel 1) e comandos Docker (Nivel 2)
+# Native host commands (Level 1) and Docker commands (Level 2)
 # =============================================================================
 
 .PHONY: help render render-html render-pdf preview clean \
@@ -9,29 +9,29 @@
 
 COMPOSE_FILE = docker/docker-compose.yml
 
-# Ajuda interativa padrao
+# Interactive default help
 help:
 	@echo "============================================================================="
-	@echo "  ARTE 2.0 - Comandos de Automacao do Compendio"
+	@echo "  ARTE 2.0 - Compendium Automation Commands"
 	@echo "============================================================================="
-	@echo "  COMANDOS LOCAIS (Nivel 1 - Requer Quarto, R e Python locais):"
-	@echo "    make render          - Compila o compendio completo (HTML + PDF)"
-	@echo "    make render-html     - Compila apenas a versao web HTML"
-	@echo "    make render-pdf      - Compila apenas a versao PDF via LuaLaTeX"
-	@echo "    make preview         - Abre o Quarto preview com live-reload"
-	@echo "    make clean           - Remove caches locais de compilacao"
+	@echo "  LOCAL COMMANDS (Level 1 - Requires local Quarto, R, and Python):"
+	@echo "    make render          - Build complete compendium (HTML + PDF)"
+	@echo "    make render-html     - Build HTML web book only"
+	@echo "    make render-pdf      - Build submission PDF only via LuaLaTeX"
+	@echo "    make preview         - Start Quarto live-reload preview server"
+	@echo "    make clean           - Remove local build caches"
 	@echo ""
-	@echo "  COMANDOS DOCKER (Nivel 2 - Requer Docker Desktop):"
-	@echo "    make docker-dev      - Inicia ambiente completo (RStudio 8787 + Jupyter 8888)"
-	@echo "    make docker-rstudio  - Inicia apenas o RStudio Server (porta 8787)"
-	@echo "    make docker-jupyter  - Inicia apenas o JupyterLab (porta 8888)"
-	@echo "    make docker-audit    - Executa auditoria cega headless em 1 comando"
-	@echo "    make docker-down     - Encerra os conteineres Docker preservando caches"
-	@echo "    make docker-build    - Reconstroi a imagem Docker localmente"
+	@echo "  DOCKER COMMANDS (Level 2 - Requires Docker Desktop):"
+	@echo "    make docker-dev      - Start full development environment (RStudio 8787 + Jupyter 8888)"
+	@echo "    make docker-rstudio  - Start dedicated RStudio Server (port 8787)"
+	@echo "    make docker-jupyter  - Start dedicated JupyterLab (port 8888)"
+	@echo "    make docker-audit    - Run 1-command headless blind reproducibility audit"
+	@echo "    make docker-down     - Stop running Docker containers preserving caches"
+	@echo "    make docker-build    - Rebuild Docker base image locally"
 	@echo "============================================================================="
 
 # -----------------------------------------------------------------------------
-# Comandos Locais (Nivel 1)
+# Local Commands (Level 1)
 # -----------------------------------------------------------------------------
 render:
 	quarto render
@@ -47,22 +47,22 @@ preview:
 
 clean:
 	rm -rf .quarto _freeze
-	@echo "Caches de compilacao limpos."
+	@echo "Build caches cleaned."
 
 # -----------------------------------------------------------------------------
-# Comandos Docker (Nivel 2)
+# Docker Commands (Level 2)
 # -----------------------------------------------------------------------------
 docker-dev:
 	docker compose -f $(COMPOSE_FILE) up -d dev
-	@echo "Servico dev ativo: RStudio em http://127.0.0.1:8787 | Jupyter em http://127.0.0.1:8888/lab"
+	@echo "Dev service running: RStudio at http://127.0.0.1:8787 | Jupyter at http://127.0.0.1:8888/lab"
 
 docker-rstudio:
 	docker compose -f $(COMPOSE_FILE) up -d rstudio
-	@echo "RStudio Server ativo: http://127.0.0.1:8787"
+	@echo "RStudio Server running: http://127.0.0.1:8787"
 
 docker-jupyter:
 	docker compose -f $(COMPOSE_FILE) up -d jupyter
-	@echo "JupyterLab ativo: http://127.0.0.1:8888/lab"
+	@echo "JupyterLab running: http://127.0.0.1:8888/lab"
 
 docker-audit:
 	docker compose -f $(COMPOSE_FILE) --profile audit run --rm audit
