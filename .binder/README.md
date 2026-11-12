@@ -26,7 +26,7 @@ Clique no badge abaixo para inicializar o ARTE 2.0 diretamente no seu navegador:
 
 ## Como Utilizar no MyBinder
 
-1. **Inicialização Instantânea (~1 minuto):** Graças à imagem canônica pré-compilada `phdpablo/arte:2.0` no Docker Hub, o MyBinder não precisa restaurar dezenas de bibliotecas de R, Python ou LaTeX do zero. O ambiente é carregado em segundos com RStudio Server, JupyterLab, Quarto CLI e TinyTeX 2026 prontos para execução.
+1. **Inicialização Instantânea (~1 minuto):** Graças à imagem canônica pré-compilada `phdpablo/arte:binder` no Docker Hub, o MyBinder não precisa restaurar dezenas de bibliotecas de R, Python ou LaTeX do zero. O ambiente é carregado em segundos com RStudio Server, JupyterLab, Quarto CLI e TinyTeX 2026 prontos para execução.
 2. **Ambiente Poliglota no JupyterLab:** A interface padrão abre no **JupyterLab**, onde você pode:
    - Executar cadernos Python (`Scripts/AnalysisScripts/demo_python.ipynb`);
    - Abrir cadernos em R usando o kernel nativo `IRkernel`;
