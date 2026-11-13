@@ -137,14 +137,14 @@ services:
     volumes:
       - ../docs:/export/docs
     command: >
-      /bin/sh -c "
+      /bin/sh -ec "
       echo '[ARTE 2.0] Running blind reproducibility audit (quarto render)...';
       su rstudio -c 'quarto render';
-      if [ -d /export/docs ]; then
-        echo '[ARTE 2.0] Exporting compiled artifacts to docs/...';
-        cp -a /home/rstudio/project/docs/. /export/docs/ 2>/dev/null || cp -r /home/rstudio/project/docs/* /export/docs/;
-        chown -R rstudio:rstudio /export/docs 2>/dev/null || true;
-      fi;
+      test -d /export/docs;
+      test -d /home/rstudio/project/docs;
+      echo '[ARTE 2.0] Exporting compiled artifacts to docs/...';
+      cp -a /home/rstudio/project/docs/. /export/docs/ 2>/dev/null || cp -r /home/rstudio/project/docs/* /export/docs/;
+      chown -R rstudio:rstudio /export/docs 2>/dev/null || true;
       echo '[ARTE 2.0] Audit completed successfully!';
       "
     profiles:

@@ -2,7 +2,7 @@
 
 ## Visão Geral
 
-O diretório `Results` armazena os resultados finais derivados das análises quantitativas/qualitativas. Reúne tabelas numéricas, representações gráficas, sumários de estimação de modelos e materiais suplementares que fundamentam os achados empíricos do manuscrito. A estruturação e documentação adequadas dessa camada são determinantes para a transparência e a reprodutibilidade da pesquisa.
+O diretório `Results` armazena os resultados finais derivados das análises quantitativas/qualitativas. Reúne tabelas numéricas, representações gráficas, sumários de estimação de modelos e materiais suplementares que fundamentam os achados empíricos do manuscrito. A organização e a documentação desses resultados permitem verificar sua origem e sua relação com o manuscrito.
 
 ## Estrutura do Diretório
 
@@ -18,8 +18,8 @@ Caso a complexidade do projeto demande subdivisões analíticas, podem-se adotar
 - **Nomenclatura de Arquivos**: Adotam-se identificadores sistemáticos, explicitando a qual tabela ou figura do manuscrito o arquivo se refere (por exemplo, `tbl-cfa-parameters.csv`, `fig-cfa-model.png`).
 - **Rastreabilidade e Documentação**: Cada artefato gerado deve possuir vínculo direto com o script de análise que o produziu:
   - **Comentários de Cabeçalho**: Em arquivos textuais, recomenda-se registrar o nome do arquivo, a data de geração e a rotina geradora.
-  - **Identificação no Script**: Especificam-se, no código computacional, os blocos exatos que salvam cada saída analítica.
-- **Organização Modular**: Estruturam-se as saídas em categorias lógicas sempre que o volume de arquivos justificar a segregação (`Tables/`, `Figures/`).
+  - **Identificação no Script**: Identificam-se, no código, os blocos que salvam cada saída analítica.
+- **Organização Modular**: Estruturam-se as saídas em categorias lógicas sempre que o volume de arquivos justificar a subdivisão (`Tables/`, `Figures/`).
 - **Garantia de Reprodutibilidade**: Todo arquivo presente nessa pasta deve derivar unicamente da execução dos scripts analíticos sobre as bases de dados processadas, sendo vedada a manipulação gráfica ou tabular manual.
 
 ## Recursos Adicionais

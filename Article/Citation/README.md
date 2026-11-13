@@ -2,13 +2,13 @@
 
 ## Visão Geral
 
-O diretório `Citation` abriga uma biblioteca pré-instalada de folhas de estilo CSL (*Citation Style Language*), captadas diretamente do repositório oficial do [Zotero](https://www.zotero.org/styles). Essa pasta provê suporte imediato aos padrões de citação e referenciação bibliográfica mais adotados em periódicos científicos internacionais e nacionais.
+O diretório `Citation` abriga uma biblioteca pré-instalada de folhas de estilo CSL (*Citation Style Language*), obtidas diretamente do repositório oficial do [Zotero](https://www.zotero.org/styles). Essa pasta reúne estilos de citação e referenciação bibliográfica utilizados em periódicos científicos internacionais e nacionais.
 
-No fluxo de trabalho do [Quarto](https://quarto.org/), a folha de estilo CSL selecionada atua em conjunto com o motor do Pandoc e a base de dados BibTeX (`Article/references.bib`), parametrizando automaticamente a diagramação das chamadas no texto (autor-data, numérico ou notas de rodapé) e a formatação exaustiva da seção de referências bibliográficas.
+No fluxo de trabalho do [Quarto](https://quarto.org/), a folha de estilo CSL selecionada atua em conjunto com o motor do Pandoc e a base de dados BibTeX (`Article/references.bib`), parametrizando automaticamente a diagramação das chamadas no texto (autor-data, numérico ou notas de rodapé) e a formatação da seção de referências bibliográficas.
 
 ## Estrutura do Diretório
 
-A tabela a seguir discrimina os estilos CSL disponibilizados na pasta, correlacionando a norma adotada, o arquivo local, a designação oficial no repositório Zotero e as respectivas observações técnicas:
+A tabela a seguir apresenta os estilos CSL disponibilizados na pasta, relacionando a norma adotada, o arquivo local, a designação oficial no repositório Zotero e as respectivas observações técnicas:
 
 | Estilo / Norma | Arquivo Local (`.csl`) | Nome Oficial no Repositório (Zotero) | Observação Técnica / Versão |
 | :--- | :--- | :--- | :--- |
@@ -42,7 +42,7 @@ A tabela a seguir discrimina os estilos CSL disponibilizados na pasta, correlaci
 - **Inclusão de Novos Estilos**: Caso o periódico de destino da submissão exija um estilo CSL específico não listado no acervo pré-instalado:
   1. Acesse o [Repositório Oficial de Estilos do Zotero](https://www.zotero.org/styles);
   2. Localize o nome do periódico ou da sociedade científica e baixe o arquivo `.csl` correspondente;
-  3. Deposite o arquivo baixado neste diretório `Article/Citation/`;
+  3. Deposite o arquivo baixado nesse diretório `Article/Citation/`;
   4. Atualize a chave `csl` no manifesto `_quarto.yml`.
 
 ## Recursos Adicionais

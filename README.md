@@ -28,23 +28,23 @@
 
 ## Visão Geral e Filosofia Científica
 
-O **Article Reproducibility Template and Environment (ARTE 2.0)** é um framework de Ciência Aberta (CA) concebido para superar o *gap* de implementação de pesquisas reprodutíveis. Embora as políticas de compartilhamento de dados e os mandatos de CA tenham se expandido no meio editorial acadêmico, a replicação computacional concreta permanece frágil: bibliotecas analíticas sofrem de degradação temporal, sistemas operacionais alteram o comportamento numérico de algoritmos e rotinas proprietárias restringem o acesso pleno à ciência.
+O **Article Reproducibility Template and Environment (ARTE 2.0)** é um framework de Ciência Aberta (CA) voltado à implementação de pesquisas reprodutíveis. Embora as políticas de compartilhamento de dados e os mandatos de CA tenham se expandido no meio editorial acadêmico, a replicação computacional enfrenta dificuldades: atualizações de bibliotecas analíticas podem comprometer a execução de rotinas, sistemas operacionais alteram o comportamento numérico de algoritmos e ferramentas proprietárias restringem o acesso aos procedimentos de pesquisa.
 
 O ARTE 2.0 ajuda a solucionar esses entraves por meio de cinco pilares:
 
 1. **Compêndio Executável:**  
    O compêndio une narrativa, dados, código e ambiente computacional em um único artefato executável. O próprio texto do artigo discute reprodutibilidade científica, governança de dados e conteinerização enquanto executa em tempo real seus modelos empíricos e compila a si próprio em um livro dinâmico para a web (`docs/index.html`) e em um PDF de submissão editorial (`docs/ARTE.pdf`).
-2. **Harmonia Pragmática Independente da Linguagem (R, Python, Julia etc.):**  
-   Supera alguns entraves tecnológicos ao tratar **R** e **Python**, por exemplo, como ambientes colaborativos complementares. Os pesquisadores podem mobilizar o rigor analítico, econométrico e psicométrico do ecossistema R em conjunto com o ferramental de manipulação tabular, aprendizado de máquina e visualização do ecossistema Python em um único fluxo integrado, por exemplo.
+2. **Integração entre Linguagens (R, Python, Julia etc.):**
+   Integra **R** e **Python** como ambientes complementares. Os pesquisadores podem combinar análises econométricas e psicométricas em R com manipulação tabular, aprendizado de máquina e visualização em Python no mesmo fluxo de trabalho.
 3. **Motor de Publicação Agnóstico a IDEs (Quarto):**  
-   Desacopla a redação científica de ferramentas proprietárias e interfaces específicas. O compilador Quarto atua como orquestrador da renderização, permitindo que os autores trabalhem no editor de preferência (RStudio, VS Code, Positron, JupyterLab ou editores de terminal).
+   Desacopla a redação científica de ferramentas proprietárias e interfaces específicas. O compilador Quarto coordena a renderização, permitindo que os autores trabalhem no editor de preferência (RStudio, VS Code, Positron, JupyterLab ou editores de terminal).
 4. **Espectro Graduado de Adoção da Reprodutibilidade:**  
-   Em reconhecimento às diferentes formações computacionais e restrições de infraestrutura dos pesquisadores, o ARTE estrutura a reprodutibilidade em uma trilha progressiva de três níveis incrementais:
+   O ARTE organiza a adoção da reprodutibilidade em três níveis, conforme a formação computacional dos pesquisadores e a infraestrutura disponível:
    - **Nível 1 (Reprodutibilidade Mínima):** Foco na conformidade estrutural de pastas orientada pelo Protocolo TIER 4.0 e na documentação via `README.md` dos procedimentos e dependências necessárias. Permite que o pesquisador baixe o template (arquivo ZIP) e deposite o compêndio em repositórios abertos (OSF ou Zenodo), sem exigir domínio de Git ou Docker;
    - **Nível 2 (Reprodutibilidade Adequada):** Incorpora o controle de versionamento distribuído com Git/GitHub, a redação dinâmica em Quarto, a gestão estrita e o travamento de dependências analíticas (`renv.lock` para R e `requirements.txt` para Python) e a publicação web em comando único (`quarto publish gh-pages`);
    - **Nível 3 (Reprodutibilidade Completa):** Encapsula todo o ambiente computacional via conteinerização Docker e plataformas em nuvem. Elimina a dependência do sistema operacional por meio de orquestração multisserviço (`docker-compose.yml`), launcher unificado (`arte.bat`), Dev Containers e execução sob demanda no navegador (Codespaces e MyBinder).
 5. **Governança Estruturada para Agentes de IA:**  
-   Formaliza a primeira especificação aberta de **Skills para Agentes de IA** (`.agents/skills/`) aplicada à pesquisa empírica. Modelos de linguagem (Claude Code, Gemini CLI, Cursor, etc.) são orientados a respeitar a imutabilidade dos dados brutos do Protocolo TIER 4.0, o uso de caminhos relativos e a preservação dos arquivos de dependências (*lockfiles*).
+   Disponibiliza uma especificação aberta de **Skills para Agentes de IA** (`.agents/skills/`) aplicada à pesquisa empírica. Modelos de linguagem (Claude Code, Gemini CLI, Cursor, etc.) são orientados a respeitar a imutabilidade dos dados brutos do Protocolo TIER 4.0, o uso de caminhos relativos e a preservação dos arquivos de dependências (*lockfiles*).
 
 ---
 
@@ -58,7 +58,7 @@ O projeto adota as diretrizes de governança de dados do [TIER Protocol 4.0](htt
 </p>
 
 ### Roadmap de Adoção da Reprodutibilidade
-O ARTE 2.0 compreende a reprodutibilidade como uma jornada progressiva. O pesquisador pode embarcar em estações fundamentais e avançar rumo ao isolamento conteinerizado pleno e à assistência de agentes de IA à medida que as demandas da pesquisa amadurecem.
+O ARTE 2.0 permite adotar práticas de reprodutibilidade de forma progressiva. O pesquisador pode iniciar pela organização e documentação do projeto e incorporar contêineres e agentes de IA conforme as demandas da pesquisa.
 
 <p align="center">
   <img src="Output/roadmap2.jpg" alt="Roteiro Metroviário do Espectro de Reprodutibilidade" width="950">
@@ -173,7 +173,7 @@ A reprodutibilidade interativa pode ser verificada diretamente no navegador, sem
 1. **MyBinder (Inspeção Efêmera com Zero Login):**
    - Aciona-se o badge **[Launch on Binder](https://mybinder.org/v2/gh/phdpablo/arte/main)**;
    - O ambiente é instanciado em cerca de 1 minuto devido à imagem base pré-compilada `phdpablo/arte:binder`;
-   - O JupyterLab é carregado automaticamente. No terminal, executa-se `quarto render`, ou aciona-se o ícone do **RStudio** no Launcher para abrir uma sessão completa do RStudio Server e você pode executar `quarto render` do terminal do RStudio.
+   - O JupyterLab é carregado automaticamente. No terminal, executa-se `quarto render`. Também se pode acionar o ícone do **RStudio** no Launcher para abrir uma sessão do RStudio Server e executar `quarto render` em seu terminal.
 2. **GitHub Codespaces (Estação de Trabalho Completa na Nuvem):**
    - Aciona-se o badge **[Open in Codespaces](https://codespaces.new/phdpablo/arte?ref=main)**;
    - Inicializa-se uma máquina virtual Linux dedicada no Azure pré-configurada com R, Python, Quarto CLI e TinyTeX;
@@ -187,7 +187,7 @@ Requer o [Docker Desktop](https://www.docker.com/products/docker-desktop/) insta
 
 #### No Windows:
 1. Na pasta `docker/`, executa-se o arquivo **`arte.bat`** com duplo-clique (ou via Prompt de Comando / PowerShell).
-2. O menu interativo será exibido no terminal:
+2. O menu interativo é exibido no terminal:
    ```text
    =============================================================================
      ARTE 2.0 - Unified Reproducible Research Launcher
@@ -204,7 +204,7 @@ Requer o [Docker Desktop](https://www.docker.com/products/docker-desktop/) insta
    ```
 3. Digita-se `1` para disparar a auditoria de reprodutibilidade. O launcher aciona a imagem `phdpablo/arte:2.0` (caso ainda não exista no computador do usuário, o Docker efetua o download automático a partir do Docker Hub) e cria um contêiner isolado. No interior desse contêiner, executa-se o comando `quarto render`, compilando todo o compêndio a partir do zero. Concluída a compilação, o contêiner exporta a pasta `docs/` com todos os documentos gerados (versão web e PDF editorial) diretamente para o computador do pesquisador e se encerra com código de retorno 0.
 4. **Reconstrução da Imagem para o Próprio Artigo (Opção 6 - Build):**  
-   Ao executar a opção `1` diretamente a partir do repositório original, o contêiner compila e exporta a demonstração do artigo ARTE. Contudo, ao aplicar o framework para conduzir sua própria investigação:
+   Ao executar a opção `1` diretamente a partir do repositório original, o contêiner compila e exporta a demonstração do artigo ARTE. Para aplicar o framework à própria investigação:
    - O pesquisador insere seus dados em `Data/`, desenvolve rotinas em `Scripts/`, redige o manuscrito em `Article/` e atualiza seus manifestos de dependências (`renv.lock` e `requirements.txt`);
    - Em seguida, seleciona-se a **opção `6` (`Rebuild Docker Image`)** no launcher `arte.bat` (ou executa-se `docker\arte.bat build` / `make docker-build`). O Docker reconstrói a imagem localmente a partir de `docker/Dockerfile`, integrando os novos dados, códigos e bibliotecas instaladas;
    - Uma vez gerada a nova imagem, qualquer avaliador ou colega que receber o compêndio e acionar a opção `1` terá o manuscrito e os resultados da nova pesquisa compilados e exportados diretamente para a pasta `docs/`.
@@ -220,7 +220,7 @@ make docker-build   # Reconstroi a imagem Docker com os dados e scripts do propr
 
 ### Opção C: Ambientes Interativos Conteinerizados (Dual IDE no Navegador)
 
-Caso o avaliador ou o autor deseje interagir diretamente com os scripts, explorar bases de dados ou inspecionar modelos em interfaces gráficas completas sem instalar R, Python ou Quarto no sistema operacional hospedeiro, os serviços conteinerizados são instanciados via navegador:
+Para interagir com os scripts, explorar bases de dados ou inspecionar modelos sem instalar R, Python ou Quarto no sistema operacional hospedeiro, o avaliador ou o autor pode iniciar os serviços conteinerizados e acessá-los pelo navegador:
 
 #### No Windows (`docker\arte.bat`):
 Executa-se o arquivo `arte.bat` e seleciona-se o ambiente pretendido:
@@ -240,7 +240,7 @@ make docker-down      # Encerra com seguranca todos os conteineres
 
 ### Operações Básicas: Launcher Unificado (Windows) e Makefile (Unix)
 
-Como síntese das opções de execução conteinerizada apresentadas (Opções B e C), o quadro comparativo a seguir relaciona os atalhos do launcher interativo e da linha de comando no Windows com os alvos equivalentes no macOS e Linux:
+O quadro a seguir relaciona, para as Opções B e C, os atalhos do launcher interativo e da linha de comando no Windows com os alvos equivalentes no macOS e Linux:
 
 | Ação Pretendida | Windows (CLI / Batch) | macOS & Linux (`Makefile`) | Finalidade Operacional |
 | :--- | :--- | :--- | :--- |
@@ -256,7 +256,7 @@ Como síntese das opções de execução conteinerizada apresentadas (Opções B
 
 ## Recursos Avançados de Conteinerização
 
-Para além dos comandos rotineiros de auditoria e desenvolvimento, a engenharia de contêineres do ARTE 2.0 incorpora mecanismos para assegurar concorrência multiprojeto, persistência seletiva de dados e integração com ferramentas de desenvolvimento:
+Além dos comandos de auditoria e desenvolvimento, o ARTE 2.0 inclui recursos para execução simultânea de projetos, persistência seletiva de dados e integração com ferramentas de desenvolvimento:
 
 ### Isolamento Multiprojeto e IPs de Loopback Dinâmicos
 
@@ -269,7 +269,7 @@ No sistema operacional Windows, rodar múltiplos projetos Docker simultaneamente
 
 ### Caches Persistentes e Mascaramento de Volumes
 
-Para assegurar agilidade similar à do ambiente nativo sem corromper as rotinas analíticas, empregam-se técnicas de persistência seletiva:
+Empregam-se técnicas de persistência seletiva para reutilizar dependências e configurações entre sessões:
 
 > **Nota de Arquitetura:** Essa persistência seletiva de volumes e caches locais atende exclusivamente aos serviços interativos de desenvolvimento (`dev`, `rstudio` e `jupyter`). O contêiner de auditoria (`audit`) opera de forma totalmente desacoplada e sem montagem de volumes de cache, executando a compilação a partir da imagem do projeto e exportando unicamente os artefatos finais para `docs/`.
 
@@ -299,16 +299,16 @@ Recomendado para pesquisadores com o Docker Desktop instalado na máquina físic
    - Mapeamento direto das portas 8787 e 8888.
 
 #### 2. Execução Híbrida: Editor Desktop Local Conectado ao GitHub Codespaces
-Uma alternativa estratégica para computadores com memória limitada, sistemas sem permissão para instalação do Docker ou estações em que se busca evitar o consumo de processamento local:
+Uma alternativa para computadores com memória limitada, sistemas sem permissão para instalação do Docker ou estações em que se busca evitar o consumo de processamento local:
 - O pesquisador instancia o compêndio no **GitHub Codespaces** a partir da interface do repositório no GitHub;
 - Em vez de realizar as análises na aba do navegador, clica-se no menu do Codespaces e seleciona-se a opção **Open in Visual Studio Code** (ou utiliza-se a extensão oficial *GitHub Codespaces* diretamente no editor desktop instalado no computador);
-- Nessa modalidade híbrida, a experiência visual, janelas, atalhos de teclado e periféricos operam localmente com a fluidez do aplicativo instalado no sistema operacional, enquanto todo o esforço de processamento, compilação de scripts analíticos e renderização de relatórios Quarto em LaTeX ocorre remotamente na nuvem.
+- Nessa modalidade híbrida, a interface do editor, os atalhos de teclado e os periféricos operam localmente, enquanto a execução dos scripts analíticos e a renderização dos relatórios Quarto em LaTeX ocorrem na nuvem.
 
 ---
 
 ## Camada de Agentes Autônomos de IA (`.agents/skills/`)
 
-O ARTE 2.0 operacionaliza o emprego disciplinado de agentes autônomos de inteligência artificial na pesquisa empírica. Embora ferramentas baseadas em modelos de linguagem acelerem a escrita de código e a exploração de dados, assistentes sem restrições frequentemente violam normas de pesquisa aberta ao sobregravar dados brutos, introduzir bibliotecas não documentadas ou corromper arquivos de travamento.
+O ARTE 2.0 define orientações para o uso de agentes autônomos de inteligência artificial na pesquisa empírica. Embora ferramentas baseadas em modelos de linguagem acelerem a escrita de código e a exploração de dados, assistentes sem orientações podem sobrescrever dados brutos, introduzir bibliotecas não documentadas ou alterar arquivos de travamento indevidamente.
 
 O framework disponibiliza uma suíte de **Agent Skills** padronizadas em `.agents/skills/`:
 
@@ -328,7 +328,7 @@ O framework disponibiliza uma suíte de **Agent Skills** padronizadas em `.agent
 
 ### Proveniência e Ecossistema das Skills
 
-A suíte combina habilidades desenvolvidas diretamente pelo projeto ARTE 2.0 com padrões abertos consolidados disponibilizados pela comunidade internacional (disponíveis em catálogos abertos como o ecossistema *skills.sh*):
+A suíte combina habilidades desenvolvidas diretamente pelo projeto ARTE 2.0 com habilidades disponibilizadas pela comunidade internacional (disponíveis em catálogos abertos como o ecossistema *skills.sh*):
 
 1. **Habilidades Desenvolvidas Especificamente para o Projeto ARTE:**  
    As cinco habilidades centrais do projeto (**`arte-protocol`**, **`tier-protocol`**, **`git-research-patterns`**, **`renv-patterns`** e **`python-env-patterns`**) foram concebidas e desenvolvidas pelos autores para injetar restrições metodológicas de ciência aberta e governança computacional no comportamento dos modelos de IA, cobrindo orquestração, integridade de dados (TIER 4.0), versionamento acadêmico e travamento estrito de ambientes analíticos.
@@ -336,7 +336,7 @@ A suíte combina habilidades desenvolvidas diretamente pelo projeto ARTE 2.0 com
 2. **Habilidades Integradas a partir da Comunidade Aberta:**  
    Reutilizam e adaptam ferramentas criadas por pesquisadores e desenvolvedores da comunidade global de código aberto:
    - **`quarto-authoring`:** Desenvolvida por Mickaël Canouil (@mcanouil), provê diretrizes para blocos executáveis, citações BibTeX e diagramação com o Quarto;
-   - **`critical-code-reviewer`:** Desenvolvida por Garrick Aden-Buie (@gadenbuie), provê uma rotina sistemática de revisão de código, robustez lógica e verificação analítica;
+   - **`critical-code-reviewer`:** Desenvolvida por Garrick Aden-Buie (@gadenbuie), provê uma rotina sistemática de revisão de código, consistência lógica e verificação analítica;
    - **`zenodo-publish`:** Desenvolvida por aradar46, automatiza a geração de metadados (`CITATION.cff`, `.zenodo.json`) para depósito científico com emissão de DOI;
    - **`tidyverse-patterns`**, **`r-style-guide`** e **`python-patterns`:** Reúnem convenções idiomáticas e boas práticas consolidadas pelas comunidades R (Tidyverse) e Python (PEP 8).
 
@@ -364,14 +364,14 @@ O fluxo de trabalho com o ARTE 2.0 segue um ciclo contínuo:
    - No R: executa-se `renv::snapshot()` ao adotar novos pacotes metodológicos;
    - No Python: declaram-se bibliotecas adicionais no manifesto `requirements.txt`.
 6. **Verificação de Reprodutibilidade:**  
-   Executa-se `docker\arte.bat audit` (Windows) ou `make docker-audit` (macOS/Linux) para atestar que o artigo compila perfeitamente a partir do zero em ambiente isolado.
+   Executa-se `docker\arte.bat audit` (Windows) ou `make docker-audit` (macOS/Linux) para verificar a compilação do artigo em ambiente isolado.
 
 ---
 
 ## Publicação e Arquivamento de Longo Prazo
 
 ### Publicação Web em 1 Comando (`quarto publish`)
-O ARTE 2.0 indica substituir rotinas frágeis de GitHub Actions (suscetíveis a falhas em runners externos) pela publicação direta via linha de comando:
+No ARTE 2.0, a publicação pode ser realizada diretamente pela linha de comando:
 
 ```bash
 quarto publish gh-pages
@@ -381,7 +381,7 @@ Esse comando compila o projeto e sincroniza o livro interativo com o serviço Gi
 
 ### Arquivamento em Repositórios Científicos e Preprints
 
-O arquivamento perene e a disseminação aberta do compêndio podem ser realizados em diferentes repositórios acadêmicos. As duas principais plataformas de referência exemplificadas no projeto ARTE 2.0 são:
+O arquivamento e a disseminação do compêndio podem ser realizados em diferentes repositórios acadêmicos. As duas principais plataformas de referência exemplificadas no projeto ARTE 2.0 são:
 
 - **Zenodo (Preservação de Código, Dados e Emissão de DOI):**  
   Plataforma indicada para o depósito definitivo de versões estáveis (*releases*) do repositório no GitHub. A integração com o Zenodo emite um identificador persistente (DOI) citável tanto para os códigos quanto para os dados empíricos, garantindo atribuição acadêmica permanente. Para orientar e auditar esse processo, o compêndio disponibiliza a skill oficial **`zenodo-publish`**, que valida automaticamente os metadados (`CITATION.cff` e `.zenodo.json`) antes do arquivamento.

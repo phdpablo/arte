@@ -2,15 +2,15 @@
 
 ## Visão Geral
 
-O diretório `Article` abriga o manuscrito científico dinâmico do projeto ARTE. No paradigma da programação letrada (*literate programming*) e da Ciência Aberta, essa pasta representa o ponto de convergência onde a narrativa teórica, as equações metodológicas e as rotinas analíticas se articulam diretamente com os dados tratados (`Data/AnalysisData/`) e com os artefatos visuais e tabulares gerados pelas análises (`Output/Results/`).
+O diretório `Article` abriga o manuscrito científico dinâmico do projeto ARTE. Por meio da programação letrada (*literate programming*), essa pasta articula a narrativa teórica, as equações metodológicas e as rotinas analíticas com os dados tratados (`Data/AnalysisData/`) e com as figuras e tabelas geradas pelas análises (`Output/Results/`).
 
-Empregando o sistema de publicação científica [Quarto](https://quarto.org/), o manuscrito é estruturado em capítulos modulares com extensão `.qmd`, governados pelo arquivo de orquestração `_quarto.yml` na raiz do repositório. O processo de compilação gera múltiplos formatos acadêmicos a partir de uma única fonte: livro dinâmico em HTML interativo (que pode ser publicado via GitHub Pages) e artigo diagramado em PDF para submissão editorial via LaTeX (TinyTeX).
+Com o sistema de publicação científica [Quarto](https://quarto.org/), o manuscrito é estruturado em capítulos modulares com extensão `.qmd`, organizados pelo arquivo de configuração `_quarto.yml` na raiz do repositório. O processo de compilação gera múltiplos formatos acadêmicos a partir de uma única fonte: livro dinâmico em HTML interativo (que pode ser publicado via GitHub Pages) e artigo diagramado em PDF para submissão editorial via LaTeX (TinyTeX).
 
 ## Estrutura do Diretório
 
 ### 1. Capítulos do Manuscrito
 
-Nesse projeto de demonstração metodológica, os capítulos encontram-se organizados nos seguintes arquivos `.qmd`:
+Nesse projeto de demonstração metodológica, os capítulos estão organizados nos seguintes arquivos `.qmd`:
 - `00_abstract.qmd`: Resumo executivo em português e inglês (incorporado à página inicial `index.qmd`);
 - `01_intro.qmd`: Introdução e contextualização da pesquisa;
 - `02_background.qmd`: Fundamentação teórica e revisão da literatura;
@@ -21,7 +21,7 @@ Nesse projeto de demonstração metodológica, os capítulos encontram-se organi
 - `references.qmd`: Página de ancoragem para renderização automática das referências bibliográficas (`::: {#refs} :::`).
 
 > **Flexibilidade de Estruturação (Template Clean):**  
-> A taxonomia dos capítulos é inteiramente adaptável ao escopo de cada investigação. Ao iniciar uma nova pesquisa ou utilizar o ramo `template-clean`, o pesquisador pode adotar a divisão clássica de um artigo empírico (por exemplo: `00_abstract.qmd`, `01_intro.qmd`, `02_background.qmd`, `03_methods.qmd`, `04_results.qmd`, `05_conclusion.qmd` e `references.qmd`), bastando atualizar a lista correspondente na chave `chapters` do arquivo `_quarto.yml`.
+> A organização dos capítulos pode ser adaptada ao escopo de cada investigação. Ao iniciar uma nova pesquisa ou utilizar o ramo `template-clean`, o pesquisador pode adotar a divisão clássica de um artigo empírico (por exemplo: `00_abstract.qmd`, `01_intro.qmd`, `02_background.qmd`, `03_methods.qmd`, `04_results.qmd`, `05_conclusion.qmd` e `references.qmd`), bastando atualizar a lista correspondente na chave `chapters` do arquivo `_quarto.yml`.
 
 ### 2. Governança Bibliográfica e Estilos de Citação
 

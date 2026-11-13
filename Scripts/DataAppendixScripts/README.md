@@ -2,16 +2,16 @@
 
 ## Visão Geral
 
-O diretório `DataAppendixScripts` reúne os scripts destinados a gerar a documentação do Apêndice de Dados das bases processadas. Essas rotinas automatizam a síntese de transformações, estatísticas descritivas, padrões de dados faltantes (*missing values*) e dicionários de variáveis, depositando seus produtos em `Output/DataAppendixOutput/`.
+O diretório `DataAppendixScripts` reúne os scripts destinados a gerar a documentação do Apêndice de Dados das bases processadas. Essas rotinas automatizam a síntese de transformações, estatísticas descritivas, padrões de dados faltantes (*missing values*) e dicionários de variáveis, gravando seus resultados em `Output/DataAppendixOutput/`.
 
 ## Estrutura do Diretório
 
-1. **`helpers.R`**: Funções funcionais puras de auxílio à visualização, cálculo descritivo e formatação tabular do apêndice de dados.
+1. **`helpers.R`**: Funções puras de auxílio à visualização, cálculo descritivo e formatação tabular do apêndice de dados.
 2. **`models.R`**: Especificações formais de modelos estatísticos estruturais e latentes (como sintaxes do pacote `lavaan`), desacopladas dos scripts de análise principal.
 
 ## Diretrizes Fundamentais
 
-- **Automação**: Prioriza-se a geração automatizada via scripts de livros de códigos (*codebooks*), tabelas descritivas e metadados das variáveis.
+- **Automação**: Prioriza-se a geração por scripts de livros de códigos (*codebooks*), tabelas descritivas e metadados das variáveis.
 - **Execução Não-Interativa**: Assegura-se que todos os scripts possam ser executados em lote (*batch*) a partir da raiz do projeto sem depender de intervenções manuais no console.
 - **Padrões de Estilo**:
   - **R**: [Tidyverse Style Guide](https://style.tidyverse.org/).
