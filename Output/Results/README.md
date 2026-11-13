@@ -1,27 +1,27 @@
-# Results Folder
+# Diretório Results
 
-## Overview
+## Visão Geral
 
-The `Results` folder stores the final results from the data analysis. This includes all tables, figures, statistical outputs, and other materials that present the research findings. Organizing and documenting these results properly is crucial for transparency, reproducibility, and clarity.
+O diretório `Results` armazena os resultados finais derivados das análises quantitativas/qualitativas. Reúne tabelas numéricas, representações gráficas, sumários de estimação de modelos e materiais suplementares que fundamentam os achados empíricos do manuscrito. A estruturação e documentação adequadas dessa camada são determinantes para a transparência e a reprodutibilidade da pesquisa.
 
-## Contents
+## Estrutura do Diretório
 
-You can split this folder into smaller ones if needed. Here are common subfolders for the `Results` directory:
+Caso a complexidade do projeto demande subdivisões analíticas, podem-se adotar as seguintes subpastas:
 
--   **Tables**: Stores all tables from the analysis. These present detailed numerical results and statistical summaries.
--   **Figures**: Includes all graphical representations. This covers charts, graphs, and plots that visualize findings.
--   **Statistical Outputs**: Holds outputs from statistical analyses. This includes regression models, hypothesis tests, and other evaluations.
--   **Reports and Summaries**: Contains comprehensive reports or summaries. These synthesize analysis results, offering interpretations and conclusions.
+- **Tables**: Armazena as tabelas geradas na análise, reportando estimativas numéricas, erros-padrão e sumários estatísticos.
+- **Figures**: Reúne representações visuais em alta resolução (gráficos de dispersão, diagramas de caminhos e painéis comparativos).
+- **Statistical Outputs**: Contém saídas de modelos empíricos (como objetos de regressão, matrizes de variância-covariância e testes de hipóteses).
+- **Reports and Summaries**: Consolida relatórios e resumos textuais de diagnósticos empíricos.
 
-## Guidelines
+## Diretrizes Fundamentais
 
--   **File Naming**: Use descriptive, consistent names for result files. Names should indicate content and related analysis. Examples: `regression_results.csv`, `summary_statistics.txt`, `data_visualization.png`.
--   **Documentation**: Document each result file. Explain its content, how it was generated, and important considerations.
-    -   **Header Comments**: For text files, include a header. List the file name, author, date, and a brief content description.
-    -   **Inline Comments**: Use inline comments in scripts. Explain specific lines or sections that produce key results.
--   **Organization**: Organize result files with subfolders if needed. This helps categorize different types (e.g., `Tables`, `Figures`, `Statistics`).
--   **Reproducibility**: Ensure each result can be reproduced. Run the corresponding analysis scripts with the same input data. Document dependencies or software requirements.
+- **Nomenclatura de Arquivos**: Adotam-se identificadores sistemáticos, explicitando a qual tabela ou figura do manuscrito o arquivo se refere (por exemplo, `tbl-cfa-parameters.csv`, `fig-cfa-model.png`).
+- **Rastreabilidade e Documentação**: Cada artefato gerado deve possuir vínculo direto com o script de análise que o produziu:
+  - **Comentários de Cabeçalho**: Em arquivos textuais, recomenda-se registrar o nome do arquivo, a data de geração e a rotina geradora.
+  - **Identificação no Script**: Especificam-se, no código computacional, os blocos exatos que salvam cada saída analítica.
+- **Organização Modular**: Estruturam-se as saídas em categorias lógicas sempre que o volume de arquivos justificar a segregação (`Tables/`, `Figures/`).
+- **Garantia de Reprodutibilidade**: Todo arquivo presente nessa pasta deve derivar unicamente da execução dos scripts analíticos sobre as bases de dados processadas, sendo vedada a manipulação gráfica ou tabular manual.
 
-## Additional Resources
+## Recursos Adicionais
 
-For more detailed instructions and best practices, refer to the [TIER Protocol 4.0 Results Guidelines](https://www.projecttier.org/tier-protocol/protocol-4-0/root/output/results/).
+Para orientações complementares, consulte as [Diretrizes de Resultados do Protocolo TIER 4.0](https://www.projecttier.org/tier-protocol/protocol-4-0/root/output/results/).

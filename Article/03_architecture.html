@@ -81,7 +81,7 @@ ul.task-list li input[type="checkbox"] {
 
 <meta property="og:title" content="3&nbsp; Arquitetura do ARTE – Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis">
 <meta property="og:description" content="">
-<meta property="og:image" content="https://phdpablo.github.io/article-template/Output/arte-folders.jpg">
+<meta property="og:image" content="https://phdpablo.github.io/arte/Output/arte-folders.jpg">
 <meta property="og:site_name" content="Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis">
 </head>
 
@@ -273,7 +273,7 @@ ul.task-list li input[type="checkbox"] {
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis</a> 
         <div class="sidebar-tools-main tools-wide">
-    <a href="https://github.com/phdpablo/article-template/" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
+    <a href="https://github.com/phdpablo/arte/" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
     <a href="../ARTE.pdf" title="Baixar PDF" class="quarto-navigation-tool px-1" aria-label="Baixar PDF"><i class="bi bi-file-pdf"></i></a>
     <div class="dropdown">
       <a href="" title="Compartilhar" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Compartilhar"><i class="bi bi-share"></i></a>
@@ -397,7 +397,7 @@ Tópicos a cobrir (conforme PLANO_ENREDO.md):
 <p>A arquitetura do ARTE 2.0 soluciona os principais pontos de atrito identificados nos fluxos de trabalho tradicionais: complexidade de configuração, inconsistência estrutural entre projetos e desarticulação entre o código analítico e o texto manuscrito.</p>
 <section id="estrutura-anatômica-do-compêndio" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="estrutura-anatômica-do-compêndio"><span class="header-section-number">3.1</span> Estrutura Anatômica do Compêndio</h2>
-<p>Uma inovação central do ARTE 2.0 consiste no isolamento formal dos arquivos do manuscrito no diretório <code>Article/</code>. Ao separar os arquivos <code>.qmd</code> da raiz do projeto, a raiz permanece desobstruída e dedicada exclusivamente à governança do ambiente computacional (<code>_quarto.yml</code>, arquivos de bloqueio de dependências, manifestos de contêineres e automações).</p>
+<p>Uma inovação central do ARTE 2.0 consiste no isolamento formal dos arquivos do manuscrito no diretório <code>Article/</code>. Ao separar os arquivos <code>.qmd</code> da raiz do projeto, a raiz permanece desobstruída e dedicada exclusivamente à governança do ambiente computacional (<code>_quarto.yml</code>, arquivos de bloqueio de dependências, manifestos de contêineres e automações). Além dos capítulos textuais e da base bibliográfica (<code>references.bib</code>), essa pasta abriga a subpasta <code>Citation/</code>, que disponibiliza antecipadamente os principais estilos de citação (<em>Citation Style Language</em> - CSL, a exemplo de APA, ABNT, Chicago e Vancouver), permitindo adequação imediata aos requisitos editoriais de diferentes periódicos.</p>
 <div id="fig-folders" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-folders-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -508,7 +508,7 @@ Figura&nbsp;3.1: Anatomia de Pastas do ARTE 2.0
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/phdpablo\.github\.io\/article-template\/");
+        var filterRegex = new RegExp("https:\/\/phdpablo\.github\.io\/arte\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

@@ -1,0 +1,28 @@
+﻿position_in_data;code_name;variable_label;measure_level;value_labels
+1;ID;ID;nominal;
+2;Q1;How would you rate your quality of life?;ordinal;1.0=Very poor | 2.0=Poor | 3.0=Neither poor nor good | 4.0=Good | 5.0=Very good
+3;Q2;How satisfied are you with your health?;ordinal;1.0=Very poor | 2.0=Poor | 3.0=Neither poor nor good | 4.0=Good | 5.0=Very good
+4;Q3;To what extent do you feel that physical pain prevents you from doing what you need to do?;ordinal;1.0=Not at all | 2.0=A little | 3.0=Moderately | 4.0=Very much | 5.0=Extremely
+5;Q4;How much do you need medical treatment to get through your daily life?;ordinal;1.0=Not at all | 2.0=A little | 3.0=Moderately | 4.0=Very much | 5.0=Extremely
+6;Q5;How much do you enjoy life?;ordinal;1.0=Not at all | 2.0=A little | 3.0=Moderately | 4.0=Very much | 5.0=Extremely
+7;Q6;To what extent do you feel your life is meaningful?;ordinal;1.0=Not at all | 2.0=A little | 3.0=Moderately | 4.0=Very much | 5.0=Extremely
+8;Q7;How well are you able to concentrate?;ordinal;1.0=Not at all | 2.0=A little | 3.0=Moderately | 4.0=Very much | 5.0=Extremely
+9;Q8;How safe do you feel in your daily life?;ordinal;1.0=Not at all | 2.0=A little | 3.0=Moderately | 4.0=Very much | 5.0=Extremely
+10;Q9;How healthy is your physical environment (climate, noise, pollution, attractiveness)?;ordinal;1.0=Not at all | 2.0=A little | 3.0=Moderately | 4.0=Very much | 5.0=Extremely
+11;Q10;Do you have enough energy for everyday life?;ordinal;1.0=Not at all | 2.0=A little | 3.0=Moderately | 4.0=Very much | 5.0=Completely
+12;Q11;Are you able to accept your physical appearance?;ordinal;1.0=Not at all | 2.0=A little | 3.0=Moderately | 4.0=Very much | 5.0=Completely
+13;Q12;Do you have enough money to meet your needs?;ordinal;1.0=Not at all | 2.0=A little | 3.0=Moderately | 4.0=Very much | 5.0=Completely
+14;Q13;How available to you is the information you need in your day-to-day life?;ordinal;1.0=Not at all | 2.0=A little | 3.0=Moderately | 4.0=Very much | 5.0=Completely
+15;Q14;To what extent do you have opportunities for leisure activities?;ordinal;1.0=Not at all | 2.0=A little | 3.0=Moderately | 4.0=Very much | 5.0=Completely
+16;Q15;How well are you able to get around?;ordinal;1.0=Very poor | 2.0=Poor | 3.0=Neither poor nor good | 4.0=Good | 5.0=Very good
+17;Q16;How satisfied are you with your sleep?;ordinal;1.0=Very dissatisfied | 2.0=Dissatisfied | 3.0=Neither satisfied nor dissatisfied | 4.0=Satisfied | 5.0=Very satisfied
+18;Q17;How satisfied are you with your ability to perform your daily living activities?;ordinal;1.0=Very dissatisfied | 2.0=Dissatisfied | 3.0=Neither satisfied nor dissatisfied | 4.0=Satisfied | 5.0=Very satisfied
+19;Q18;How satisfied are you with your capacity for work?;ordinal;1.0=Very dissatisfied | 2.0=Dissatisfied | 3.0=Neither satisfied nor dissatisfied | 4.0=Satisfied | 5.0=Very satisfied
+20;Q19;How satisfied are you with yourself?;ordinal;1.0=Very dissatisfied | 2.0=Dissatisfied | 3.0=Neither satisfied nor dissatisfied | 4.0=Satisfied | 5.0=Very satisfied
+21;Q20;How satisfied are you with your personal relationships (friends, relatives, acquaintances, colleagues)?;ordinal;1.0=Very dissatisfied | 2.0=Dissatisfied | 3.0=Neither satisfied nor dissatisfied | 4.0=Satisfied | 5.0=Very satisfied
+22;Q21;How satisfied are you with your sex life?;ordinal;1.0=Very dissatisfied | 2.0=Dissatisfied | 3.0=Neither satisfied nor dissatisfied | 4.0=Satisfied | 5.0=Very satisfied
+23;Q22;How satisfied are you with the support you get from your friends?;ordinal;1.0=Very dissatisfied | 2.0=Dissatisfied | 3.0=Neither satisfied nor dissatisfied | 4.0=Satisfied | 5.0=Very satisfied
+24;Q23;How satisfied are you with the conditions of the place where you live?;ordinal;1.0=Very dissatisfied | 2.0=Dissatisfied | 3.0=Neither satisfied nor dissatisfied | 4.0=Satisfied | 5.0=Very satisfied
+25;Q24;How satisfied are you with your access to health services?;ordinal;1.0=Very dissatisfied | 2.0=Dissatisfied | 3.0=Neither satisfied nor dissatisfied | 4.0=Satisfied | 5.0=Very satisfied
+26;Q25;How satisfied are you with your transportation?;ordinal;1.0=Very dissatisfied | 2.0=Dissatisfied | 3.0=Neither satisfied nor dissatisfied | 4.0=Satisfied | 5.0=Very satisfied
+27;Q26;How often do you have negative feelings such as bad mood, despair, anxiety, depression?;ordinal;1.0=Never | 2.0=Sometimes | 3.0=Frequently | 4.0=Very frequently | 5.0=Always

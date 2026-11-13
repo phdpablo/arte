@@ -1,22 +1,22 @@
-# IntermediateData Folder
+# Diretório IntermediateData
 
-## Overview
+## Visão Geral
 
-The `IntermediateData` folder stores data files generated during processing steps. These are not the final analysis data. They are intermediary products of data transformations, cleaning, and other preprocessing. They document the evolution of the data from raw input to final analysis data.
+O diretório `IntermediateData` destina-se ao armazenamento de bases de dados transitórias produzidas ao longo dos estágios de processamento. Esses arquivos não constituem as bases finais de modelagem, mas registram estados intermediários de higienização, filtragem, transformação e junção de dados, documentando a trajetória analítica percorrida desde a entrada bruta até a base pronta para análise.
 
-## Contents
+## Estrutura do Diretório
 
--   **Intermediate Data Files**: These files capture various stages of data processing. They may include data that has been cleaned, merged, filtered, or otherwise transformed but is not yet in its final form for analysis.
+- **Arquivos de Dados Intermediários**: Bases que capturam etapas sucessivas de manipulação de dados (por exemplo, tabelas limpas antes da união de painéis ou saídas prévias de transformações complexas), as quais ainda não assumiram o formato analítico definitivo.
 
-## Guidelines
+## Diretrizes Fundamentais
 
--   **File Naming**: Use descriptive and consistent names. Names should reflect the processing stage and specific transformations applied.
--   **Documentation**: Document each intermediate data file thoroughly. Include:
-    -   **Transformation Steps**: A detailed account of the transformations applied to generate the file.
-    -   **Rationale**: Reasoning behind each transformation step. Explain how it contributes to the overall analysis.
-    -   **Version Control**: Track different versions if files are updated or modified.
--   **Data Integrity**: Maintain data integrity at each processing stage. Document any issues and the steps taken to resolve them.
+- **Nomenclatura de Arquivos**: Adotam-se nomes descritivos e sistemáticos que reflitam com precisão a fase de processamento e as operações efetuadas.
+- **Rastreabilidade Documental**: Registra-se o encadeamento de transformações de cada arquivo intermediário:
+  - **Etapas de Transformação**: Discriminação sequencial das operações que deram origem ao arquivo.
+  - **Justificativa Metodológica**: Fundamentação técnica para a realização da etapa e sua relevância para os testes e modelos empírico.
+  - **Controle de Versão**: Acompanhamento rigoroso de modificações caso os procedimentos sejam refinados.
+- **Integridade dos Dados**: Preserva-se a consistência dos dados em cada estágio intermediário, documentando-se o tratamento conferido a valores atípicos ou faltantes.
 
-## Additional Resources
+## Recursos Adicionais
 
-For more detailed instructions and best practices, refer to the [TIER Protocol 4.0 IntermediateData Guidelines](https://www.projecttier.org/tier-protocol/protocol-4-0/root/data/intermediatedata/).
+Para recomendações complementares, consulte o [Guia de Dados Intermediários do Protocolo TIER 4.0](https://www.projecttier.org/tier-protocol/protocol-4-0/root/data/intermediatedata/).
