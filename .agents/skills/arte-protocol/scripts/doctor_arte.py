@@ -44,6 +44,11 @@ def inspect_repository(repo_dir=Path('.')):
                 if not isinstance(parsed, dict):
                     raise ValueError('configuration must be a YAML mapping')
                 report['metadata']['yaml_validation'] = 'passed'
+                if 'csl' in parsed:
+                    csl_file = root / parsed['csl']
+                    report['metadata']['csl'] = 'FOUND' if csl_file.is_file() else 'NOT FOUND'
+                    if not csl_file.is_file():
+                        report['warnings'].append(f"Referenced CSL style not found: {parsed['csl']}")
             except (yaml.YAMLError, ValueError, OSError, UnicodeError):
                 report['metadata']['yaml_validation'] = 'failed'
                 report['errors'].append('Invalid or unreadable YAML configuration.')

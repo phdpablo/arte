@@ -66,10 +66,12 @@ RUN R -s -e "renv::restore()"
 RUN R --vanilla -e "install.packages(c('IRkernel', 'languageserver', 'httpgd'), repos = 'https://p3m.dev/cran/latest'); IRkernel::installspec(user = FALSE)" || true
 
 # 7. Install and configure TinyTeX with required fonts and packages
+ENV PATH="/home/rstudio/.TinyTeX/bin/x86_64-linux:${PATH}"
 RUN su - rstudio -c "quarto install tinytex --no-prompt" && \
     ln -sf /home/rstudio/.TinyTeX/bin/x86_64-linux/* /usr/local/bin/ && \
-    tlmgr update --self --all && \
-    tlmgr install amsfonts unicode-math booktabs caption float pgf environ pdfcol fontawesome5 tcolorbox luatexbase babel-portuges selnolig hyphen-portuguese && \
+    /home/rstudio/.TinyTeX/bin/x86_64-linux/tlmgr update --self && \
+    /home/rstudio/.TinyTeX/bin/x86_64-linux/tlmgr install amsfonts unicode-math booktabs caption float pgf environ pdfcol fontawesome5 tcolorbox luatexbase babel-portuges selnolig hyphen-portuguese fvextra footnotehyper bookmark lm lm-math nameref && \
+    test -s /home/rstudio/.TinyTeX/texmf-dist/scripts/texlive/tlmgr.pl || exit 1 && \
     chown -R rstudio:rstudio /home/rstudio/.TinyTeX
 
 # 8. Configure RStudio Server and JupyterLab default working directory
@@ -83,7 +85,7 @@ RUN cp /etc/jupyter/jupyter_server_config.py /home/rstudio/.jupyter/jupyter_serv
     chown rstudio:rstudio /home/rstudio/.jupyter/jupyter_server_config.py
 
 # 9. Copy orchestration script and full compendium (Publication / Self-Contained mode)
-COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+COPY --chmod=755 docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh && chmod +x /usr/local/bin/entrypoint.sh
 
 COPY --chown=rstudio:rstudio . /home/rstudio/project

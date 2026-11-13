@@ -1,42 +1,21 @@
-# MyBinder Configuration (ARTE 2.0)
+# Diretório .binder
 
-This directory contains the configuration files required to run the ARTE 2.0 executable research compendium on [MyBinder.org](https://mybinder.org/), a free public cloud service that instantiates interactive, executable computational environments directly from GitHub repositories.
+## Visão Geral
 
----
+O diretório `.binder` reúne os arquivos de configuração necessários para instanciar o projeto ARTE 2.0 na plataforma [MyBinder.org](https://mybinder.org/), serviço público em nuvem voltado à reprodução computacional interativa e gratuita a partir de repositórios do GitHub. 
 
-## Purpose
+Ao contrário do diretório `docker/` (concebido para o desenvolvimento ativo no host local com persistência de caches e volumes), a infraestrutura em `.binder/` estabelece um ambiente em nuvem **efêmero e isolado**, voltado à auditoria de reprodutibilidade por pareceristas, editores e leitores sem exigência de qualquer instalação de software na máquina do usuário.
 
-Unlike the `docker/` directory (designed for local host active development with persistent caches and volumes), the `.binder/` configuration establishes an **ephemeral and hermetic** cloud environment for immediate verification of reproducibility by reviewers, editors, and readers:
+## Estrutura do Diretório
 
-- Replicate the compendium without installing Docker, R, or Python locally;
-- Interactively explore the manuscript, Jupyter notebooks, and R scripts in your browser;
-- Test complete document compilation via the Quarto CLI with a single click.
+**`Dockerfile`**: Camada de configuração que herda diretamente da imagem base pré-compilada `phdpablo/arte:binder` no Docker Hub. Esse arquivo sincroniza os arquivos do repositório no contêiner e disponibiliza o ambiente com RStudio Server, JupyterLab, Quarto CLI e TinyTeX prontos para execução em poucos segundos.
 
-> **Note:** MyBinder sessions are temporary (up to ~12 hours) and non-persistent. The primary goal is inspection and validation of the published research article.
+## Diretrizes Fundamentais
 
----
-
-## 1-Click Launch
-
-Click the badge below to launch ARTE 2.0 directly in your browser:
-
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/phdpablo/arte/new_infra)
-
----
-
-## How to Use on MyBinder
-
-1. **Instant Startup (~1 minute):** Thanks to the pre-compiled canonical base image `phdpablo/arte:binder` on Docker Hub, MyBinder does not need to restore dozens of R, Python, or LaTeX libraries from scratch. The environment loads in seconds with RStudio Server, JupyterLab, Quarto CLI 1.9.37, and TinyTeX 2026 ready to execute.
-2. **Polyglot Environment in JupyterLab:** The default interface opens in **JupyterLab**, where you can:
-   - Run Python computational notebooks (`Scripts/AnalysisScripts/demo_python.ipynb`);
-   - Open and execute R notebooks using the native `IRkernel`;
-   - Click the **RStudio** icon in the Launcher to open a full **RStudio Server** session in a new browser tab (via `jupyter-rsession-proxy`).
-3. **Compiling the Compendium via Terminal:**
-   Open a Terminal inside JupyterLab (or RStudio Server) and run:
-   ```bash
-   quarto render
-   ```
-4. **Inspecting Rendered Outputs:**
-   Compiled artifacts are placed in the `docs/` folder:
-   - Dynamic interactive web book: `docs/index.html`
-   - Editorial submission PDF: `docs/ARTE.pdf`
+- **Efemeridade e Não-Persistência**: As sessões instanciadas no MyBinder possuem caráter temporário (com duração de até aproximadamente 12 horas e encerramento após períodos de inatividade), destinando-se primordialmente à verificação e validação do artigo científico publicado.
+- **Runtime Pré-Compilado**: A receita herda compulsoriamente da imagem pré-construída `phdpablo/arte:binder`, evitando que o cluster do MyBinder restaure dezenas de bibliotecas de R, Python ou LaTeX a partir do zero a cada inicialização.
+- **Navegação**: A interface padrão abre no **JupyterLab**, onde se pode executar cadernos em Python (`Scripts/AnalysisScripts/demo_python.ipynb`), rodar rotinas em R via `IRkernel` ou acionar o ícone do **RStudio** no Launcher para abrir uma sessão completa do RStudio Server em nova aba via `jupyter-rsession-proxy`.
+- **Verificação via Terminal**: Para atestar a reprodutibilidade integral no contêiner em nuvem, abre-se um terminal e executa-se `quarto render`, inspecionando-se os produtos sincronizados em `docs/` (`docs/index.html` e `docs/ARTE.pdf`).
+- **Acesso em 1 Clique**:
+  Aciona-se o badge a seguir para inicializar a sessão interativa:  
+  [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/phdpablo/arte/main)

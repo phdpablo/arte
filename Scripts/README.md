@@ -1,30 +1,30 @@
-# Scripts Folder
+# Diretório Scripts
 
-## Overview
+## Visão Geral
 
-The `Scripts` folder holds all computational scripts for data processing, analysis, and result generation. Scripts are organized into subfolders according to workflow stage and function, following the **TIER Protocol 4.0**. Proper organization and documentation here are essential for computational reproducibility and verification across languages.
+O diretório `Scripts` reúne todos os códigos computacionais responsáveis pelo processamento de dados, estimação de modelos e geração dos resultados da pesquisa. Os arquivos encontram-se estruturados em subpastas funcionais segundo as diretrizes do **Protocolo TIER 4.0**. A organização rigorosa e a documentação dessa camada são essenciais para assegurar a reprodutibilidade computacional e a verificação independente em diferentes linguagens de programação.
 
-## Directory Structure
+## Estrutura do Diretório
 
 1. **ProcessingScripts/**
-   - **Purpose:** Scripts for initial ingestion, cleaning, and preprocessing of raw data.
-   - **Workflow:** Reads raw data from `Data/InputData/` and writes clean, analysis-ready datasets to `Data/AnalysisData/` (or intermediate states to `Data/IntermediateData/`). Raw data files are never modified in-place.
+   - **Finalidade**: Scripts dedicados à importação inicial, limpeza, higienização e pré-processamento dos dados brutos.
+   - **Fluxo de Trabalho**: Consomem dados brutos de `Data/InputData/` e gravam bases limpas prontas para análise em `Data/AnalysisData/` (ou estados intermediários em `Data/IntermediateData/`). Os arquivos brutos nunca sofrem edição direta no local.
 2. **AnalysisScripts/**
-   - **Purpose:** Scripts that execute statistical estimations, econometric models, and data visualizations.
-   - **Workflow:** Reads processed data from `Data/AnalysisData/` and generates final analytical outputs (figures, tables, model summaries) saved in `Output/Results/`.
+   - **Finalidade**: Scripts e cadernos computacionais que executam estimações estatísticas, modelos e rotinas de visualização de dados.
+   - **Fluxo de Trabalho**: Consomem bases tratadas de `Data/AnalysisData/` e geram os produtos analíticos finais (figuras, tabelas, resumos de modelos) depositados em `Output/Results/`.
 3. **DataAppendixScripts/**
-   - **Purpose:** Scripts that produce metadata, codebooks, and descriptive data summaries for the Data Appendix.
-   - **Workflow:** Automates documentation of variables, missing data patterns, and transformation histories.
+   - **Finalidade**: Scripts que produzem metadados, dicionários de variáveis e sumários descritivos destinados ao Apêndice de Dados.
+   - **Fluxo de Trabalho**: Automatizam a documentação de variáveis, padrões de dados faltantes (*missing values*) e o histórico de transformações.
 
-## Core Guidelines
+## Diretrizes Fundamentais
 
-- **Functional Programming Paradigm:** Structure computational logic using pure functions, explicit inputs and outputs, and immutable data handling. Avoid modifying variables in global state.
-- **Modularity:** Separate distinct analytical steps into dedicated script files. Avoid monolithic multi-stage scripts.
-- **Relative Path Resolution:** Always use project-relative paths (e.g., `Data/InputData/raw_data.csv`). Never hardcode operating-system-dependent absolute paths.
-- **Language-Specific Style Guides:**
-  - **R Code:** Follow the [Tidyverse Style Guide](https://style.tidyverse.org/) (enforced with `styler` or `lintr`).
-  - **Python Code:** Follow [PEP 8](https://peps.python.org/pep-0008/) (enforced with formatters such as `ruff` or `black`).
+- **Paradigma de Programação Funcional**: Estrutura-se a lógica computacional preferencialmente por meio de funções puras, com entradas e saídas explícitas e manipulação imutável de dados, evitando a mutação de variáveis no ambiente global.
+- **Modularidade**: Segregam-se as etapas da pesquisa em scripts dedicados, evitando concentrar todas as tarefas (limpeza, modelagem e gráficos) em um único arquivo extenso.
+- **Resolução Estrita de Caminhos Relativos**: Empregam-se invariavelmente caminhos relativos à raiz do projeto (por exemplo, `Data/InputData/whoqol.csv`), sendo vedado o uso de caminhos absolutos atrelados a sistemas operacionais específicos.
+- **Guias de Estilo**:
+  - **Código em R**: Segue as convenções do [Tidyverse Style Guide](https://style.tidyverse.org/) (auditado com `styler` ou `lintr`).
+  - **Código em Python**: Segue as diretrizes da [PEP 8](https://peps.python.org/pep-0008/) (formatado via `ruff` ou `black`).
 
-## Additional Resources
+## Recursos Adicionais
 
-For detailed instructions on script curation, see the [TIER Protocol 4.0 Scripts Guidelines](https://www.projecttier.org/tier-protocol/protocol-4-0/root/scripts/).
+Para orientações sobre a curadoria de scripts, consulte as [Diretrizes de Scripts do Protocolo TIER 4.0](https://www.projecttier.org/tier-protocol/protocol-4-0/root/scripts/).

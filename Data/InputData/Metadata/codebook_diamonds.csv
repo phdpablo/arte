@@ -1,0 +1,11 @@
+position_in_data;code_name;variable_label;measure_level;value_labels
+1;carat;Weight of the diamond in metric carats;scale;Range: 0.20 to 5.01 carats
+2;cut;Quality of the diamond cut;ordinal;Fair | Good | Very Good | Premium | Ideal (Fair < Good < Very Good < Premium < Ideal)
+3;color;Diamond color grade from J (worst) to D (best);ordinal;J | I | H | G | F | E | D (J < I < H < G < F < E < D)
+4;clarity;Measurement of diamond clarity and internal inclusions;ordinal;I1 | SI2 | SI1 | VS2 | VS1 | VVS2 | VVS1 | IF (I1 < SI2 < SI1 < VS2 < VS1 < VVS2 < VVS1 < IF)
+5;depth;Total depth percentage calculated as 2 * z / (x + y);scale;Range: 43.0 to 79.0 %
+6;table;Width of top facet relative to widest point;scale;Range: 43.0 to 95.0 %
+7;price;Price of the diamond in US dollars;scale;Range: 326 to 18823 USD
+8;x;Length of the diamond in millimeters;scale;Range: 0.0 to 10.74 mm
+9;y;Width of the diamond in millimeters;scale;Range: 0.0 to 58.9 mm
+10;z;Depth of the diamond in millimeters;scale;Range: 0.0 to 31.8 mm

@@ -240,8 +240,8 @@ Multiple citations [@smith2020; @jones2021].
 Configure in YAML:
 
 ```yaml
-bibliography: references.bib
-csl: apa.csl
+bibliography: Article/references.bib
+csl: Article/Citation/apa7th.csl # Pre-installed CSL styles in Article/Citation/
 ```
 
 Details: [references/citations.md](references/citations.md)

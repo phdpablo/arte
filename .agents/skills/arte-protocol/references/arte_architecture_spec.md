@@ -28,11 +28,11 @@ stateDiagram-v2
 
 ### Mode 1: Scaffold (Project Initialization)
 - **Trigger:** When starting in an empty or partially scaffolded directory.
-- **Actions:** Creates the full ARTE 2.0 directory structure (`Article/`, TIER 4.0 `Data/` and `Scripts/`, `Output/Results/`; a private administrative workspace is optional), writes `_quarto.yml`, `Makefile`, and canonical `.gitignore`.
+- **Actions:** Creates the full ARTE 2.0 directory structure (`Article/` including `Citation/` pre-installed styles, TIER 4.0 `Data/` and `Scripts/`, `Output/Results/`; a private administrative workspace is optional), writes `_quarto.yml`, `Makefile`, and canonical `.gitignore`.
 
 ### Mode 2: Onboarding (Template Customization)
 - **Trigger:** When cloning the repository template (e.g. `starter` or `new_infra`).
-- **Actions:** Inspects runtime tools (`quarto check`), personalizes `_quarto.yml` (title, author list, ORCIDs, abstract, CSL bibliography), and restores dependencies (`renv::restore()`, `.venv/bin/pip install -r requirements.txt`).
+- **Actions:** Inspects runtime tools (`quarto check`), personalizes `_quarto.yml` (title, author list, ORCIDs, abstract, CSL bibliography via `Article/Citation/`), and restores dependencies (`renv::restore()`, `.venv/bin/pip install -r requirements.txt`).
 
 ### Mode 3: Active Empirical Research & Writing
 - **Trigger:** Day-to-day data processing, analysis and manuscript composition.

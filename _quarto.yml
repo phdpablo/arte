@@ -43,9 +43,9 @@ book: # https://quarto.org/docs/books/index.html
   # edit or exclude this footer
     left: <a href="https://www.phdpablo.com">por Pablo Rogers</a> # Content for the left side of the footer.
     right: Este artigo foi desenvolvido com <a href="https://quarto.org/">Quarto</a> # Content for the right side of the footer.
-  site-url: "https://phdpablo.github.io/article-template/" # edit your site URL
+  site-url: "https://phdpablo.github.io/arte/" # edit your site URL
   # The base URL where the website will be published.
-  repo-url: "https://github.com/phdpablo/article-template/" # edit your repo URL
+  repo-url: "https://github.com/phdpablo/arte/" # edit your repo URL
   # Link to the source code repository for this project.
   sharing: [twitter, facebook, linkedin] # edit or exclude this sharing
   # Enables sharing buttons for specified social media platforms.
@@ -63,8 +63,9 @@ book: # https://quarto.org/docs/books/index.html
 
 bibliography: Article/references.bib # https://quarto.org/docs/authoring/citations.html
 # File containing the bibliographic references in BibTeX format.
-csl: Article/apa7ed.csl # Citation Style Language file defining the citation format (APA 7th ed.).
-# See others at https://www.zotero.org/styles
+csl: Article/Citation/apa7th.csl # Citation Style Language (CSL) defining the citation format (APA 7th ed.).
+# Bundled styles in Article/Citation/: ABNT, APA 7th, Chicago, Harvard, IEEE, MLA, Vancouver, etc.
+# Discover more styles at: https://www.zotero.org/styles
 
 format: # https://quarto.org/docs/reference/formats/html.html
   html: # Configuration for HTML output format.

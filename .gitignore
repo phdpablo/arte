@@ -64,6 +64,7 @@ docker/cache/
 Thumbs.db
 ehthumbs.db
 .vscode/
+.posit/
 .idea/
 *.sublime-project
 *.sublime-workspace
@@ -85,6 +86,7 @@ credentials.json
 # Ignore all personal, experimental, or third-party developer skills by default
 .agents/*
 !.agents/skills/
+!.agents/README.md
 
 .agents/skills/*
 # Whitelist ONLY official ARTE 2.0 skills and compendium satellites:

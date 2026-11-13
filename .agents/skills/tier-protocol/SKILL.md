@@ -65,7 +65,7 @@ ProjectRoot/
 │   ├── 00_abstract.qmd
 │   ├── 01_intro.qmd
 │   ├── references.bib
-│   └── apa7ed.csl
+│   └── Citation/                 # Pre-installed CSL styles (apa7th.csl, ABNT.csl, etc.)
 │   [OR a monolithic Paper.docx / Report.pdf stored in ProjectRoot/]
 ├── Data/
 │   ├── InputData/                # STRICTLY READ-ONLY raw data files

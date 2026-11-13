@@ -12,7 +12,7 @@ A arquitetura do ARTE 2.0 soluciona os principais pontos de atrito identificados
 
 ## Estrutura Anatômica do Compêndio
 
-Uma inovação central do ARTE 2.0 consiste no isolamento formal dos arquivos do manuscrito no diretório `Article/`. Ao separar os arquivos `.qmd` da raiz do projeto, a raiz permanece desobstruída e dedicada exclusivamente à governança do ambiente computacional (`_quarto.yml`, arquivos de bloqueio de dependências, manifestos de contêineres e automações).
+Uma inovação central do ARTE 2.0 consiste no isolamento formal dos arquivos do manuscrito no diretório `Article/`. Ao separar os arquivos `.qmd` da raiz do projeto, a raiz permanece desobstruída e dedicada exclusivamente à governança do ambiente computacional (`_quarto.yml`, arquivos de bloqueio de dependências, manifestos de contêineres e automações). Além dos capítulos textuais e da base bibliográfica (`references.bib`), essa pasta abriga a subpasta `Citation/`, que disponibiliza antecipadamente os principais estilos de citação (*Citation Style Language* - CSL, a exemplo de APA, ABNT, Chicago e Vancouver), permitindo adequação imediata aos requisitos editoriais de diferentes periódicos.
 
 ![Anatomia de Pastas do ARTE 2.0](../Output/arte-folders.jpg){#fig-folders fig-align="center" width="100%"}
 

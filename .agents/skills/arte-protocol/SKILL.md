@@ -80,7 +80,7 @@ Select the workflow from the user's request. Use `scripts/doctor_arte.py` when a
 ### Mode 1: Scaffold (New Project Initialization)
 Use when starting in an empty or partially scaffolded repository:
 1. **Scaffold Directory Architecture:**
-   - `Article/` (IMRaD modular manuscript chapters)
+   - `Article/` (modular manuscript chapters, `references.bib`, and `Citation/` directory with pre-installed CSL styles)
    - `Data/InputData/` and `Data/AnalysisData/` (TIER 4.0 data governance)
    - `Scripts/ProcessingScripts/` and `Scripts/AnalysisScripts/`
    - `Output/Results/`
@@ -96,7 +96,7 @@ Use when a researcher clones an existing ARTE 2.0 template (e.g. `starter`):
 1. **Diagnose Compendium Health:** Run `doctor_arte.py` and `quarto check`.
 2. **Personalize Project Metadata:** Edit `_quarto.yml`:
    - Replace title, subtitle, author names, affiliations, and ORCIDs.
-   - Configure CSL citation style and bibliography path (`Bibliography_base.bib`).
+   - Configure CSL citation style (select from pre-installed styles in `Article/Citation/` or add a new style from Zotero) and bibliography path (`Article/references.bib`).
 3. **Restore Language Environments:**
    - If using R: Trigger `renv-patterns` to run `renv::restore()`.
    - If using Python: Use `python-env-patterns` to restore the selected project/container environment; create a host `.venv` only if needed within requested setup.
