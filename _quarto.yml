@@ -11,8 +11,8 @@ project: # https://quarto.org/docs/projects/quarto-projects.html
   render:
     - index.qmd
     - Article/*.qmd
-  pre-render:
-    - jupyter nbconvert --execute --to notebook --inplace Scripts/AnalysisScripts/demo_python.ipynb
+  #pre-render:
+    #- jupyter nbconvert --execute --to notebook --inplace Scripts/AnalysisScripts/demo_python.ipynb
 resources: # https://quarto.org/docs/projects/quarto-projects.html#project-resources
   # List of directories containing files needed for rendering (e.g., data, scripts).
   # These are copied to the output directory.
