@@ -15,8 +15,8 @@ Nesse projeto de demonstração metodológica, os capítulos estão organizados 
 - `01_intro.qmd`: Introdução e contextualização da pesquisa;
 - `02_background.qmd`: Fundamentação teórica e revisão da literatura;
 - `03_architecture.qmd`: Arquitetura do framework e protocolo de adoção;
-- `04_empirical_demo.qmd`: Demonstração empírica e rotinas analíticas integradas;
-- `05_agentic_ai.qmd`: Camada de agentes de inteligência artificial e habilidades (*skills*);
+- `04_agentic_ai.qmd`: Camada de agentes de inteligência artificial e habilidades (*skills*);
+- `05_empirical_demo.qmd`: Demonstração empírica e rotinas analíticas integradas;
 - `06_conclusion.qmd`: Conclusões e considerações finais;
 - `references.qmd`: Página de ancoragem para renderização automática das referências bibliográficas (`::: {#refs} :::`).
 

@@ -8,7 +8,7 @@ O diretório `AnalysisScripts` reúne os scripts e cadernos computacionais dedic
 
 ### 1. Rotinas do Projeto Demonstrativo
 
-Nesse compêndio, o diretório abriga a rotina analítica responsável pela segunda demonstração empírica do artigo (`Article/04_empirical_demo.qmd`):
+Nesse compêndio, o diretório abriga a rotina analítica responsável pela segunda demonstração empírica do artigo (`Article/05_empirical_demo.qmd`):
 
 - **`demo_python.ipynb` (Demonstração 2: Visualização de Dados em Python)**: Caderno interativo em Python 3. Executa a análise descritiva e exploratória sobre a base `Data/InputData/diamonds.csv`, parametrizando a tabela de estatísticas descritivas (`#| label: tbl-diamonds-summary`) e exportando os gráficos dos 4 Cs dos diamantes para `Output/Results/Figures/` (`fig-diamonds-carat.png`, `fig-diamonds-cut.png`, `fig-diamonds-color.png`, `fig-diamonds-clarity.png`).
 - **Orquestração e Execução Prévia**: No arquivo `_quarto.yml`, esse caderno está configurado no gancho de pré-renderização (`pre-render: jupyter nbconvert --execute --to notebook --inplace Scripts/AnalysisScripts/demo_python.ipynb`). Esse comando assegura que todas as células sejam recalculadas em lote antes da compilação do artigo, permitindo que o manuscrito incorpore a tabela pela diretiva nativa `{{< embed >}}` com os dados recalculados nessa etapa.

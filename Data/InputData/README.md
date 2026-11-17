@@ -8,7 +8,7 @@ O diretório `InputData` armazena as bases de dados brutas e originais empregada
 
 ### 1. Bases de Dados Brutas do Projeto Demonstrativo
 
-Nesse artigo metodológico, o diretório abriga dois conjuntos de dados utilizados nas demonstrações empíricas do artigo (`Article/04_empirical_demo.qmd`):
+Nesse artigo metodológico, o diretório abriga dois conjuntos de dados utilizados nas demonstrações empíricas do artigo (`Article/05_empirical_demo.qmd`):
 
 - **`whoqol.csv` (Demonstração 1: CFA em R)**: Microdados empíricos do instrumento WHOQOL-Bref (*World Health Organization Quality of Life*), contemplando 26 itens psicométricos avaliados em escala Likert e distribuídos em quatro domínios de qualidade de vida (Físico, Psicológico, Relações Sociais e Meio Ambiente). Essa base é consumida diretamente na modelagem de Análise Fatorial Confirmatória via pacote `lavaan` em linguagem R.
 - **`diamonds.csv` (Demonstração 2: Visualização em Python)**: Base de dados reunindo registros e atributos de cerca de 54 mil diamantes (quilate, qualidade do corte, escala de cor, claridade, dimensões físicas e preço de mercado). Esse conjunto de dados é consumido pelo caderno interativo `Scripts/AnalysisScripts/demo_python.ipynb` para demonstrar a interoperabilidade com Python, sumarizações estatísticas e geração de painéis gráficos.

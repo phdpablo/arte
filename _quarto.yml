@@ -56,8 +56,8 @@ book: # https://quarto.org/docs/books/index.html
     - Article/01_intro.qmd # Introduction chapter.
     - Article/02_background.qmd # Theoretical background and synthesis of the Three Acts.
     - Article/03_architecture.qmd # ARTE 2.0 architecture and adoption protocol.
-    - Article/04_empirical_demo.qmd # Empirical demonstration and dual-audience design.
-    - Article/05_agentic_ai.qmd # AI-assisted research and the ARTE agent skill.
+    - Article/04_agentic_ai.qmd # AI-assisted research and the ARTE agent skill.
+    - Article/05_empirical_demo.qmd # Empirical demonstration and dual-audience design.
     - Article/06_conclusion.qmd # Conclusion and governance agenda.
     - Article/references.qmd # References/Bibliography page.
 
