@@ -1,4 +1,4 @@
-O presente documento constitui a versão executável do **ARTE 2.0: Article Reproducibility Template & Environment**. Esse compêndio atua simultaneamente como artigo científico autoexemplificador, protocolo instrucional e ambiente determinístico de pesquisa para pesquisadores humanos e agentes de inteligência artificial.
+O presente documento constitui a versão executável do **ARTE 2.0: Article Reproducibility Template & Environment**. Esse compêndio atua simultaneamente como artigo científico autoexemplificador, protocolo instrucional e ambiente determinístico de pesquisa para pesquisadores humanos e agentes de IA.
 
 A estrutura do projeto adota as diretrizes do **Protocolo TIER 4.0**, assegurando a segregação estrita entre dados brutos imutáveis (`Data/`), rotinas analíticas modulares (`Scripts/`), artefatos descartáveis (`Output/`) e o manuscrito dinâmico (`Article/`). Demonstra-se a interoperabilidade poliglota entre **R** e **Python**, a execução conteinerizada via **Docker** e **Dev Containers**, bem como a publicação simplificada em ambiente web por meio do **Quarto CLI** e do **MyBinder**.
 

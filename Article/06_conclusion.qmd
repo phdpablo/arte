@@ -7,7 +7,7 @@ Tópicos a cobrir (conforme PLANO_ENREDO.md e Fase 6/7 do PLANO_INFRA.md):
 3. Agenda institucional: superação de PDFs/Word estáticos em teses, dissertações e periódicos.
 -->
 
-A transição rumo a uma pesquisa inteiramente aberta, transparente e reprodutível constitui um desafio tanto cultural quanto institucional. O ARTE 2.0 demonstra que padrões rigorosos de reprodutibilidade computacional não exigem que os pesquisadores se convertam em especialistas em infraestrutura de software. Ao estruturar os projetos a partir de normas comunitárias consolidadas (Protocolo TIER 4.0), motores modernos de publicação (Quarto), ambientes conteinerizados (Dev Containers) e diretrizes para IA, os atritos operacionais da ciência aberta são substancialmente mitigados.
+A transição rumo a uma pesquisa inteiramente aberta, transparente e reprodutível constitui um desafio tanto cultural quanto institucional. O ARTE 2.0 demonstra que padrões rigorosos de reprodutibilidade computacional não exigem que os pesquisadores se convertam em especialistas em infraestrutura de software. Ao estruturar os projetos a partir de normas comunitárias consolidadas (Protocolo TIER 4.0), motores modernos de publicação (Quarto), ambientes conteinerizados (Dev Containers) e diretrizes para IA, os atritos operacionais da CA são substancialmente mitigados.
 
 ## Compêndio Autoauditável
 
@@ -19,4 +19,4 @@ Conclui-se este trabalho com proposições voltadas a periódicos acadêmicos, c
 
 1. **Superação de Manuscritos Estáticos:** Fomentar a submissão de compêndios reprodutíveis como padrão documental para dissertações, teses e artigos com abordagem quantitativa.
 2. **Valorização do Processo de Pesquisa:** Reavaliar os critérios de mérito acadêmico para reconhecer o esforço despendido na curadoria de dados abertos e no desenvolvimento de códigos auditáveis.
-3. **Adoção de Padrões Determinísticos para Uso de IA:** Estabelecer diretrizes institucionais claras que exijam a verificação de rotinas geradas por inteligência artificial em ambientes computacionalmente reprodutíveis.
+3. **Adoção de Padrões Determinísticos para Uso de IA:** Estabelecer diretrizes institucionais claras que exijam a verificação de rotinas geradas por IA em ambientes computacionalmente reprodutíveis.

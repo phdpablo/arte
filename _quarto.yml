@@ -28,7 +28,7 @@ book: # https://quarto.org/docs/books/index.html
   title: "Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis" # edit your title
   subtitle: "Operacionalizando o Framework ARTE via Skills para Agentes de IA" # edit your subtitle
   output-file: "ARTE" # edit your output file name
-  author: "Pablo Rogers and Ricardo Limongi" # edit your name
+  author: "Pablo Rogers e Ricardo Limongi" # edit your name
   date: today # https://quarto.org/docs/reference/dates.html
   date-format: long # Format for displaying the date (e.g., "August 8, 2024").
   doi: 10.17605/OSF.IO/NJDQ5 # put your DOI

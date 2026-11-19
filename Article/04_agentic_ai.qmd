@@ -1,21 +1,3 @@
 # Pesquisa Assistida por IA {#sec-agentic-ai}
 
-<!--
-Tópicos a cobrir (conforme PLANO_ENREDO.md e Fase 5 do PLANO_INFRA.md):
-1. O problema da alucinação estrutural: LLMs quebrando integridade de dados e inventando caminhos.
-2. O ARTE como gaiola determinística: TIER 4.0 como restrição inviolável de I/O e Quarto CLI como ground truth via compilação em lote.
-3. Especificação canônica da Skill do ARTE (.agents/skills/arte-protocol/SKILL.md).
-4. O fluxo colaborativo pesquisador-agente em R e Python.
--->
 
-A incorporação acelerada de modelos de linguagem de grande escala (LLMs) e de agentes autônomos de programação na rotina acadêmica amplia a capacidade operacional dos pesquisadores, mas introduz riscos críticos à integridade científica. Quando operam sem restrições de arquitetura, agentes autônomos incorrem frequentemente em *alucinação estrutural*: sobrescrevem dados originais, inserem caminhos absolutos atrelados à máquina local, fabricam saídas estatísticas inverificadas e corrompem dependências computacionais.
-
-## O ARTE como Gaiola Determinística
-
-O ARTE 2.0 neutraliza essas vulnerabilidades ao converter o compêndio científico em um **ambiente determinístico de contenção** para agentes de IA:
-
-1. **Fronteiras Invioláveis de Entrada e Saída:** Sob o Protocolo TIER 4.0, o agente é expressamente impedido de modificar arquivos em `Data/InputData/`. Transformações de dados destinam-se exclusivamente a `Data/AnalysisData/`, e artefatos gerados a `Output/Results/`.
-2. **Critério Soberano de Validação Computacional:** O agente não atesta a conclusão de uma tarefa com base em sua própria geração textual. A confirmação de cada etapa depende da compilação bem-sucedida do documento via Quarto CLI (`quarto render`). Caso o render falhe, a modificação é tratada como não homologada.
-3. **Formalização de Skills Canônicas:** O projeto disponibiliza especificações formais de conduta (como `.agents/skills/arte-protocol/SKILL.md`), instruindo o modelo a seguir caminhos relativos ao projeto e a respeitar o padrão de dupla audiência.
-
-Ao delimitar o espaço de atuação do modelo de IA por meio de regras estruturais, o ARTE 2.0 viabiliza a coautoria homem-máquina segura, mantendo a auditabilidade e o rigor metodológico.
