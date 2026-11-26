@@ -2,7 +2,7 @@
 
 ## Visão Geral
 
-O diretório `ProcessingScripts` destina-se ao armazenamento de todos os scripts dedicados à ingestão inicial, higienização, harmonização e pré-processamento dos dados brutos. Essas rotinas leem os arquivos originais em `Data/InputData/` e gravam bases limpas e estruturadas em `Data/AnalysisData/` (ou estados transitórios em `Data/IntermediateData/`).
+O diretório `ProcessingScripts` reúne os scripts dedicados à ingestão inicial, higienização, harmonização e pré-processamento dos dados brutos. Essas rotinas leem os arquivos originais em `Data/InputData/` e gravam bases limpas e estruturadas em `Data/AnalysisData/` (ou estados transitórios em `Data/IntermediateData/`).
 
 ## Estrutura do Diretório
 
@@ -14,8 +14,8 @@ O diretório `ProcessingScripts` destina-se ao armazenamento de todos os scripts
 ## Diretrizes Fundamentais
 
 - **Imutabilidade dos Dados Brutos**: Os scripts devem tratar todos os arquivos em `Data/InputData/` como estritamente de leitura. É expressamente vedado alterar, sobrescrever ou excluir dados de entrada brutos.
-- **Rastreabilidade Amostral**: Documenta-se minuciosamente cada etapa de atrito ou perda amostral (por exemplo, contagem de observações excluídas por dados faltantes, critérios de corte para *outliers* ou regras de elegibilidade).
-- **Paradigma Funcional**: Estruturam-se as operações de tratamento preferencialmente como funções puras ou cadeias de encadeamento analítico (`|>` em R, `.pipe()` em Pandas).
+- **Rastreabilidade Amostral**: Documenta-se cada etapa de atrito ou perda amostral (por exemplo, contagem de observações excluídas por dados faltantes, critérios de corte para *outliers* ou regras de elegibilidade).
+- **Paradigma Funcional**: Estruturam-se as operações de tratamento preferencialmente como funções puras ou sequências de operações (`|>` em R, `.pipe()` em Pandas).
 - **Padrões de Estilo**:
   - **R**: [Tidyverse Style Guide](https://style.tidyverse.org/).
   - **Python**: [PEP 8](https://peps.python.org/pep-0008/).

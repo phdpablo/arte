@@ -101,7 +101,11 @@ div.csl-indent {
 
 <meta property="og:title" content="2&nbsp; Fundamentação Teórica – Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis">
 <meta property="og:description" content="">
+<meta property="og:image" content="https://phdpablo.github.io/arte/Output/ca-micro.png">
 <meta property="og:site_name" content="Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis">
+<meta property="og:image:alt" content="Mapa conceitual da perspectiva micro da ciência aberta, com ramificações de acesso aberto, dados abertos, educação aberta e pesquisa reproduzível aberta.">
+<meta property="og:image:height" content="692">
+<meta property="og:image:width" content="1600">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -359,14 +363,14 @@ div.csl-indent {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Article/04_empirical_demo.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Demonstrações Empíricas</span></span></a>
+  <a href="../Article/04_agentic_ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Pesquisa Assistida por IA</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Article/05_agentic_ai.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pesquisa Assistida por IA</span></span></a>
+  <a href="../Article/05_empirical_demo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Demonstrações Empíricas</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -386,8 +390,16 @@ div.csl-indent {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Índice</h2>
+   
+  <ul>
+  <li><a href="#sec-open-reproducible" id="toc-sec-open-reproducible" class="nav-link active" data-scroll-target="#sec-open-reproducible"><span class="header-section-number">2.1</span> Ciência aberta e pesquisa reproduzível</a></li>
+  <li><a href="#sec-workflows-templates" id="toc-sec-workflows-templates" class="nav-link" data-scroll-target="#sec-workflows-templates"><span class="header-section-number">2.2</span> Fluxos de trabalho e templates</a></li>
+  <li><a href="#sec-agents-foundations" id="toc-sec-agents-foundations" class="nav-link" data-scroll-target="#sec-agents-foundations"><span class="header-section-number">2.3</span> IA, agentes e skills</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7"><span id="sec-background" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Fundamentação Teórica</span></span></h1></header>
@@ -399,21 +411,246 @@ div.csl-indent {
 </header>
 
 
-<!--
-Tópicos a cobrir (conforme PLANO_ENREDO.md):
-1. Síntese crítica dos Três Atos da BAR (Manifesto, Arsenal técnico e Template ARTE 1.0).
-2. Filosofia do Protocolo TIER 4.0: imutabilidade de dados brutos e separação estrita de pastas.
-3. Mudança de paradigma tecnológico: transição do RStudio-cêntrico para o Quarto CLI agnóstico de IDE e de linguagem (R, Python).
-4. Filosofia do Espectro de Reprodutibilidade: adoção incremental (Mínima, Adequada, Completa).
--->
-<p>A ciência aberta transcende a mera conformidade normativa ou formal; trata-se de uma reformulação sistemática dos fluxos de trabalho de pesquisa <span class="citation" data-cites="munafo2017 limongi2025a">(<a href="references.html#ref-limongi2025a" role="doc-biblioref">Limongi &amp; Rogers, 2025a</a>; <a href="references.html#ref-munafo2017" role="doc-biblioref">Munafò et al., 2017</a>)</span>. Na trilogia editorial publicada na <em>Brazilian Administration Review</em> (BAR), estruturou-se esse percurso a partir dos fundamentos filosóficos e epistemológicos da transparência (Ato 1: <span class="citation" data-cites="limongi2025a">Limongi &amp; Rogers (<a href="references.html#ref-limongi2025a" role="doc-biblioref">2025a</a>)</span>), do ferramental computacional contemporâneo (Ato 2: <span class="citation" data-cites="limongi2025b">Limongi &amp; Rogers (<a href="references.html#ref-limongi2025b" role="doc-biblioref">2025b</a>)</span>) e da proposta inicial do compêndio executável (Ato 3: <span class="citation" data-cites="rogers2025">Rogers &amp; Limongi (<a href="references.html#ref-rogers2025" role="doc-biblioref">2025</a>)</span>).</p>
-<p>A base estrutural desse ecossistema reside no <strong>Protocolo TIER 4.0</strong> <span class="citation" data-cites="domingos2021">(<a href="references.html#ref-domingos2021" role="doc-biblioref">Domingos &amp; Batista, 2021</a>)</span>, que estabelece a imutabilidade estrita dos dados brutos e a separação funcional de responsabilidades em quatro diretórios fundamentais: - <code>Data/</code>: Segregada em dados originais imutáveis (<code>InputData/</code>), etapas intermediárias de transformação (<code>IntermediateData/</code>) e bases finais prontas para modelagem (<code>AnalysisData/</code>). - <code>Scripts/</code>: Programas modulares organizados por fases de processamento, análise e documentação. - <code>Output/</code>: Resultados estritamente descartáveis e inteiramente reprodutíveis por código (figuras, tabelas e sumários). - <code>Article/</code>: O ambiente dinâmico da narrativa científica.</p>
-<p>O ARTE 2.0 estende essa fundação ao superar o confinamento em uma única linguagem ou editor proprietário. Adota-se o Quarto CLI como motor central de compilação, assegurando interoperabilidade plena entre R e Python em um fluxo de publicação acadêmica reprodutível e ágil.</p>
+<section id="sec-open-reproducible" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="sec-open-reproducible"><span class="header-section-number">2.1</span> Ciência aberta e pesquisa reproduzível</h2>
+<p>A CA redefine as práticas científicas para além da simples gratuidade de acesso aos manuscritos publicados. Conforme delimitado por <span class="citation" data-cites="vicente-saez2018">Vicente-Saez &amp; Martinez-Fuentes (<a href="references.html#ref-vicente-saez2018" role="doc-biblioref">2018</a>)</span> e examinado por <span class="citation" data-cites="leonelli2023">Leonelli (<a href="references.html#ref-leonelli2023" role="doc-biblioref">2023</a>)</span>, a abertura apoia-se na transparência dos métodos, no compartilhamento de dados e na colaboração entre pesquisadores de diferentes realidades institucionais. Nesse quadro, situa-se a perspectiva micro adotada no presente artigo (<a href="#fig-ca-micro" class="quarto-xref">Figura&nbsp;<span>2.1</span></a>), que focaliza decisões cotidianas de organização, documentação e compartilhamento sob governança do próprio pesquisador <span class="citation" data-cites="limongi2025b kathawalla2021">(<a href="references.html#ref-kathawalla2021" role="doc-biblioref">Kathawalla et al., 2021</a>; <a href="references.html#ref-limongi2025b" role="doc-biblioref">Limongi &amp; Rogers, 2025b</a>)</span>. Esse nível analítico conecta as diretrizes institucionais às rotinas concretas de pesquisa.</p>
+<div id="fig-ca-micro" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Mapa conceitual da perspectiva micro da ciência aberta, com ramificações de acesso aberto, dados abertos, educação aberta e pesquisa reproduzível aberta.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ca-micro-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../Output/ca-micro.png" class="img-fluid figure-img" style="width:100.0%" alt="Mapa conceitual da perspectiva micro da ciência aberta, com ramificações de acesso aberto, dados abertos, educação aberta e pesquisa reproduzível aberta.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ca-micro-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.1: Perspectiva micro da Ciência Aberta. Taxonomia relacionada com terminologias e conhecimento em torno da prática (fluxo de trabalho) do gerador de conhecimento científico aberto. Ilustração disponível em <a href="https://doi.org/10.5281/zenodo.10835001">https://doi.org/10.5281/zenodo.10835001</a>
+</figcaption>
+</figure>
+</div>
+<p>A busca por transparência não equivale, no entanto, à divulgação irrestrita de todos os materiais. A Recomendação da UNESCO <span class="citation" data-cites="unesco2021">(<a href="references.html#ref-unesco2021" role="doc-biblioref">UNESCO, 2021</a>)</span> preconiza a abertura responsável: dados devem ser tão abertos quanto possível, mas tão fechados quanto necessário para resguardar a privacidade de participantes (LGPD/GDPR), segredos comerciais e termos de consentimento ético. Adicionalmente, <span class="citation" data-cites="ross-hellauer2022">Ross-Hellauer et al. (<a href="references.html#ref-ross-hellauer2022" role="doc-biblioref">2022</a>)</span> e <span class="citation" data-cites="leonelli2023">Leonelli (<a href="references.html#ref-leonelli2023" role="doc-biblioref">2023</a>)</span> alertam para assimetrias entre instituições de ponta e centros com menor financiamento, em que exigências de compartilhamento desacompanhadas de suporte institucional aprofundam desigualdades na produção científica. A governança dos materiais requer, pois, protocolos formais de tratamento de dados desde o início da investigação.</p>
+<p>O avanço do escrutínio científico exige clareza conceitual na distinção dos termos adotados na literatura. Em convergência com as Academias Nacionais de Ciências dos Estados Unidos <span class="citation" data-cites="crrs2019">(<a href="references.html#ref-crrs2019" role="doc-biblioref">Committee on Reproducibility and Replicability in Science et al., 2019</a>)</span> e a taxonomia de <span class="citation" data-cites="goodman2016">Goodman et al. (<a href="references.html#ref-goodman2016" role="doc-biblioref">2016</a>)</span>, alinhadas a <span class="citation" data-cites="peng2011">Peng (<a href="references.html#ref-peng2011" role="doc-biblioref">2011</a>)</span> e <span class="citation" data-cites="christensen2018">Christensen &amp; Miguel (<a href="references.html#ref-christensen2018" role="doc-biblioref">2018</a>)</span>, adota-se aqui a distinção operacional entre os conceitos. Define-se <em>reprodutibilidade computacional</em> como a obtenção de resultados analíticos idênticos a partir dos mesmos dados brutos e códigos originais; <em>replicabilidade</em>, por sua vez, refere-se à consistência dos achados diante de novos dados coletados sob protocolos equivalentes. Essa distinção separa a auditabilidade analítica das pretensões de generalização empírica.</p>
+<p>A reprodutibilidade computacional representa, no entanto, condição mínima de escrutínio e não atestado de validade teórica. Como sublinham <span class="citation" data-cites="goodman2016">Goodman et al. (<a href="references.html#ref-goodman2016" role="doc-biblioref">2016</a>)</span> e <span class="citation" data-cites="peng2011">Peng (<a href="references.html#ref-peng2011" role="doc-biblioref">2011</a>)</span>, comprovar que um script executa e gera tabelas coincidentes com o manuscrito atesta apenas a consistência do cálculo. Essa confirmação não elimina riscos de erro de mensuração, viés de seleção, causalidade reversa ou má especificação dos modelos econométricos estimados <span class="citation" data-cites="munafo2017 fanelli2018">(<a href="references.html#ref-fanelli2018" role="doc-biblioref">Fanelli, 2018</a>; <a href="references.html#ref-munafo2017" role="doc-biblioref">Munafò et al., 2017</a>)</span>. A reprodutibilidade atua, assim, como pré-requisito para que a avaliação crítica pelos pares possa ocorrer.</p>
+<p>Investigações empíricas recentes revelam que o simples envio de arquivos não assegura sua execução por terceiros. Auditorias de larga escala conduzidas por <span class="citation" data-cites="trisovic2022">Trisovic et al. (<a href="references.html#ref-trisovic2022" role="doc-biblioref">2022</a>)</span> sobre repositórios no Dataverse identificaram que a maior parte dos códigos falha imediatamente devido a dependências rompidas ou caminhos absolutos de arquivos. Da mesma forma, avaliações em artigos com selos de dados abertos <span class="citation" data-cites="hardwicke2021">(<a href="references.html#ref-hardwicke2021" role="doc-biblioref"><span class="nocase">Hardwicke et al.</span>, 2021</a>)</span> e compilações em periódicos de alto impacto <span class="citation" data-cites="fisar2024 brodeur2026 cobey2024">(<a href="references.html#ref-brodeur2026" role="doc-biblioref"><span class="nocase">Brodeur et al.</span>, 2026</a>; <a href="references.html#ref-cobey2024" role="doc-biblioref">Cobey et al., 2024</a>; <a href="references.html#ref-fisar2024" role="doc-biblioref"><span class="nocase">Fišar et al.</span>, 2024</a>)</span> demonstram que entre 25% e 60% dos estudos analisados apresentam discrepâncias numéricas ou ausência de rotinas de higienização dos dados. O compartilhamento desordenado de arquivos avulsos mostra-se insuficiente para a reprodução independente.</p>
+<p>A credibilidade do compartilhamento depende, dessa forma, de diretrizes sistemáticas de documentação e metadados estruturados. Os princípios FAIR (<em>Findable, Accessible, Interoperable, Reusable</em>) <span class="citation" data-cites="wilkinson2016">(<a href="references.html#ref-wilkinson2016" role="doc-biblioref">Wilkinson et al., 2016</a>)</span> estabelecem que dados e códigos sejam descritos de forma compreensível para pesquisadores e softwares de análise. A aplicação de listas de verificação de transparência <span class="citation" data-cites="aczel2019">(<a href="references.html#ref-aczel2019" role="doc-biblioref">Aczel et al., 2019</a>)</span> reduz omissões na gestão dos arquivos <span class="citation" data-cites="kovacs2021">(<a href="references.html#ref-kovacs2021" role="doc-biblioref">Kovacs et al., 2021</a>)</span>. Essas diretrizes permanecem pouco operacionais, no entanto, sem uma estrutura padronizada de pastas e arquivos. Torna-se indispensável vincular as boas práticas de transparência a uma rotina organizada de trabalho.</p>
+<p>A superação de falhas na documentação exige converter princípios de abertura em rotinas contínuas ao longo da investigação. Conforme advertem <span class="citation" data-cites="limongi2025b">Limongi &amp; Rogers (<a href="references.html#ref-limongi2025b" role="doc-biblioref">2025b</a>)</span>, tentar reconstituir o percurso computacional somente ao término da redação resulta no esquecimento de etapas analíticas e na perda da rastreabilidade dos dados <span class="citation" data-cites="sandve2013 peng2011">(<a href="references.html#ref-peng2011" role="doc-biblioref">Peng, 2011</a>; <a href="references.html#ref-sandve2013" role="doc-biblioref">Sandve et al., 2013</a>)</span>. A transparência decorre, portanto, de uma organização que acompanhe a produção das evidências durante a pesquisa. Essa necessidade conduz diretamente à articulação entre planejamento prévio, pacotes de replicação executáveis e templates de fluxo de trabalho.</p>
+</section>
+<section id="sec-workflows-templates" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="sec-workflows-templates"><span class="header-section-number">2.2</span> Fluxos de trabalho e templates</h2>
+<p>O compartilhamento de materiais científicos não deve ser encarado como mera exigência burocrática ao término do artigo, mas como elemento que orienta todo o planejamento da pesquisa. Conforme destacam <span class="citation" data-cites="limongi2025b">Limongi &amp; Rogers (<a href="references.html#ref-limongi2025b" role="doc-biblioref">2025b</a>)</span>, planejar e compartilhar integram o mesmo processo analítico: conceber o estudo sabendo que dados brutos, transformações e rotinas de cálculo serão avaliados por terceiros leva o pesquisador a explicitar premissas que poderiam permanecer omitidas. Esse compromisso prévio disciplina o percurso empírico, reduz o viés confirmatório <span class="citation" data-cites="klein2018">(<a href="references.html#ref-klein2018" role="doc-biblioref">Klein et al., 2018</a>)</span> e assegura a rastreabilidade das decisões tomadas <span class="citation" data-cites="sandve2013 wilson2017">(<a href="references.html#ref-sandve2013" role="doc-biblioref">Sandve et al., 2013</a>; <a href="references.html#ref-wilson2017" role="doc-biblioref">Wilson et al., 2017</a>)</span>. A previsão de abertura molda, assim, o rigor de cada script elaborado.</p>
+<p>O fluxo tradicional de redação científica caracteriza-se pela separação entre o processamento estatístico e a redação do texto. A prática comum de estimar modelos em softwares estatísticos e transferir coeficientes manualmente por “copiar e colar” para editores de texto gera erros de transcrição e dessincroniza tabelas durante rodadas de revisão <span class="citation" data-cites="kovacs2021 limongi2025b">(<a href="references.html#ref-kovacs2021" role="doc-biblioref">Kovacs et al., 2021</a>; <a href="references.html#ref-limongi2025b" role="doc-biblioref">Limongi &amp; Rogers, 2025b</a>)</span>. A falta de vínculo direto entre os dados analisados e os números apresentados no manuscrito compromete a exatidão dos resultados. Superar essa fragilidade requer ferramentas que integrem códigos, dados e texto em um único processo de compilação.</p>
+<p>O conceito de Artigo Executável consolida-se como resposta técnica para aproximar a análise computacional da comunicação científica. Formulado por <span class="citation" data-cites="peng2011">Peng (<a href="references.html#ref-peng2011" role="doc-biblioref">2011</a>)</span> e aprofundado por <span class="citation" data-cites="buckley2025">Buckley et al. (<a href="references.html#ref-buckley2025" role="doc-biblioref">2025</a>)</span> e <span class="citation" data-cites="peikert2021">Peikert &amp; Brandmaier (<a href="references.html#ref-peikert2021" role="doc-biblioref">2021</a>)</span>, o documento dinâmico integra texto, equações, códigos e figuras em um formato auditável. Plataformas modernas como o Quarto compilam o manuscrito diretamente a partir dos scripts e das bases de dados, assegurando consistência nas tabelas e eliminando falhas manuais de digitação <span class="citation" data-cites="blischak2019 peikert2021">(<a href="references.html#ref-blischak2019" role="doc-biblioref">Blischak et al., 2019</a>; <a href="references.html#ref-peikert2021" role="doc-biblioref">Peikert &amp; Brandmaier, 2021</a>)</span>. O manuscrito passa a operar, dessa forma, como um projeto dinâmico e integralmente reexecutável.</p>
+<p>A literatura metodológica desenvolveu diferentes propostas para facilitar a reprodutibilidade computacional. Destacam-se o WORCS <span class="citation" data-cites="vanlissa2021">(<a href="references.html#ref-vanlissa2021" role="doc-biblioref">Van Lissa et al., 2021</a>)</span>, voltado à organização de projetos em R; o workflowr <span class="citation" data-cites="blischak2019">(<a href="references.html#ref-blischak2019" role="doc-biblioref">Blischak et al., 2019</a>)</span>, focado na publicação de relatórios na web; o repro <span class="citation" data-cites="peikert2021a">(<a href="references.html#ref-peikert2021a" role="doc-biblioref">Peikert et al., 2021</a>)</span>, centrado em Make e Docker; o REPUB <span class="citation" data-cites="mang2023">(<a href="references.html#ref-mang2023" role="doc-biblioref">Mang et al., 2023</a>)</span>, que combina templates e contêineres Docker; o Kerblam! <span class="citation" data-cites="visentin2025">(<a href="references.html#ref-visentin2025" role="doc-biblioref">Visentin et al., 2025</a>)</span>, orientado à execução de pipelines de dados; e o Protocolo TIER 4.0 <span class="citation" data-cites="domingos2021">(<a href="references.html#ref-domingos2021" role="doc-biblioref">Domingos &amp; Batista, 2021</a>)</span>, voltado à padronização de pastas para replicação em ciências sociais (<a href="#tbl-workflows" class="quarto-xref">Tabela&nbsp;<span>2.1</span></a>).</p>
+<div id="tbl-workflows" class="quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-workflows-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;2.1: Matriz comparativa de soluções e fluxos de trabalho reproduzíveis.
+</figcaption>
+<div aria-describedby="tbl-workflows-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Solução / Proposta</th>
+<th style="text-align: left;">Escopo / Objeto Entregue</th>
+<th style="text-align: left;">Governança de Diretórios</th>
+<th style="text-align: left;">Documentos Dinâmicos</th>
+<th style="text-align: left;">Controle de Dependências</th>
+<th style="text-align: left;">Suporte Nativo a Agentes e Skills</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>WORCS</strong> <span class="citation" data-cites="vanlissa2021">(<a href="references.html#ref-vanlissa2021" role="doc-biblioref">Van Lissa et al., 2021</a>)</span></td>
+<td style="text-align: left;">Pacote de replicação em R</td>
+<td style="text-align: left;">Própria (pacote R)</td>
+<td style="text-align: left;">Sim (Rmd)</td>
+<td style="text-align: left;">renv / Docker opcional</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>workflowr</strong> <span class="citation" data-cites="blischak2019">(<a href="references.html#ref-blischak2019" role="doc-biblioref">Blischak et al., 2019</a>)</span></td>
+<td style="text-align: left;">Site estático de pesquisa</td>
+<td style="text-align: left;">Estrutura <code>analysis/</code></td>
+<td style="text-align: left;">Sim (Rmd)</td>
+<td style="text-align: left;">Não integrado nativamente</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>repro</strong> <span class="citation" data-cites="peikert2021a">(<a href="references.html#ref-peikert2021a" role="doc-biblioref">Peikert et al., 2021</a>)</span></td>
+<td style="text-align: left;">Pipeline reproduzível</td>
+<td style="text-align: left;">Personalizada (Makefile)</td>
+<td style="text-align: left;">Sim (Rmd)</td>
+<td style="text-align: left;">Docker integral / renv</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>REPUB</strong> <span class="citation" data-cites="mang2023">(<a href="references.html#ref-mang2023" role="doc-biblioref">Mang et al., 2023</a>)</span></td>
+<td style="text-align: left;">Template conteinerizado</td>
+<td style="text-align: left;">Própria em contêiner</td>
+<td style="text-align: left;">Sim (Rmd / Quarto)</td>
+<td style="text-align: left;">Docker obrigatório</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Kerblam!</strong> <span class="citation" data-cites="visentin2025">(<a href="references.html#ref-visentin2025" role="doc-biblioref">Visentin et al., 2025</a>)</span></td>
+<td style="text-align: left;">CLI de execução de dados</td>
+<td style="text-align: left;">Rígida (<code>data/</code>, <code>src/</code>)</td>
+<td style="text-align: left;">Não integrado</td>
+<td style="text-align: left;">Docker / Podman</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Protocolo TIER 4.0</strong> <span class="citation" data-cites="domingos2021">(<a href="references.html#ref-domingos2021" role="doc-biblioref">Domingos &amp; Batista, 2021</a>)</span></td>
+<td style="text-align: left;">Protocolo de replicação</td>
+<td style="text-align: left;">Rígida (dados imutáveis)</td>
+<td style="text-align: left;">Opcional (agnóstico)</td>
+<td style="text-align: left;">Manual (documentado em texto)</td>
+<td style="text-align: left;">Não</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>ARTE 2.0</strong> (Proposta)</td>
+<td style="text-align: left;">Template TIER 4.0 + Artigo Executável</td>
+<td style="text-align: left;">Rígida (Protocolo TIER 4.0)</td>
+<td style="text-align: left;">Sim (Quarto Book dual)</td>
+<td style="text-align: left;">Multinível (Nível 1, 2 e 3)</td>
+<td style="text-align: left;"><strong>Sim (Skills + Guardrails)</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A análise comparativa revela limitações operacionais e pedagógicas nas abordagens existentes. Soluções como o WORCS <span class="citation" data-cites="vanlissa2021">(<a href="references.html#ref-vanlissa2021" role="doc-biblioref">Van Lissa et al., 2021</a>)</span> e o workflowr <span class="citation" data-cites="blischak2019">(<a href="references.html#ref-blischak2019" role="doc-biblioref">Blischak et al., 2019</a>)</span> estruturam-se como pacotes de software que introduzem rotinas e comandos proprietários, criando uma barreira adicional de aprendizado: o pesquisador precisa dominar as funções específicas do pacote antes de assimilar os fundamentos da reprodutibilidade, com dependência de sintaxes não transferíveis para outras linguagens. Por sua vez, ferramentas como o repro <span class="citation" data-cites="peikert2021a">(<a href="references.html#ref-peikert2021a" role="doc-biblioref">Peikert et al., 2021</a>)</span> recorrem a orquestrações avançadas via GNU Make e R Markdown em declínio, o REPUB <span class="citation" data-cites="mang2023">(<a href="references.html#ref-mang2023" role="doc-biblioref">Mang et al., 2023</a>)</span> impõe contêineres Docker obrigatórios voltados a nichos médicos, e o Kerblam! <span class="citation" data-cites="visentin2025">(<a href="references.html#ref-visentin2025" role="doc-biblioref">Visentin et al., 2025</a>)</span> atua estritamente na execução de pipelines via terminal, dissociando-se da redação do artigo científico.</p>
+<p>Diferentemente dessas propostas, o ARTE 2.0 não atua como um software fechado nem introduz comandos intermediários <span class="citation" data-cites="rogers2025">(<a href="references.html#ref-rogers2025" role="doc-biblioref">Rogers &amp; Limongi, 2025</a>)</span>. Trata-se de um recurso pedagógico transparente construído sobre ferramentas consolidadas e amplamente adotadas na comunidade científica (Protocolo TIER 4.0, Git, GitHub, Quarto, ambientes virtuais e Docker), cuja documentação orienta e disciplina o pesquisador a compreender gradativamente a função de cada diretório e procedimento, sem ocultar a esteira computacional sob rotinas automáticas de caixa-preta.</p>
+<p>A maturidade metodológica de uma pesquisa consolida-se em etapas progressivas de práticas computacionais. O diagrama do espectro de reprodutibilidade (<a href="#fig-spectrum-conceptual" class="quarto-xref">Figura&nbsp;<span>2.2</span></a>), adaptado de <span class="citation" data-cites="zaragozi2020">Zaragozí et al. (<a href="references.html#ref-zaragozi2020" role="doc-biblioref">2020</a>)</span>, ilustra como os projetos transitam do compartilhamento básico de arquivos até a integração completa em contêineres. A incorporação de controle de versão (Git), documentos dinâmicos (Quarto) e ambientes virtuais (Docker) não requer a adoção imediata e simultânea de todas as ferramentas, mas uma adesão gradual alinhada às necessidades da investigação e à infraestrutura disponível. Essa visão em etapas desfaz a percepção de que a reprodutibilidade é inacessível para quem não domina programação avançada.</p>
+<div id="fig-spectrum-conceptual" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Diagrama que relaciona recursos locais, plataformas e práticas à organização dos dados, ao código e à integração executável da pesquisa.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-spectrum-conceptual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../Output/spectrum-conceptual.jpg" class="img-fluid figure-img" style="width:100.0%" alt="Diagrama que relaciona recursos locais, plataformas e práticas à organização dos dados, ao código e à integração executável da pesquisa.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spectrum-conceptual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2.2: Espectro conceitual de reprodutibilidade em Ciências Sociais Aplicadas. Ilustração disponível em: <a href="https://doi.org/10.5281/zenodo.17830903">https://doi.org/10.5281/zenodo.17830903</a>
+</figcaption>
+</figure>
+</div>
+<p>A exigência precoce de softwares e ferramentas complexas costuma desestimular a adesão de pesquisadores a rotinas reprodutíveis. Conforme demonstram <span class="citation" data-cites="wilson2017">Wilson et al. (<a href="references.html#ref-wilson2017" role="doc-biblioref">2017</a>)</span>, a adoção de práticas viáveis (<em>good enough practices</em>) focadas na organização lógica de pastas, na padronização de variáveis e na documentação metódica propicia avanços na auditabilidade sem demandar conhecimento prévio de infraestruturas avançadas. Recomendações voltadas a pesquisadores em formação <span class="citation" data-cites="kathawalla2021 alessandroni2022 allen2019 chopik2018">(<a href="references.html#ref-alessandroni2022" role="doc-biblioref">Alessandroni &amp; Byers-Heinlein, 2022</a>; <a href="references.html#ref-allen2019" role="doc-biblioref">Allen &amp; Mehler, 2019</a>; <a href="references.html#ref-chopik2018" role="doc-biblioref">Chopik et al., 2018</a>; <a href="references.html#ref-kathawalla2021" role="doc-biblioref">Kathawalla et al., 2021</a>)</span> reforçam que hábitos computacionais acessíveis e consistentes superam barreiras de entrada e estabelecem rotinas duradouras de pesquisa. O template de projeto deve, portanto, acolher o pesquisador em seu estágio atual de capacitação técnica.</p>
+<p>A adoção de uma estrutura padronizada de arquivos desempenha papel formativo na condução da pesquisa empírica. Estudos sobre o ensino de CA e treinamento metodológico <span class="citation" data-cites="toelch2018 pownall2023 heise2023 janz2015 mcaleer2022">(<a href="references.html#ref-heise2023" role="doc-biblioref">Heise et al., 2023</a>; <a href="references.html#ref-janz2015" role="doc-biblioref">Janz, 2015</a>; <a href="references.html#ref-mcaleer2022" role="doc-biblioref">McAleer et al., 2022</a>; <a href="references.html#ref-pownall2023" role="doc-biblioref"><span class="nocase">Pownall et al.</span>, 2023</a>; <a href="references.html#ref-toelch2018" role="doc-biblioref">Toelch &amp; Ostwald, 2018</a>)</span> evidenciam que modelos de repositórios reutilizáveis funcionam como apoio pedagógico estruturado, transformando preceitos teóricos em rotinas práticas de manipulação de dados <span class="citation" data-cites="ferguson2023 baker2023">(<a href="references.html#ref-baker2023" role="doc-biblioref">Baker et al., 2023</a>; <a href="references.html#ref-ferguson2023" role="doc-biblioref">Ferguson et al., 2023</a>)</span>. Ao compreender a função de cada pasta e script, o pesquisador preserva o domínio metodológico sobre as decisões do projeto <span class="citation" data-cites="limongi2025b">(<a href="references.html#ref-limongi2025b" role="doc-biblioref">Limongi &amp; Rogers, 2025b</a>)</span>. Essa organização explícita dos arquivos fornece, simultaneamente, a base de regras necessária para orientar com segurança a assistência de agentes de IA.</p>
+</section>
+<section id="sec-agents-foundations" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="sec-agents-foundations"><span class="header-section-number">2.3</span> IA, agentes e skills</h2>
+<p>O uso de IAG na pesquisa científica passou por uma mudança relevante nos últimos anos: a transição de interfaces passivas de conversação para agentes computacionais capazes de interagir com o sistema operacional. Conforme sintetizado por <span class="citation" data-cites="feng2026"><span class="nocase">Feng et al.</span> (<a href="references.html#ref-feng2026" role="doc-biblioref">2026</a>)</span> e <span class="citation" data-cites="shao2026">Shao et al. (<a href="references.html#ref-shao2026" role="doc-biblioref">2026</a>)</span>, os agentes articulam modelos de linguagem a módulos de planejamento, memória de projeto e uso deliberado de ferramentas computacionais (<em>tool use</em>). Plataformas e ambientes agênticos <span class="citation" data-cites="lu2026 gottweis2026 chen2026">(<a href="references.html#ref-chen2026" role="doc-biblioref"><span class="nocase">Chen et al.</span>, 2026</a>; <a href="references.html#ref-gottweis2026" role="doc-biblioref">Gottweis et al., 2026</a>; <a href="references.html#ref-lu2026" role="doc-biblioref">Lu et al., 2026</a>)</span> demonstram a capacidade desses sistemas de redigir códigos, depurar rotinas e executar testes em ambientes reais de desenvolvimento. A tecnologia deixa de atuar apenas como gerador de texto e passa a operar diretamente na esteira computacional da pesquisa.</p>
+<p>A autonomia operacional dos agentes não substitui, no entanto, a supervisão crítica e o julgamento teórico do pesquisador humano. Em investigações sobre colaboração entre humanos e IA na ciência, <span class="citation" data-cites="shao2026">Shao et al. (<a href="references.html#ref-shao2026" role="doc-biblioref">2026</a>)</span> demonstram que rotinas baseadas na supervisão contínua do cientista (<em>scientist-in-the-loop</em>) atingem índices de exatidão metodológica expressivamente superiores aos de modelos autônomos sem controle. A intervenção humana evita erros conceituais e alucinações em parâmetros estatísticos <span class="citation" data-cites="limongi2025a gottweis2026">(<a href="references.html#ref-gottweis2026" role="doc-biblioref">Gottweis et al., 2026</a>; <a href="references.html#ref-limongi2025a" role="doc-biblioref">Limongi &amp; Rogers, 2025a</a>)</span>, mantendo a responsabilidade ética e a interpretação teórica sob controle do autor. O propósito da assistência agêntica reside em apoiar a execução computacional, assegurando a liderança intelectual do pesquisador.</p>
+<p>A integridade da pesquisa assistida por IA exige distinguir a geração de arquivos estáticos e duráveis da dependência direta de modelos probabilísticos durante a execução da análise. No modelo formulado por <span class="citation" data-cites="dunn2026">Dunn et al. (<a href="references.html#ref-dunn2026" role="doc-biblioref">2026</a>)</span>, o trabalho do agente deve se restringir à produção de arquivos de código, dicionários de dados e relatórios dinâmicos que funcionem de forma autônoma. Essa prática contrapõe-se a propostas nas quais chamadas a modelos de linguagem ocorrem em tempo de execução dos cálculos estatísticos, cuja variação probabilística compromete a obtenção de resultados idênticos em tentativas futuras <span class="citation" data-cites="barba2026 hosseini2025 bibal2025">(<a href="references.html#ref-barba2026" role="doc-biblioref">Barba, 2026</a>; <a href="references.html#ref-bibal2025" role="doc-biblioref">Bibal et al., 2025</a>; <a href="references.html#ref-hosseini2025" role="doc-biblioref">Hosseini et al., 2025</a>)</span>. As análises devem ser executáveis de forma independente, sem depender do acesso futuro a APIs de IA.</p>
+<p>A governança eficiente de agentes de IA exige estruturar suas diretrizes em conjuntos padronizados de regras. Uma <em>skill</em> define-se como um pacote de instruções procedimentais, restrições operacionais e rotinas de validação desenhadas para orientar tarefas específicas <span class="citation" data-cites="dunn2026">(<a href="references.html#ref-dunn2026" role="doc-biblioref">Dunn et al., 2026</a>)</span>. Em vez de recorrer a diálogos abertos e variáveis em janelas de chat, o agente carrega sob demanda a <em>skill</em> adequada à atividade em curso (como a conferência da estrutura de pastas do protocolo TIER ou a padronização de variáveis), o que garante repetibilidade e rigor técnico. As <em>skills</em> traduzem, dessa forma, protocolos metodológicos em procedimentos estáveis para os agentes.</p>
+<p>Evidências recentes indicam, no entanto, que a simples presença de arquivos descritivos de regras em repositórios não assegura o cumprimento das normas pelos agentes. Testes empíricos avaliados por <span class="citation" data-cites="lulla2026">Lulla et al. (<a href="references.html#ref-lulla2026" role="doc-biblioref">2026</a>)</span> e experimentos sobre perda de foco contextual documentados por <span class="citation" data-cites="gloaguen2026">Gloaguen et al. (<a href="references.html#ref-gloaguen2026" role="doc-biblioref">2026</a>)</span> mostram que arquivos estáticos de instruções (como convenções em arquivos de texto simples) são por vezes ignorados quando a janela de contexto se expande, resultando em desvios analíticos ou comandos indesejados. Orientações meramente informativas tendem a ser tratadas como sugestões pelo modelo probabilístico. O controle metodológico exige, por conseguinte, mecanismos ativos de checagem no ambiente em que o agente opera (<em>harness</em>).</p>
+<p>A proteção da reprodutibilidade científica requer a imposição de restrições computacionais automáticas (<em>guardrails</em>) no ambiente de execução do agente. As limitações e desvios de contexto documentados em avaliações de modelos e instruções de repositório <span class="citation" data-cites="dileo2026 lulla2026">(<a href="references.html#ref-dileo2026" role="doc-biblioref">Di Leo et al., 2026</a>; <a href="references.html#ref-lulla2026" role="doc-biblioref">Lulla et al., 2026</a>)</span> evidenciam que a assistência por agentes não pode prescindir de ancoragem formal, justificando a arquitetura adotada no ARTE, que combina restrições ativas de sistema e templates pré-estruturados. No framework ARTE, por exemplo, o ambiente impõe barreiras estritas: impedimento técnico de sobrescrita de arquivos na pasta de dados brutos (<code>Data/Original/</code>), bloqueio de caminhos absolutos de diretórios e exigência de compilação sem erros dos documentos antes de qualquer consolidação de versão <span class="citation" data-cites="dunn2026 limongi2025b">(<a href="references.html#ref-dunn2026" role="doc-biblioref">Dunn et al., 2026</a>; <a href="references.html#ref-limongi2025b" role="doc-biblioref">Limongi &amp; Rogers, 2025b</a>)</span>. Esses mecanismos garantem que a produtividade oferecida pelo agente não comprometa a integridade dos dados brutos nem a auditabilidade das análises.</p>
+<p>A padronização dos pacotes de replicação beneficia tanto a avaliação por pesquisadores humanos quanto a checagem por novos sistemas de IA. Estudos recentes sobre ferramentas de reprodução automatizada, como o Paper2Agent <span class="citation" data-cites="miao2026">(<a href="references.html#ref-miao2026" role="doc-biblioref">Miao et al., 2026</a>)</span> e o ReproBridge <span class="citation" data-cites="wang2026">(<a href="references.html#ref-wang2026" role="doc-biblioref">Wang et al., 2026</a>)</span>, indicam que a taxa de sucesso na replicação de estudos depende diretamente de repositórios com pastas ordenadas, códigos autocontidos e metadados estruturados <span class="citation" data-cites="cutler2026">(<a href="references.html#ref-cutler2026" role="doc-biblioref">Cutler et al., 2026</a>)</span>. Ao organizar a pesquisa sob um protocolo formal, o autor garante que os arquivos possam ser auditados tanto por pareceristas em processos editoriais quanto por rotinas autônomas de verificação. A organização padronizada do repositório viabiliza, assim, a interoperabilidade com sistemas modernos de análise.</p>
+<p>A integração entre CA, pacotes de replicação e assistência supervisionada por agentes fundamenta a proposta do presente artigo. A revisão teórica evidenciou que a credibilidade científica depende de transparência computacional verificável <span class="citation" data-cites="munafo2017 brodeur2026">(<a href="references.html#ref-brodeur2026" role="doc-biblioref"><span class="nocase">Brodeur et al.</span>, 2026</a>; <a href="references.html#ref-munafo2017" role="doc-biblioref">Munafò et al., 2017</a>)</span>, que a perspectiva micro viabiliza práticas acessíveis mediante documentos dinâmicos e templates estruturados <span class="citation" data-cites="limongi2025b buckley2025 wilson2017">(<a href="references.html#ref-buckley2025" role="doc-biblioref">Buckley et al., 2025</a>; <a href="references.html#ref-limongi2025b" role="doc-biblioref">Limongi &amp; Rogers, 2025b</a>; <a href="references.html#ref-wilson2017" role="doc-biblioref">Wilson et al., 2017</a>)</span> e que a atuação de agentes requer <em>skills</em> delimitadas e <em>guardrails</em> automáticos para produzir códigos e dados duradouros <span class="citation" data-cites="dunn2026 lulla2026">(<a href="references.html#ref-dunn2026" role="doc-biblioref">Dunn et al., 2026</a>; <a href="references.html#ref-lulla2026" role="doc-biblioref">Lulla et al., 2026</a>)</span>. Essa fundamentação justifica a estrutura do ARTE 2.0. Na <a href="03_architecture.html" class="quarto-xref"><span>Seção 3</span></a>, descrevem-se a organização das pastas do repositório, os ambientes computacionais, os três níveis progressivos de adoção e o protocolo de trabalho.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-aczel2019" class="csl-entry" role="listitem">
+Aczel, B., Szaszi, B., Sarafoglou, A., Kekecs, Z., Kucharský, Š., Benjamin, D., Chambers, C. D., Fisher, A., Gelman, A., Gernsbacher, M. A., Ioannidis, J. P., Johnson, E., Jonas, K., Kousta, S., Lilienfeld, S. O., Lindsay, D. S., Morey, C. C., Munafò, M., Newell, B. R., … Wagenmakers, E.-J. (2019). A Consensus-Based Transparency Checklist. <em>Nature Human Behaviour</em>, <em>4</em>(1), 4–6. <a href="https://doi.org/10.1038/s41562-019-0772-6">https://doi.org/10.1038/s41562-019-0772-6</a>
+</div>
+<div id="ref-alessandroni2022" class="csl-entry" role="listitem">
+Alessandroni, N., &amp; Byers-Heinlein, K. (2022). Ten <span>Strategies</span> to <span>Foster Open Science</span> in <span>Psychology</span> and <span>Beyond</span>. <em>Collabra: Psychology</em>, <em>8</em>(1), 57545. <a href="https://doi.org/10.1525/collabra.57545">https://doi.org/10.1525/collabra.57545</a>
+</div>
+<div id="ref-allen2019" class="csl-entry" role="listitem">
+Allen, C., &amp; Mehler, D. M. A. (2019). Open Science Challenges, Benefits and Tips in Early Career and Beyond. <em>PLOS Biology</em>, <em>17</em>(5), e3000246. <a href="https://doi.org/10.1371/journal.pbio.3000246">https://doi.org/10.1371/journal.pbio.3000246</a>
+</div>
+<div id="ref-baker2023" class="csl-entry" role="listitem">
+Baker, D. H., Berg, M., Hansford, K., Quinn, B. P. A., Segala, F. G., &amp; English, E. (2023). <em><span>ReproduceMe</span>: Lessons from a Pilot Project on Computational Reproducibility</em> [Preprint]. PsyArXiv. <a href="https://doi.org/10.31234/osf.io/k8d4u">https://doi.org/10.31234/osf.io/k8d4u</a>
+</div>
+<div id="ref-barba2026" class="csl-entry" role="listitem">
+Barba, L. A. (2026). <em>Reproducibility in the <span>Age</span> of <span>Agentic AI</span>: <span>Context Engineering</span> at the <span>Timescale</span> of a <span>Codebase</span></em>. arXiv. <a href="https://doi.org/10.48550/ARXIV.2609.11728">https://doi.org/10.48550/ARXIV.2609.11728</a>
+</div>
+<div id="ref-bibal2025" class="csl-entry" role="listitem">
+Bibal, A., Minton, S. N., Khider, D., &amp; Gil, Y. (2025). <em><span>AI Copilots</span> for <span>Reproducibility</span> in <span>Science</span>: <span>A Case Study</span></em>. arXiv. <a href="https://doi.org/10.48550/ARXIV.2506.20130">https://doi.org/10.48550/ARXIV.2506.20130</a>
+</div>
+<div id="ref-blischak2019" class="csl-entry" role="listitem">
+Blischak, J. D., Carbonetto, P., &amp; Stephens, M. (2019). Creating and Sharing Reproducible Research Code the Workflowr Way. <em>F1000Research</em>, <em>8</em>, 1749. <a href="https://doi.org/10.12688/f1000research.20843.1">https://doi.org/10.12688/f1000research.20843.1</a>
+</div>
+<div id="ref-brodeur2026" class="csl-entry" role="listitem">
+<span class="nocase">Brodeur, A., Mikola, D., Cook, N., Fiala, L., Brailey, T., Briggs, R., Gendre, A. de, Dupraz, Y., Gabani, J., Gauriot, R., Haddad, J., Lima, G., Ankel-Peters, J., Dreber, A., Campbell, D., Kattan, L., Marino Fages, D., Mierisch, F., Sun, P., et al.others</span>. (2026). Reproducibility and robustness of economics and political science research. <em>Nature</em>, <em>652</em>(8108), 151–156. <a href="https://doi.org/10.1038/s41586-026-10251-x">https://doi.org/10.1038/s41586-026-10251-x</a>
+</div>
+<div id="ref-buckley2025" class="csl-entry" role="listitem">
+Buckley, Y. M., Bardgett, R., Gordon, R., Iler, A., Mariotte, P., Ponton, S., &amp; Hector, A. (2025). Using Dynamic Documents to Mend Cracks in the Reproducible Research Pipeline. <em>Journal of Ecology</em>, <em>113</em>(2), 270–274. <a href="https://doi.org/10.1111/1365-2745.14454">https://doi.org/10.1111/1365-2745.14454</a>
+</div>
+<div id="ref-chen2026" class="csl-entry" role="listitem">
+<span class="nocase">Chen, Y. et al.</span> (2026). AI agent behavioral science. <em>Humanities and Social Sciences Communications</em>. <a href="https://doi.org/10.1038/s41599-026-07316-7">https://doi.org/10.1038/s41599-026-07316-7</a>
+</div>
+<div id="ref-chopik2018" class="csl-entry" role="listitem">
+Chopik, W. J., Bremner, R. H., Defever, A. M., &amp; Keller, V. N. (2018). How (and <span>Whether</span>) to <span>Teach Undergraduates About</span> the <span>Replication Crisis</span> in <span>Psychological Science</span>. <em>Teaching of Psychology</em>, <em>45</em>(2), 158–163. <a href="https://doi.org/10.1177/0098628318762900">https://doi.org/10.1177/0098628318762900</a>
+</div>
+<div id="ref-christensen2018" class="csl-entry" role="listitem">
+Christensen, G., &amp; Miguel, E. (2018). Transparency, <span>Reproducibility</span>, and the <span>Credibility</span> of <span>Economics Research</span>. <em>Journal of Economic Literature</em>, <em>56</em>(3), 920–980. <a href="https://doi.org/10.1257/jel.20171350">https://doi.org/10.1257/jel.20171350</a>
+</div>
+<div id="ref-cobey2024" class="csl-entry" role="listitem">
+Cobey, K. D., Ebrahimzadeh, S., Page, M. J., Thibault, R. T., Nguyen, P.-Y., Abu-Dalfa, F., &amp; Moher, D. (2024). Biomedical researchers’ perspectives on the reproducibility of research. <em>PLOS Biology</em>, <em>22</em>(11), e3002870. <a href="https://doi.org/10.1371/journal.pbio.3002870">https://doi.org/10.1371/journal.pbio.3002870</a>
+</div>
+<div id="ref-crrs2019" class="csl-entry" role="listitem">
+Committee on Reproducibility and Replicability in Science, Board on Behavioral, Cognitive, and Sensory Sciences, Committee on National Statistics, Division of Behavioral and Social Sciences and Education, Nuclear and Radiation Studies Board, Division on Earth and Life Studies, Board on Mathematical Sciences and Analytics, Committee on Applied and Theoretical Statistics, Division on Engineering and Physical Sciences, Board on Research Data and Information, Committee on Science, Engineering, Medicine, and Public Policy, Policy and Global Affairs, &amp; National Academies of Sciences, Engineering, and Medicine. (2019). <em>Reproducibility and <span>Replicability</span> in <span>Science</span></em> (p. 25303). National Academies Press. <a href="https://doi.org/10.17226/25303">https://doi.org/10.17226/25303</a>
+</div>
+<div id="ref-cutler2026" class="csl-entry" role="listitem">
+Cutler, N., Kuo, C.-C., Velugoti, N., Newhart, K., &amp; Figueiredo, R. (2026). <em><span>CURATE</span>: Leveraging <span>LLM</span> Agents to Compose, Catalog, and Deploy Reproducible Workflows</em>. arXiv. <a href="https://doi.org/10.48550/ARXIV.2608.04270">https://doi.org/10.48550/ARXIV.2608.04270</a>
+</div>
+<div id="ref-dileo2026" class="csl-entry" role="listitem">
+Di Leo, M., Tiouassiouine-Maes, I., Escriu, J., Lowenthal, H., Bacco, M., &amp; Minghini, M. (2026). Towards <span>AI</span>-assisted metadata generation for improved description of geospatial data. <em>Open Research Europe</em>. <a href="https://doi.org/10.12688/openreseurope.24273.1">https://doi.org/10.12688/openreseurope.24273.1</a>
+</div>
 <div id="ref-domingos2021" class="csl-entry" role="listitem">
 Domingos, A., &amp; Batista, I. R. (2021). A map for transparency and replicability in empirical social science: the TIER Protocol. <em>Revista Política Hoje</em>, <em>30</em>(1), 40–86. <a href="https://doi.org/10.51359/1808-8708.2021.245776">https://doi.org/10.51359/1808-8708.2021.245776</a>
+</div>
+<div id="ref-dunn2026" class="csl-entry" role="listitem">
+Dunn, C. W., Schultz, D. T., &amp; Musser, J. M. (2026). Designing Reproducible Large-Language-Model-Assisted Scientific Analyses. <em>Patterns</em>, <em>7</em>(9). <a href="https://doi.org/10.1016/j.patter.2026.101644">https://doi.org/10.1016/j.patter.2026.101644</a>
+</div>
+<div id="ref-fanelli2018" class="csl-entry" role="listitem">
+Fanelli, D. (2018). Is Science Really Facing a Reproducibility Crisis, and Do We Need It To? <em>Proceedings of the National Academy of Sciences</em>, <em>115</em>(11), 2628–2631. <a href="https://doi.org/10.1073/pnas.1708272114">https://doi.org/10.1073/pnas.1708272114</a>
+</div>
+<div id="ref-feng2026" class="csl-entry" role="listitem">
+<span class="nocase">Feng, B. et al.</span> (2026). Agentic <span>AI</span> systems for scientific discovery. <em>Nature Reviews Methods Primers</em>. <a href="https://doi.org/10.1038/s43586-026-00534-y">https://doi.org/10.1038/s43586-026-00534-y</a>
+</div>
+<div id="ref-ferguson2023" class="csl-entry" role="listitem">
+Ferguson, J., Littman, R., Christensen, G., Paluck, E. L., Swanson, N., Wang, Z., Miguel, E., Birke, D., &amp; Pezzuto, J.-H. (2023). Survey of Open Science Practices and Attitudes in the Social Sciences. <em>Nature Communications</em>, <em>14</em>(1), 5401. <a href="https://doi.org/10.1038/s41467-023-41111-1">https://doi.org/10.1038/s41467-023-41111-1</a>
+</div>
+<div id="ref-fisar2024" class="csl-entry" role="listitem">
+<span class="nocase">Fišar, M., Greiner, B., Huber, C., Katok, E., Ozkes, A. I., &amp; and the Management Science Reproducibility Collaboration</span>. (2024). Reproducibility in <span><em>Management Science</em></span>. <em>Management Science</em>, <em>70</em>(3), 1343–1356. <a href="https://doi.org/10.1287/mnsc.2023.03556">https://doi.org/10.1287/mnsc.2023.03556</a>
+</div>
+<div id="ref-gloaguen2026" class="csl-entry" role="listitem">
+Gloaguen, T., Mündler-Sasahara, N., Müller, M. N., Raychev, V., &amp; Vechev, M. (2026). <em>Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?</em> <a href="https://arxiv.org/abs/2602.11988">https://arxiv.org/abs/2602.11988</a>
+</div>
+<div id="ref-goodman2016" class="csl-entry" role="listitem">
+Goodman, S. N., Fanelli, D., &amp; Ioannidis, J. P. A. (2016). What Does Research Reproducibility Mean? <em>Science Translational Medicine</em>, <em>8</em>(341), 341ps12–341ps12. <a href="https://doi.org/10.1126/scitranslmed.aaf5027">https://doi.org/10.1126/scitranslmed.aaf5027</a>
+</div>
+<div id="ref-gottweis2026" class="csl-entry" role="listitem">
+Gottweis, J., Weng, W.-H., Daryin, A., Tu, T., Sirkovic, P., Myaskovsky, A., Glowaty, G., Weissenberger, F., Orlandi, A., Popovici, D., Palepu, A., Rong, K., Tanno, R., Saab, K., Zhang, F., Blum, J., Carroll, A., Kulkarni, K., Tomašev, N., … Natarajan, V. (2026). Accelerating Scientific Discovery with <span>Co-Scientist</span>. <em>Nature</em>, <em>655</em>(8122), 487–496. <a href="https://doi.org/10.1038/s41586-026-10644-y">https://doi.org/10.1038/s41586-026-10644-y</a>
+</div>
+<div id="ref-hardwicke2021" class="csl-entry" role="listitem">
+<span class="nocase">Hardwicke, T. E., Bohn, M., MacDonald, K., Hembacher, E., Nuijten, M. B., Peloquin, B. N., deMayo, B. E., Long, B., Yoon, E. J., &amp; Frank, M. C.</span> (2021). Analytic Reproducibility in Articles Receiving Open Data Badges at the Journal <span><em>Psychological Science</em></span> : An Observational Study. <em>Royal Society Open Science</em>, <em>8</em>(1), 201494. <a href="https://doi.org/10.1098/rsos.201494">https://doi.org/10.1098/rsos.201494</a>
+</div>
+<div id="ref-heise2023" class="csl-entry" role="listitem">
+Heise, V., Holman, C., Lo, H., Lyras, E. M., Adkins, M. C., Aquino, M. R. J., Bougioukas, K. I., Bray, K. O., Gajos, M., Guo, X., Hartling, C., Huerta-Gutierrez, R., Jindrová, M., Kenney, J. P. M., Kępińska, A. P., Kneller, L., Lopez-Rodriguez, E., Mühlensiepen, F., Richards, A., … Weissgerber, T. L. (2023). Ten Simple Rules for Implementing Open and Reproducible Research Practices after Attending a Training Course. <em>PLOS Computational Biology</em>, <em>19</em>(1), e1010750. <a href="https://doi.org/10.1371/journal.pcbi.1010750">https://doi.org/10.1371/journal.pcbi.1010750</a>
+</div>
+<div id="ref-hosseini2025" class="csl-entry" role="listitem">
+Hosseini, M., Horbach, S. P. J. M., Holmes, K., &amp; Ross-Hellauer, T. (2025). Open <span>Science</span> at the Generative <span>AI</span> Turn: <span>An</span> Exploratory Analysis of Challenges and Opportunities. <em>Quantitative Science Studies</em>, <em>6</em>, 22–45. <a href="https://doi.org/10.1162/qss_a_00337">https://doi.org/10.1162/qss_a_00337</a>
+</div>
+<div id="ref-janz2015" class="csl-entry" role="listitem">
+Janz, N. (2015). Bringing the <span>Gold Standard</span> into the <span>Classroom</span>: <span>Replication</span> in <span>University Teaching</span>. <em>International Studies Perspectives</em>, n/a–n/a. <a href="https://doi.org/10.1111/insp.12104">https://doi.org/10.1111/insp.12104</a>
+</div>
+<div id="ref-kathawalla2021" class="csl-entry" role="listitem">
+Kathawalla, U.-K., Silverstein, P., &amp; Syed, M. (2021). Easing Into Open Science: A Guide for Graduate Students and Their Advisors. <em>Collabra: Psychology</em>, <em>7</em>(1), 18684. <a href="https://doi.org/10.1525/collabra.18684">https://doi.org/10.1525/collabra.18684</a>
+</div>
+<div id="ref-klein2018" class="csl-entry" role="listitem">
+Klein, O., Hardwicke, T. E., Aust, F., Breuer, J., Danielsson, H., Mohr, A. H., IJzerman, H., Nilsonne, G., Vanpaemel, W., &amp; Frank, M. C. (2018). A Practical Guide for Transparency in Psychological Science. <em>Collabra: Psychology</em>, <em>4</em>(1), 20. <a href="https://doi.org/10.1525/collabra.158">https://doi.org/10.1525/collabra.158</a>
+</div>
+<div id="ref-kovacs2021" class="csl-entry" role="listitem">
+Kovacs, M., Hoekstra, R., &amp; Aczel, B. (2021). The <span>Role</span> of <span>Human Fallibility</span> in <span>Psychological Research</span>: <span>A Survey</span> of <span>Mistakes</span> in <span>Data Management</span>. <em>Advances in Methods and Practices in Psychological Science</em>, <em>4</em>(4), 25152459211045930. <a href="https://doi.org/10.1177/25152459211045930">https://doi.org/10.1177/25152459211045930</a>
+</div>
+<div id="ref-leonelli2023" class="csl-entry" role="listitem">
+Leonelli, S. (2023). <em>Philosophy of <span>Open Science</span></em> (1º ed.). Cambridge University Press. <a href="https://doi.org/10.1017/9781009416368">https://doi.org/10.1017/9781009416368</a>
 </div>
 <div id="ref-limongi2025a" class="csl-entry" role="listitem">
 Limongi, R., &amp; Rogers, P. (2025a). Open <span>Science</span> in <span>Three Acts</span>: <span>Foundations</span>, <span>Practice</span>, and <span>Implementation</span> - <span>First Act</span>. <em>BAR - Brazilian Administration Review</em>, <em>22</em>(1), e250079. <a href="https://doi.org/10.1590/1807-7692bar2025250079">https://doi.org/10.1590/1807-7692bar2025250079</a>
@@ -421,13 +658,80 @@ Limongi, R., &amp; Rogers, P. (2025a). Open <span>Science</span> in <span>Three 
 <div id="ref-limongi2025b" class="csl-entry" role="listitem">
 Limongi, R., &amp; Rogers, P. (2025b). Open <span>Science</span> in <span>Three Acts</span>: <span>Foundations</span>, <span>Practice</span>, and <span>Implementation</span> - <span>Second Act</span>. <em>BAR - Brazilian Administration Review</em>, <em>22</em>(2), e250116. <a href="https://doi.org/10.1590/1807-7692bar2025250116">https://doi.org/10.1590/1807-7692bar2025250116</a>
 </div>
+<div id="ref-lu2026" class="csl-entry" role="listitem">
+Lu, C., Lu, C., Lange, R. T., Yamada, Y., Hu, S., Foerster, J., Ha, D., &amp; Clune, J. (2026). Towards End-to-End Automation of <span>AI</span> Research. <em>Nature</em>, <em>651</em>(8107), 914–919. <a href="https://doi.org/10.1038/s41586-026-10265-5">https://doi.org/10.1038/s41586-026-10265-5</a>
+</div>
+<div id="ref-lulla2026" class="csl-entry" role="listitem">
+Lulla, J. L., Mohsenimofidi, S., Galster, M., Zhang, J. M., Baltes, S., &amp; Treude, C. (2026). <em>On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents</em>. <a href="https://arxiv.org/abs/2601.20404">https://arxiv.org/abs/2601.20404</a>
+</div>
+<div id="ref-mang2023" class="csl-entry" role="listitem">
+Mang, J. M., Prokosch, H.-U., &amp; Kapsner, L. A. (2023). Reproducibility in 2023 – <span>An End</span>-to-<span>End Template</span> for <span>Analysis</span> and <span>Manuscript Writing</span>. Em M. Hägglund, M. Blusi, S. Bonacina, L. Nilsson, I. Cort Madsen, S. Pelayo, A. Moen, A. Benis, L. Lindsköld, &amp; P. Gallos (Org.), <em>Studies in <span>Health Technology</span> and <span>Informatics</span></em>. IOS Press. <a href="https://doi.org/10.3233/SHTI230064">https://doi.org/10.3233/SHTI230064</a>
+</div>
+<div id="ref-mcaleer2022" class="csl-entry" role="listitem">
+McAleer, P., Stack, N., Woods, H., DeBruine, L. M., Paterson, H., Nordmann, E., Kuepper-Tetzel, C. E., &amp; Barr, D. J. (2022). <em>Embedding <span>Data Skills</span> in <span>Research Methods Education</span>: <span>Preparing Students</span> for <span>Reproducible Research</span></em> [Preprint]. PsyArXiv. <a href="https://doi.org/10.31234/osf.io/hq68s">https://doi.org/10.31234/osf.io/hq68s</a>
+</div>
+<div id="ref-miao2026" class="csl-entry" role="listitem">
+Miao, J., Davis, J. R., Zhang, Y., Pritchard, J. K., &amp; Zou, J. (2026). Reimagining Research Papers as Interactive and Reliable <span>AI</span> Agents. <em>Nature</em>, <em>658</em>(8138), 1272–1280. <a href="https://doi.org/10.1038/s41586-026-11044-y">https://doi.org/10.1038/s41586-026-11044-y</a>
+</div>
 <div id="ref-munafo2017" class="csl-entry" role="listitem">
-Munafò, M. R., Nosek, B. A., Bishop, D. V. M., Button, K. S., Chambers, C. D., Percie du Sert, N., Simonsohn, U., Wagenmakers, E.-J., Ware, J. J., &amp; Ioannidis, J. P. A. (2017). A manifesto for reproducible science. <em>Nature Human Behaviour</em>, <em>1</em>(1), 0021. <a href="https://doi.org/10.1038/s41562-016-0021">https://doi.org/10.1038/s41562-016-0021</a>
+Munafò, M. R., Nosek, B. A., Bishop, D. V. M., Button, K. S., Chambers, C. D., Percie Du Sert, N., Simonsohn, U., Wagenmakers, E.-J., Ware, J. J., &amp; Ioannidis, J. P. A. (2017). A Manifesto for Reproducible Science. <em>Nature Human Behaviour</em>, <em>1</em>(1), 0021. <a href="https://doi.org/10.1038/s41562-016-0021">https://doi.org/10.1038/s41562-016-0021</a>
+</div>
+<div id="ref-peikert2021" class="csl-entry" role="listitem">
+Peikert, A., &amp; Brandmaier, A. M. (2021). A <span>Reproducible Data Analysis Workflow With R Markdown</span>, <span>Git</span>, <span>Make</span>, and <span>Docker</span>. <em>Quantitative and Computational Methods in Behavioral Sciences</em>, <em>1</em>, e3763. <a href="https://doi.org/10.5964/qcmb.3763">https://doi.org/10.5964/qcmb.3763</a>
+</div>
+<div id="ref-peikert2021a" class="csl-entry" role="listitem">
+Peikert, A., Van Lissa, C. J., &amp; Brandmaier, A. M. (2021). Reproducible <span>Research</span> in <span>R</span>: <span>A Tutorial</span> on <span>How</span> to <span>Do</span> the <span>Same Thing More Than Once</span>. <em>Psych</em>, <em>3</em>(4), 836–867. <a href="https://doi.org/10.3390/psych3040053">https://doi.org/10.3390/psych3040053</a>
+</div>
+<div id="ref-peng2011" class="csl-entry" role="listitem">
+Peng, R. D. (2011). Reproducible <span>Research</span> in <span>Computational Science</span>. <em>Science</em>, <em>334</em>(6060), 1226–1227. <a href="https://doi.org/10.1126/science.1213847">https://doi.org/10.1126/science.1213847</a>
+</div>
+<div id="ref-pownall2023" class="csl-entry" role="listitem">
+<span class="nocase">Pownall, M., Azevedo, F., König, L. M., Slack, H. R., Evans, T. R., Flack, Z., Grinschgl, S., Elsherif, M. M., Gilligan-Lee, K. A., de Oliveira, C. M. F., Gjoneska, B., Kalandadze, T., Button, K., Ashcroft-Jones, S., Terry, J., Albayrak-Aydemir, N., Děchtěrenko, F., Alzahawi, S., Baker, B. J., … null, null</span>. (2023). Teaching Open and Reproducible Scholarship: A Critical Review of the Evidence Base for Current Pedagogical Methods and Their Outcomes. <em>Royal Society Open Science</em>, <em>10</em>(5), 221255. <a href="https://doi.org/10.1098/rsos.221255">https://doi.org/10.1098/rsos.221255</a>
 </div>
 <div id="ref-rogers2025" class="csl-entry" role="listitem">
 Rogers, P., &amp; Limongi, R. (2025). Open <span>Science</span> in <span>Three Acts</span>: <span>Foundations</span>, <span>Practice</span>, and <span>Implementation</span> - <span>Third Act</span>. <em>BAR - Brazilian Administration Review</em>, <em>22</em>(3), e250162. <a href="https://doi.org/10.1590/1807-7692bar2025250162">https://doi.org/10.1590/1807-7692bar2025250162</a>
 </div>
+<div id="ref-ross-hellauer2022" class="csl-entry" role="listitem">
+Ross-Hellauer, T., Reichmann, S., Cole, N. L., Fessl, A., Klebel, T., &amp; Pontika, N. (2022). Dynamics of Cumulative Advantage and Threats to Equity in Open Science: A Scoping Review. <em>Royal Society Open Science</em>, <em>9</em>(1), 211032. <a href="https://doi.org/10.1098/rsos.211032">https://doi.org/10.1098/rsos.211032</a>
 </div>
+<div id="ref-sandve2013" class="csl-entry" role="listitem">
+Sandve, G. K., Nekrutenko, A., Taylor, J., &amp; Hovig, E. (2013). Ten <span>Simple Rules</span> for <span>Reproducible Computational Research</span>. <em>PLoS Computational Biology</em>, <em>9</em>(10), e1003285. <a href="https://doi.org/10.1371/journal.pcbi.1003285">https://doi.org/10.1371/journal.pcbi.1003285</a>
+</div>
+<div id="ref-shao2026" class="csl-entry" role="listitem">
+Shao, E., Wang, Y., Qian, Y., Pan, Z., Liu, H., &amp; Wang, D. (2026). <span>SciSciGPT</span>: Advancing Human–<span>AI</span> Collaboration in the Science of Science. <em>Nature Computational Science</em>, <em>6</em>(3), 301–315. <a href="https://doi.org/10.1038/s43588-025-00906-6">https://doi.org/10.1038/s43588-025-00906-6</a>
+</div>
+<div id="ref-toelch2018" class="csl-entry" role="listitem">
+Toelch, U., &amp; Ostwald, D. (2018). Digital Open Science—<span>Teaching</span> Digital Tools for Reproducible and Transparent Research. <em>PLOS Biology</em>, <em>16</em>(7), e2006022. <a href="https://doi.org/10.1371/journal.pbio.2006022">https://doi.org/10.1371/journal.pbio.2006022</a>
+</div>
+<div id="ref-trisovic2022" class="csl-entry" role="listitem">
+Trisovic, A., Lau, M. K., Pasquier, T., &amp; Crosas, M. (2022). A Large-Scale Study on Research Code Quality and Execution. <em>Scientific Data</em>, <em>9</em>(1), 60. <a href="https://doi.org/10.1038/s41597-022-01143-6">https://doi.org/10.1038/s41597-022-01143-6</a>
+</div>
+<div id="ref-unesco2021" class="csl-entry" role="listitem">
+UNESCO. (2021). <em><span>UNESCO Recommendation</span> on <span>Open Science</span></em>. UNESCO. <a href="https://doi.org/10.54677/MNMH8546">https://doi.org/10.54677/MNMH8546</a>
+</div>
+<div id="ref-vanlissa2021" class="csl-entry" role="listitem">
+Van Lissa, C. J., Brandmaier, A. M., Brinkman, L., Lamprecht, A.-L., Peikert, A., Struiksma, M. E., &amp; Vreede, B. M. I. (2021). <span>WORCS</span>: <span>A</span> Workflow for Open Reproducible Code in Science. <em>Data Science</em>, <em>4</em>(1), 29–49. <a href="https://doi.org/10.3233/DS-210031">https://doi.org/10.3233/DS-210031</a>
+</div>
+<div id="ref-vicente-saez2018" class="csl-entry" role="listitem">
+Vicente-Saez, R., &amp; Martinez-Fuentes, C. (2018). Open <span>Science</span> Now: <span>A</span> Systematic Literature Review for an Integrated Definition. <em>Journal of Business Research</em>, <em>88</em>, 428–436. <a href="https://doi.org/10.1016/j.jbusres.2017.12.043">https://doi.org/10.1016/j.jbusres.2017.12.043</a>
+</div>
+<div id="ref-visentin2025" class="csl-entry" role="listitem">
+Visentin, L., Munaron, L., &amp; Ruffinatti, F. A. (2025). Structuring Data Analysis Projects in the <span>Open Science</span> Era with <span>Kerblam</span>! <em>F1000Research</em>, <em>14</em>, 88. <a href="https://doi.org/10.12688/f1000research.157325.2">https://doi.org/10.12688/f1000research.157325.2</a>
+</div>
+<div id="ref-wang2026" class="csl-entry" role="listitem">
+Wang, Y., Meng, R., Nam, J., Pfister, T., &amp; Yoon, J. (2026). <em><span>ReproBridge</span>: Building Reproducibility into <span>ML</span> Research Artifacts</em>. arXiv. <a href="https://doi.org/10.48550/arXiv.2611.08452">https://doi.org/10.48550/arXiv.2611.08452</a>
+</div>
+<div id="ref-wilkinson2016" class="csl-entry" role="listitem">
+Wilkinson, M. D., Dumontier, M., Aalbersberg, Ij. J., Appleton, G., Axton, M., Baak, A., Blomberg, N., Boiten, J.-W., Da Silva Santos, L. B., Bourne, P. E., Bouwman, J., Brookes, A. J., Clark, T., Crosas, M., Dillo, I., Dumon, O., Edmunds, S., Evelo, C. T., Finkers, R., … Mons, B. (2016). The <span>FAIR Guiding Principles</span> for Scientific Data Management and Stewardship. <em>Scientific Data</em>, <em>3</em>(1), 160018. <a href="https://doi.org/10.1038/sdata.2016.18">https://doi.org/10.1038/sdata.2016.18</a>
+</div>
+<div id="ref-wilson2017" class="csl-entry" role="listitem">
+Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L., &amp; Teal, T. K. (2017). Good Enough Practices in Scientific Computing. <em>PLOS Computational Biology</em>, <em>13</em>(6), e1005510. <a href="https://doi.org/10.1371/journal.pcbi.1005510">https://doi.org/10.1371/journal.pcbi.1005510</a>
+</div>
+<div id="ref-zaragozi2020" class="csl-entry" role="listitem">
+Zaragozí, B. M., Trilles, S., &amp; Navarro-Carrión, J. T. (2020). Leveraging <span>Container Technologies</span> in a <span>GIScience Project</span>: <span>A Perspective</span> from <span>Open Reproducible Research</span>. <em>ISPRS International Journal of Geo-Information</em>, <em>9</em>(3), 138. <a href="https://doi.org/10.3390/ijgi9030138">https://doi.org/10.3390/ijgi9030138</a>
+</div>
+</div>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

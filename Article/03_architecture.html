@@ -23,7 +23,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -33,7 +53,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../Article/04_empirical_demo.html" rel="next">
+<link href="../Article/04_agentic_ai.html" rel="next">
 <link href="../Article/02_background.html" rel="prev">
 <link href="../cover.jpg" rel="icon" type="image/jpeg">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -83,6 +103,7 @@ ul.task-list li input[type="checkbox"] {
 <meta property="og:description" content="">
 <meta property="og:image" content="https://phdpablo.github.io/arte/Output/arte-folders.jpg">
 <meta property="og:site_name" content="Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis">
+<meta property="og:image:alt" content="Diagrama da estrutura de pastas do ARTE com base no Protocolo TIER 4.0, detalhando Data, Scripts, Output, Article, Docker e Agents.">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -340,14 +361,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Article/04_empirical_demo.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Demonstrações Empíricas</span></span></a>
+  <a href="../Article/04_agentic_ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Pesquisa Assistida por IA</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Article/05_agentic_ai.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Pesquisa Assistida por IA</span></span></a>
+  <a href="../Article/05_empirical_demo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Demonstrações Empíricas</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -372,8 +393,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Índice</h2>
    
   <ul>
-  <li><a href="#estrutura-anatômica-do-compêndio" id="toc-estrutura-anatômica-do-compêndio" class="nav-link active" data-scroll-target="#estrutura-anatômica-do-compêndio"><span class="header-section-number">3.1</span> Estrutura Anatômica do Compêndio</a></li>
-  <li><a href="#espectro-de-reprodutibilidade-em-três-níveis" id="toc-espectro-de-reprodutibilidade-em-três-níveis" class="nav-link" data-scroll-target="#espectro-de-reprodutibilidade-em-três-níveis"><span class="header-section-number">3.2</span> Espectro de Reprodutibilidade em Três Níveis</a></li>
+  <li><a href="#sec-tier-folders" id="toc-sec-tier-folders" class="nav-link active" data-scroll-target="#sec-tier-folders"><span class="header-section-number">3.1</span> Governança de dados e anatomia de diretórios</a></li>
+  <li><a href="#sec-adoption-levels" id="toc-sec-adoption-levels" class="nav-link" data-scroll-target="#sec-adoption-levels"><span class="header-section-number">3.2</span> Níveis de adoção da reprodutibilidade</a></li>
+  <li><a href="#sec-workflow-audit" id="toc-sec-workflow-audit" class="nav-link" data-scroll-target="#sec-workflow-audit"><span class="header-section-number">3.3</span> Fluxo de trabalho diário e auditoria</a></li>
   </ul>
 </nav>
     </div>
@@ -387,38 +409,81 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<!--
-Tópicos a cobrir (conforme PLANO_ENREDO.md):
-1. A anatomia do repositório: justificativa técnica do isolamento da pasta Article/ respeitando o TIER 4.0.
-2. Nível 1 (Reprodutibilidade Mínima): TIER 4.0, READMEs e depósito em repositório aberto (OSF/Zenodo).
-3. Nível 2 (Reprodutibilidade Adequada): Git/GitHub, renv/requirements, Quarto CLI e publicação ágil via `quarto publish gh-pages`.
-4. Nível 3 (Reprodutibilidade Completa): Containerização via Docker (headless batch render) e Dev Containers interativos (.devcontainer).
--->
-<p>A arquitetura do ARTE 2.0 soluciona os principais pontos de atrito identificados nos fluxos de trabalho tradicionais: complexidade de configuração, inconsistência estrutural entre projetos e desarticulação entre o código analítico e o texto manuscrito.</p>
-<section id="estrutura-anatômica-do-compêndio" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="estrutura-anatômica-do-compêndio"><span class="header-section-number">3.1</span> Estrutura Anatômica do Compêndio</h2>
-<p>Uma inovação central do ARTE 2.0 consiste no isolamento formal dos arquivos do manuscrito no diretório <code>Article/</code>. Ao separar os arquivos <code>.qmd</code> da raiz do projeto, a raiz permanece desobstruída e dedicada exclusivamente à governança do ambiente computacional (<code>_quarto.yml</code>, arquivos de bloqueio de dependências, manifestos de contêineres e automações). Além dos capítulos textuais e da base bibliográfica (<code>references.bib</code>), essa pasta abriga a subpasta <code>Citation/</code>, que disponibiliza antecipadamente os principais estilos de citação (<em>Citation Style Language</em> - CSL, a exemplo de APA, ABNT, Chicago e Vancouver), permitindo adequação imediata aos requisitos editoriais de diferentes periódicos.</p>
-<div id="fig-folders" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<p>A arquitetura do ARTE orienta-se por um princípio pedagógico central: a reprodutibilidade científica não deve depender de softwares (ou pacotes) nem de recursos proprietários que mascarem a infraestrutura computacional subjacente <span class="citation" data-cites="rogers2025">(<a href="references.html#ref-rogers2025" role="doc-biblioref">Rogers &amp; Limongi, 2025</a>)</span>. Enquanto algumas soluções na literatura exigem que o pesquisador aprenda rotinas restritas a um software (como o Kerblam!) <span class="citation" data-cites="visentin2025">(<a href="references.html#ref-visentin2025" role="doc-biblioref">Visentin et al., 2025</a>)</span>, pacote (como as funções do WORCS e do workflowr) <span class="citation" data-cites="blischak2019 vanlissa2021">(<a href="references.html#ref-blischak2019" role="doc-biblioref">Blischak et al., 2019</a>; <a href="references.html#ref-vanlissa2021" role="doc-biblioref">Van Lissa et al., 2021</a>)</span> ou domine linguagens de automação específicas (como os Makefiles do repro) <span class="citation" data-cites="peikert2021a">(<a href="references.html#ref-peikert2021a" role="doc-biblioref">Peikert et al., 2021</a>)</span>, o ARTE não se estrutura como um programa ou pacote fechado a ser instalado. A proposta configura-se como um template de projeto integralmente documentado (Protocolo TIER 4.0) e agnóstico de linguagem ou IDE, proposto diretamente sobre um conjunto de ferramentas consolidadas na computação científica moderna: R, Python, Julia ou outra linguagem de programação, o Git ou software para controle de versão, o Quarto (ou RMarkdown) para redação dinâmica, o gerenciamento de dependências via arquivos de bloqueio (<code>renv.lock</code> ou <code>requirements.txt</code>, por exemplo) e o isolamento de ambientes por contêineres Docker e Dev Containers. O pesquisador também pode utilizar diversos meios para publicar o documento dinâmico, como por intermédio do GitHub Pages, Quarto Pub, Netlify e outros.</p>
+<p>Essa transparência estrutural exerce uma função educativa intencional. Ao recusar rotinas automatizadas opacas que escondem os procedimentos computacionais, o ARTE orienta e disciplina o pesquisador a compreender as decisões que garantem a auditabilidade do estudo. Cada diretório do repositório abriga documentação específica (<code>README.md</code>) que instrui o autor sobre a finalidade metodológica daquele espaço: os dados brutos depositados em <code>Data/InputData/</code> estabelecem o princípio de imutabilidade da coleta primária, a elaboração de dicionários de dados (<em>Codebooks</em>) e guias de fontes (<em>Data Sources Guide</em>) concretiza as exigências de metadados FAIR, e o isolamento das rotinas em <code>Scripts/ProcessingScripts/</code> explicita as etapas de higienização antes da modelagem estatística em <code>Scripts/AnalysisScripts/</code>. A utilização do template induz o pesquisador a assimilar de forma progressiva as competências computacionais necessárias para a prática científica autônoma, convertendo recomendações normativas abstratas em hábitos empíricos consolidados.</p>
+<p>Essa fundamentação aberta viabiliza, ademais, uma progressão gradual de adoção e estabelece a base para a incorporação segura de agentes de IA. Por apoiar-se em padrões amplamente adotados, o repositório reduz a dependência de ferramentas efêmeras e acomoda desde o pesquisador em estágio inicial de formação (Nível 1) até equipes que demandam controle pleno de sistema operacional para submissões internacionais (Nível 3). Paralelamente, essa organização torna o projeto imediatamente compreensível para agentes autônomos de IA. Ao interagir com o ARTE, o agente não precisa aprender comandos de um software proprietário ou funções de um pacote unsual: ele reconhece a arquitetura padrão de arquivos e passa a ser guiado por <em>skills</em> e restrições ativas (<em>guardrails</em>) no ambiente de execução, assegurando que a automação inteligente preserve a integridade metodológica estabelecida pelo pesquisador.</p>
+<section id="sec-tier-folders" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="sec-tier-folders"><span class="header-section-number">3.1</span> Governança de dados e anatomia de diretórios</h2>
+<p>A organização de um projeto de pesquisa reprodutível exige uma separação estrita entre dados brutos, códigos computacionais e resultados analíticos. Em conformidade com as diretrizes do Protocolo TIER 4.0 <span class="citation" data-cites="domingos2021">(<a href="references.html#ref-domingos2021" role="doc-biblioref">Domingos &amp; Batista, 2021</a>)</span>, o ARTE estrutura o repositório em diretórios funcionais independentes (<a href="#fig-arte-folders" class="quarto-xref">Figura&nbsp;<span>3.1</span></a>). Essa segregação mitiga fragilidades metodológicas observadas na pesquisa empírica em Ciências Sociais Aplicadas, caracterizadas pela manipulação manual de planilhas eletrônicas e pela ausência de rastreabilidade entre a base original e os resultados reportados no manuscrito <span class="citation" data-cites="rogers2025">(<a href="references.html#ref-rogers2025" role="doc-biblioref">Rogers &amp; Limongi, 2025</a>)</span>.</p>
+<div id="fig-arte-folders" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Diagrama da estrutura de pastas do ARTE com base no Protocolo TIER 4.0, detalhando Data, Scripts, Output, Article, Docker e Agents.">
 <figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-folders-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../Output/arte-folders.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+<div aria-describedby="fig-arte-folders-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../Output/arte-folders.jpg" class="img-fluid figure-img" style="width:100.0%" alt="Diagrama da estrutura de pastas do ARTE com base no Protocolo TIER 4.0, detalhando Data, Scripts, Output, Article, Docker e Agents.">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-folders-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;3.1: Anatomia de Pastas do ARTE 2.0
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-arte-folders-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3.1: Estrutura de diretórios e governança de dados do framework ARTE baseada no Protocolo TIER 4.0. Ilustração disponível em: <a href="https://doi.org/10.5281/zenodo.24327890">https://doi.org/10.5281/zenodo.24327890</a>
 </figcaption>
 </figure>
 </div>
+<p>A governança das bases de dados apoia-se em três etapas funcionais sequenciais organizadas no diretório <code>Data/</code>. A subpasta <code>Data/InputData/</code> abriga exclusivamente os microdados originais e rege-se pelo princípio da imutabilidade, de modo que nenhum arquivo nesse espaço pode ser alterado ou higienizado manualmente. As transformações de limpeza ocorrem via rotinas computacionais que gravam estados intermediários em <code>Data/IntermediateData/</code> e consolidam as bases analíticas finais em <code>Data/AnalysisData/</code>. Assegura-se, dessa forma, a proveniência dos dados e a conformidade com as diretrizes FAIR <span class="citation" data-cites="wilkinson2016">(<a href="references.html#ref-wilkinson2016" role="doc-biblioref">Wilkinson et al., 2016</a>)</span>, complementadas por dicionários de dados e guias de fontes estruturados.</p>
+<p>A divisão dos códigos analíticos no diretório <code>Scripts/</code> reproduz essa mesma lógica processual. O subdiretório <code>Scripts/ProcessingScripts/</code> concentra rotinas de pré-processamento estruturadas para gerar bases limpas sem alterar os objetos originais no ambiente global de execução. As estimações dos testes e modelos residem em <code>Scripts/AnalysisScripts/</code>, consumindo unicamente as bases tratadas em <code>Data/AnalysisData/</code>. Adicionalmente, rotinas dedicadas à sumarização e ao diagnóstico da amostra são alocadas em <code>Scripts/DataAppendixScripts/</code>, permitindo documentar padrões de dados omissos e distribuições estatísticas para o Apêndice de Dados.</p>
+<p>O diretório <code>Output/</code> materializa a regra fundamental do descarte e regeneração de saídas preconizada pelo Protocolo TIER 4.0. Todos os produtos empíricos alocados nas subpastas <code>Output/Results/</code> (figuras e tabelas, por exemplo) e <code>Output/DataAppendixOutput/</code> (tabelas suplementares) devem ser passíveis de exclusão completa e regeneração íntegra a partir da reexecução dos scripts. Em contrapartida, ilustrações teóricas, diagramas metodológicos e infográficos autorais residem diretamente na raiz de <code>Output/</code>, configurando figuras conceituais estáticas para as quais se recomenda a atribuição de identificadores digitais permanentes próprios, como as ilustrações do presente artigo. Essa diferenciação protege os testes de reprodução contra a perda inadvertida de diagramas metodológicos concebidos fora do fluxo de dados.</p>
+<p>A arquitetura do projeto completa-se com as camadas dedicadas à comunicação científica, à infraestrutura computacional e à governança de agentes. O manuscrito é redigido de forma modular no diretório <code>Article/</code>, no qual documentos Quarto (<code>qmd</code>) ou RMarkdown (<code>Rmd</code>) integram narrativa e código. Os arquivos de configuração de contêineres e scripts de inicialização residem em <code>docker/</code>, enquanto a pasta <code>.agents/</code> abriga os manuais operacionais (<em>skills</em>) que instruem modelos de linguagem sobre as regras de imutabilidade e integridade do repositório. Cada uma dessas pastas inclui um arquivo <code>README.md</code> explicativo, transformando a navegação do projeto em uma experiência de aprendizado contínuo para o pesquisador. Para orientações procedimentais detalhadas e regras de curadoria interna de cada etapa, consulte o <code>README.md</code> correspondente no interior de suas respectivas pastas.</p>
 </section>
-<section id="espectro-de-reprodutibilidade-em-três-níveis" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="espectro-de-reprodutibilidade-em-três-níveis"><span class="header-section-number">3.2</span> Espectro de Reprodutibilidade em Três Níveis</h2>
-<p>O ARTE 2.0 acomoda distintos graus de maturidade técnica por meio de um espectro de adoção incremental:</p>
-<ol type="1">
-<li><strong>Reprodutibilidade Mínima (Sem Git / Sem Docker):</strong> Concentra-se na conformidade estrutural orientada pelo Protocolo TIER 4.0, na documentação padronizada por pastas (<code>README.md</code>) e no depósito permanente em repositórios abertos (OSF ou Zenodo).</li>
-<li><strong>Reprodutibilidade Adequada (Com Git, Quarto e Lockfiles):</strong> Incorpora controle de versão distribuído via Git/GitHub, redação dinâmica em Quarto, isolamento de dependências (<code>renv.lock</code> para R; <code>requirements.txt</code> para Python) e publicação em comando único via <code>quarto publish gh-pages</code>.</li>
-<li><strong>Reprodutibilidade Completa (Conteinerizada e em Nuvem):</strong> Encapsula o sistema operacional, interpretadores, fontes e distribuição LaTeX em contêineres Docker, viabilizando compilação em lote sem interface gráfica (<em>headless</em>) e desenvolvimento interativo no navegador via Dev Containers e MyBinder.</li>
-</ol>
+<section id="sec-adoption-levels" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="sec-adoption-levels"><span class="header-section-number">3.2</span> Níveis de adoção da reprodutibilidade</h2>
+<p>A adoção de padrões rigorosos de reprodutibilidade enfrenta com frequência a barreira da complexidade técnica de ferramentas avançadas de desenvolvimento de software. A exigência simultânea de controle de versão, redação dinâmica e conteinerização tende a sobrecarregar pesquisadores em formação, estimulando a resistência inicial a práticas de CA <span class="citation" data-cites="wilson2017 kathawalla2021">(<a href="references.html#ref-kathawalla2021" role="doc-biblioref">Kathawalla et al., 2021</a>; <a href="references.html#ref-wilson2017" role="doc-biblioref">Wilson et al., 2017</a>)</span>. Para contornar esse obstáculo, o ARTE organiza a transição metodológica em um espectro gradual de maturidade computacional estruturado em três níveis de adesão (<a href="#fig-adoption-levels" class="quarto-xref">Figura&nbsp;<span>3.2</span></a>).</p>
+<div id="fig-adoption-levels" class="quarto-float quarto-figure quarto-figure-left anchored" alt="Espectro dos níveis de adoção da reprodutibilidade no ARTE, divididos em Nível 1 Mínima, Nível 2 Adequada e Nível 3 Completa.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-adoption-levels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../Output/roadmap1.jpg" class="img-fluid figure-img" style="width:100.0%" alt="Espectro dos níveis de adoção da reprodutibilidade no ARTE, divididos em Nível 1 Mínima, Nível 2 Adequada e Nível 3 Completa.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-adoption-levels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3.2: Níveis de adoção da reprodutibilidade computacional no framework ARTE. Ilustração disponível em: <a href="https://doi.org/10.5281/zenodo.24328133">https://doi.org/10.5281/zenodo.24328133</a>
+</figcaption>
+</figure>
+</div>
+<p>O Nível 1 (Reprodutibilidade Mínima) atende a pesquisadores, discentes e docentes que utilizam softwares estatísticos operados por interface gráfica, prescindindo do domínio de Git ou Docker. O pesquisador obtém a estrutura do template por meio de download em arquivo compactado (ZIP), utilizando o ramo <code>template-clean</code> para iniciar sua investigação. A prática concentra-se na organização disciplinada das pastas segundo o Protocolo TIER 4.0, na redação detalhada de manuais <code>README.md</code> que descrevem versões de programas, etapas operacionais de cliques ou relatórios comentados com dados encapsulados, advindos de softwares como JASP ou jamovi. Ao final, o pesquisador pode depositar esses artefatos organizados e documentados em repositórios como Zenodo ou OSF e obter um DOI permanente.</p>
+<p>O Nível 2 (Reprodutibilidade Adequada) direciona-se a pesquisadores que já incorporaram o controle de versão distribuído às suas rotinas de trabalho. Nesse estágio, o projeto passa a ser gerenciado via Git e GitHub ou GitLab, eliminando cópias dispersas de arquivos e estabelecendo um histórico auditável de alterações. O manuscrito migra para documentos dinâmicos em Quarto ou RMarkdown (<code>Article/</code>), nos quais códigos em R, Python, Julia, HTML, Markdown ou LaTeX conectam-se diretamente à narrativa textual. As dependências analíticas são registradas em arquivos de travamento (<code>renv.lock</code> para R e <code>requirements.txt</code> para Python, por exemplo), e a publicação da versão interativa do artigo é realizada de forma direta no GitHub Pages, Quarto Pub, Vercel ou Netlify.</p>
+<p>O Nível 3 (Reprodutibilidade Completa) consolida a independência em relação ao ambiente local de execução, sendo voltado a pesquisadores, equipes de pesquisa e pareceristas que exigem estabilidade computacional rigorosa entre sistemas operacionais. O ambiente conteinerizado isola o sistema operacional, linguagens de programação, pacotes, compiladores de sistema e fontes tipográficas do LaTeX por meio de contêineres Docker. Essa configuração viabiliza a realização de auditorias em um único comando, em que o manuscrito é recompilado a partir do zero em um ambiente isolado. Adicionalmente, o nível disponibiliza interfaces interativas duplas no navegador (RStudio Server e JupyterLab, por exemplo) e execução direta em nuvem via MyBinder e GitHub Codespaces, dispensando instalações locais na máquina do pesquisador ou parecerista. Instruções passo a passo sobre a implementação prática de cada nível de maturidade e seus requisitos operacionais encontram-se descritas no <code>README.md</code> principal do repositório.</p>
+</section>
+<section id="sec-workflow-audit" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="sec-workflow-audit"><span class="header-section-number">3.3</span> Fluxo de trabalho diário e auditoria</h2>
+<p>A operacionalização prática do ARTE 2.0 fundamenta-se na distinção funcional entre o ambiente de produção cotidiana e o ambiente de encapsulamento final. Na condução da pesquisa, a adesão a padrões reprodutíveis não deve impor atritos técnicos desnecessários à rotina do autor. O template organiza esse percurso ao separar o espaço de desenvolvimento ativo (em que códigos, análises e seções textuais são iterados continuamente) dos momentos formais de consolidação e auditoria do projeto. Essa separação assegura que o pesquisador usufrua de flexibilidade em suas tarefas analíticas diárias sem comprometer o rigor da verificação final.</p>
+<p>No ambiente de produção cotidiana, o desenvolvimento do estudo beneficia-se da especificação de Dev Containers (<code>.devcontainer/</code>). Ao abrir o repositório em editores modernos como o VS Code (ou variantes voltadas à ciência de dados, como o Positron), a extensão dedicada detecta os arquivos de configuração e inicializa automaticamente o ambiente Linux conteinerizado. O pesquisador passa a trabalhar de forma integrada em uma interface visual completa, manipulando scripts em R ou Python, acompanhando a compilação contínua do manuscrito com atualização em tempo real (<code>quarto preview</code>) e gerenciando o versionamento no Git, com interpretadores e bibliotecas já instalados sem necessidade de intervenções manuais no sistema operacional hospedeiro.</p>
+<p>A etapa de encapsulamento e auditoria periódica ocorre de forma automatizada por meio de pontos de checagem ao longo da investigação. Para simplificar esse processo, o ARTE 2.0 disponibiliza interfaces unificadas de controle: o launcher interativo <code>arte.bat</code> no Windows e o arquivo <code>Makefile</code> em estações macOS e Linux. Ao concluir etapas relevantes da pesquisa ou antes de submissões formais, o autor reconstrói a imagem localmente (<code>arte.bat</code> opção 6 ou <code>make docker-build</code>), incorporando as novas rotinas e dados tratados. Em seguida, aciona a auditoria (<code>arte.bat</code> opção 1 ou <code>make docker-audit</code>), que executa a compilação integral e sem interface gráfica via Quarto em contêiner isolado, exportando a documentação completa para a pasta <code>docs/</code>. Parâmetros operacionais e atalhos de terminal encontram-se detalhados no <code>README.md</code> principal e na pasta <code>docker/</code>.</p>
+<p>Para avaliadores e pareceristas de periódicos, essa estrutura viabiliza modalidades acessíveis de verificação empírica sem custos de configuração local. O auditor pode disparar a compilação completa em um único comando, instanciar estações interativas duplas no navegador (RStudio Server na porta 8787 e JupyterLab na porta 8888 via <code>arte.bat</code> opção 4) ou realizar testes em nuvem em um clique via MyBinder ou GitHub Codespaces. Essa delimitação explícita entre a produção de rotinas e sua validação computacional em lote estabelece, ademais, o ambiente de contenção ideal para a atuação segura de agentes de IA, tema detalhado na <a href="04_agentic_ai.html" class="quarto-xref"><span>Seção 4</span></a>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list" style="display: none">
+<div id="ref-blischak2019" class="csl-entry" role="listitem">
+Blischak, J. D., Carbonetto, P., &amp; Stephens, M. (2019). Creating and Sharing Reproducible Research Code the Workflowr Way. <em>F1000Research</em>, <em>8</em>, 1749. <a href="https://doi.org/10.12688/f1000research.20843.1">https://doi.org/10.12688/f1000research.20843.1</a>
+</div>
+<div id="ref-domingos2021" class="csl-entry" role="listitem">
+Domingos, A., &amp; Batista, I. R. (2021). A map for transparency and replicability in empirical social science: the TIER Protocol. <em>Revista Política Hoje</em>, <em>30</em>(1), 40–86. <a href="https://doi.org/10.51359/1808-8708.2021.245776">https://doi.org/10.51359/1808-8708.2021.245776</a>
+</div>
+<div id="ref-kathawalla2021" class="csl-entry" role="listitem">
+Kathawalla, U.-K., Silverstein, P., &amp; Syed, M. (2021). Easing Into Open Science: A Guide for Graduate Students and Their Advisors. <em>Collabra: Psychology</em>, <em>7</em>(1), 18684. <a href="https://doi.org/10.1525/collabra.18684">https://doi.org/10.1525/collabra.18684</a>
+</div>
+<div id="ref-peikert2021a" class="csl-entry" role="listitem">
+Peikert, A., Van Lissa, C. J., &amp; Brandmaier, A. M. (2021). Reproducible <span>Research</span> in <span>R</span>: <span>A Tutorial</span> on <span>How</span> to <span>Do</span> the <span>Same Thing More Than Once</span>. <em>Psych</em>, <em>3</em>(4), 836–867. <a href="https://doi.org/10.3390/psych3040053">https://doi.org/10.3390/psych3040053</a>
+</div>
+<div id="ref-rogers2025" class="csl-entry" role="listitem">
+Rogers, P., &amp; Limongi, R. (2025). Open <span>Science</span> in <span>Three Acts</span>: <span>Foundations</span>, <span>Practice</span>, and <span>Implementation</span> - <span>Third Act</span>. <em>BAR - Brazilian Administration Review</em>, <em>22</em>(3), e250162. <a href="https://doi.org/10.1590/1807-7692bar2025250162">https://doi.org/10.1590/1807-7692bar2025250162</a>
+</div>
+<div id="ref-vanlissa2021" class="csl-entry" role="listitem">
+Van Lissa, C. J., Brandmaier, A. M., Brinkman, L., Lamprecht, A.-L., Peikert, A., Struiksma, M. E., &amp; Vreede, B. M. I. (2021). <span>WORCS</span>: <span>A</span> Workflow for Open Reproducible Code in Science. <em>Data Science</em>, <em>4</em>(1), 29–49. <a href="https://doi.org/10.3233/DS-210031">https://doi.org/10.3233/DS-210031</a>
+</div>
+<div id="ref-visentin2025" class="csl-entry" role="listitem">
+Visentin, L., Munaron, L., &amp; Ruffinatti, F. A. (2025). Structuring Data Analysis Projects in the <span>Open Science</span> Era with <span>Kerblam</span>! <em>F1000Research</em>, <em>14</em>, 88. <a href="https://doi.org/10.12688/f1000research.157325.2">https://doi.org/10.12688/f1000research.157325.2</a>
+</div>
+<div id="ref-wilkinson2016" class="csl-entry" role="listitem">
+Wilkinson, M. D., Dumontier, M., Aalbersberg, Ij. J., Appleton, G., Axton, M., Baak, A., Blomberg, N., Boiten, J.-W., Da Silva Santos, L. B., Bourne, P. E., Bouwman, J., Brookes, A. J., Clark, T., Crosas, M., Dillo, I., Dumon, O., Edmunds, S., Evelo, C. T., Finkers, R., … Mons, B. (2016). The <span>FAIR Guiding Principles</span> for Scientific Data Management and Stewardship. <em>Scientific Data</em>, <em>3</em>(1), 160018. <a href="https://doi.org/10.1038/sdata.2016.18">https://doi.org/10.1038/sdata.2016.18</a>
+</div>
+<div id="ref-wilson2017" class="csl-entry" role="listitem">
+Wilson, G., Bryan, J., Cranston, K., Kitzes, J., Nederbragt, L., &amp; Teal, T. K. (2017). Good Enough Practices in Scientific Computing. <em>PLOS Computational Biology</em>, <em>13</em>(6), e1005510. <a href="https://doi.org/10.1371/journal.pcbi.1005510">https://doi.org/10.1371/journal.pcbi.1005510</a>
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -847,8 +912,8 @@ Figura&nbsp;3.1: Anatomia de Pastas do ARTE 2.0
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../Article/04_empirical_demo.html" class="pagination-link" aria-label="Demonstrações Empíricas">
-        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Demonstrações Empíricas</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../Article/04_agentic_ai.html" class="pagination-link" aria-label="Pesquisa Assistida por IA">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Pesquisa Assistida por IA</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

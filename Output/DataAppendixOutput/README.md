@@ -2,10 +2,10 @@
 
 ## Visão Geral
 
-O diretório `DataAppendixOutput` destina-se ao armazenamento dos produtos finais de documentação que integram o Apêndice de Dados. Deve haver correspondência biunívoca estrita entre os elementos exibidos no Apêndice de Dados do manuscrito e os arquivos depositados nessa pasta:
+O diretório `DataAppendixOutput` armazena os produtos finais de documentação que integram o Apêndice de Dados. Deve haver correspondência um a um entre os elementos exibidos no Apêndice de Dados do manuscrito e os arquivos depositados nessa pasta:
 
-- Cada elemento analítico ou gráfico constante no Apêndice de Dados deve originar-se de um arquivo específico localizado nesse diretório.
-- Cada arquivo contido nesse diretório deve corresponder a conteúdo efetivamente aproveitado na documentação do apêndice.
+- Cada elemento analítico ou gráfico apresentado no Apêndice de Dados deve originar-se de um arquivo específico localizado nesse diretório.
+- Cada arquivo contido nesse diretório deve corresponder a conteúdo utilizado na documentação do apêndice.
 
 ## Estrutura do Diretório
 

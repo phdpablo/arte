@@ -2,7 +2,7 @@
 
 ## Visão Geral
 
-O diretório `Data` armazena todas as bases de dados do projeto de pesquisa. Estruturado em estrita conformidade com o **Protocolo TIER 4.0**, esse diretório assegura a separação clara e auditável entre dados brutos, estados intermediários e bases prontas para análise por meio de três subpastas dedicadas.
+O diretório `Data` armazena todas as bases de dados do projeto de pesquisa. Organizado segundo o **Protocolo TIER 4.0**, esse diretório separa dados brutos, estados intermediários e bases prontas para análise por meio de três subpastas dedicadas.
 
 ## Estrutura do Diretório
 
@@ -14,7 +14,7 @@ O diretório `Data` armazena todas as bases de dados do projeto de pesquisa. Est
    - **Finalidade**: Armazena bases temporárias ou pontos de checagem (*checkpoints*) gerados ao longo de pipelines de processamento (por exemplo, junções intermediárias, coletas brutas via web scraping ou conciliações temporárias).
 3. **AnalysisData/**
    - **Finalidade**: Armazena as bases finais prontas para modelagem, resultantes dos scripts de processamento. Todas as rotinas analíticas devem consumir dados exclusivamente dessa pasta.
-   - **Apêndice de Dados (Opcional)**: Documentação suplementar facultativa quando o dicionário de variáveis (*codebook*) de entrada e os scripts de processamento já forem minuciosamente autoexplicativos.
+   - **Apêndice de Dados (Opcional)**: Documentação suplementar facultativa quando o dicionário de variáveis (*codebook*) de entrada e os scripts de processamento já documentarem os procedimentos necessários.
 
 ## Diretrizes Fundamentais
 

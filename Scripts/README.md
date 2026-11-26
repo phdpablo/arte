@@ -2,7 +2,7 @@
 
 ## Visão Geral
 
-O diretório `Scripts` reúne todos os códigos computacionais responsáveis pelo processamento de dados, estimação de modelos e geração dos resultados da pesquisa. Os arquivos encontram-se estruturados em subpastas funcionais segundo as diretrizes do **Protocolo TIER 4.0**. A organização rigorosa e a documentação dessa camada são essenciais para assegurar a reprodutibilidade computacional e a verificação independente em diferentes linguagens de programação.
+O diretório `Scripts` reúne todos os códigos computacionais responsáveis pelo processamento de dados, estimação de modelos e geração dos resultados da pesquisa. Os arquivos estão organizados em subpastas funcionais segundo as diretrizes do **Protocolo TIER 4.0**. A organização e a documentação dos scripts permitem acompanhar o processamento e verificar os resultados em diferentes linguagens de programação.
 
 ## Estrutura do Diretório
 
@@ -19,8 +19,8 @@ O diretório `Scripts` reúne todos os códigos computacionais responsáveis pel
 ## Diretrizes Fundamentais
 
 - **Paradigma de Programação Funcional**: Estrutura-se a lógica computacional preferencialmente por meio de funções puras, com entradas e saídas explícitas e manipulação imutável de dados, evitando a mutação de variáveis no ambiente global.
-- **Modularidade**: Segregam-se as etapas da pesquisa em scripts dedicados, evitando concentrar todas as tarefas (limpeza, modelagem e gráficos) em um único arquivo extenso.
-- **Resolução Estrita de Caminhos Relativos**: Empregam-se invariavelmente caminhos relativos à raiz do projeto (por exemplo, `Data/InputData/whoqol.csv`), sendo vedado o uso de caminhos absolutos atrelados a sistemas operacionais específicos.
+- **Modularidade**: Separam-se as etapas da pesquisa em scripts dedicados, evitando concentrar todas as tarefas (limpeza, modelagem e gráficos) em um único arquivo extenso.
+- **Resolução Estrita de Caminhos Relativos**: Empregam-se caminhos relativos à raiz do projeto (por exemplo, `Data/InputData/whoqol.csv`), sendo vedado o uso de caminhos absolutos atrelados a sistemas operacionais específicos.
 - **Guias de Estilo**:
   - **Código em R**: Segue as convenções do [Tidyverse Style Guide](https://style.tidyverse.org/) (auditado com `styler` ou `lintr`).
   - **Código em Python**: Segue as diretrizes da [PEP 8](https://peps.python.org/pep-0008/) (formatado via `ruff` ou `black`).
