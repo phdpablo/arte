@@ -220,7 +220,7 @@ set "BASE_IP=127.0.0."
 set "IP_SUFFIX=1"
 
 :findip_rstudio
-netstat -an | find "%BASE_IP%!IP_SUFFIX!:8787" > nul
+netstat -an | find "LISTENING" | find "%BASE_IP%!IP_SUFFIX!:8787" > nul
 if not errorlevel 1 (
   set /a IP_SUFFIX+=1
   if !IP_SUFFIX! gtr 254 (
@@ -275,7 +275,7 @@ set "BASE_IP=127.0.0."
 set "IP_SUFFIX=1"
 
 :findip_jupyter
-netstat -an | find "%BASE_IP%!IP_SUFFIX!:8888" > nul
+netstat -an | find "LISTENING" | find "%BASE_IP%!IP_SUFFIX!:8888" > nul
 if not errorlevel 1 (
   set /a IP_SUFFIX+=1
   if !IP_SUFFIX! gtr 254 (
@@ -330,7 +330,7 @@ set "BASE_IP=127.0.0."
 set "IP_SUFFIX=1"
 
 :findip_dev
-netstat -an | find "%BASE_IP%!IP_SUFFIX!:8787" > nul
+netstat -an | find "LISTENING" | find "%BASE_IP%!IP_SUFFIX!:8787" > nul
 if not errorlevel 1 (
   set /a IP_SUFFIX+=1
   if !IP_SUFFIX! gtr 254 (
@@ -340,7 +340,7 @@ if not errorlevel 1 (
   )
   goto findip_dev
 )
-netstat -an | find "%BASE_IP%!IP_SUFFIX!:8888" > nul
+netstat -an | find "LISTENING" | find "%BASE_IP%!IP_SUFFIX!:8888" > nul
 if not errorlevel 1 (
   set /a IP_SUFFIX+=1
   if !IP_SUFFIX! gtr 254 (
@@ -436,8 +436,7 @@ if "%INTERACTIVE%"=="1" (
   pause
   goto menu
 )
-endlocal
-exit /b %EXIT_CODE%
+endlocal & exit /b %EXIT_CODE%
 
 :do_exit
 endlocal

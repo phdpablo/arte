@@ -1,0 +1,13 @@
+# ==============================================================================
+# ARTE 2.0 - Cross-Platform Line Ending Rules (Windows / macOS / Linux)
+# ==============================================================================
+# Preserve LF for POSIX shell scripts, Makefiles, and Dockerfiles so Linux
+# containers and WSL never fail with CRLF (\r) syntax errors.
+*.sh text eol=lf
+Makefile text eol=lf
+Dockerfile text eol=lf
+Dockerfile.* text eol=lf
+*.dockerfile text eol=lf
+
+# Preserve CRLF for Windows batch launchers
+*.bat text eol=crlf
