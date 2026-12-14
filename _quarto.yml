@@ -3,108 +3,93 @@ language:
   crossref-ch-prefix: "Seção"
   crossref-sec-prefix: "Seção"
 project: # https://quarto.org/docs/projects/quarto-projects.html
-  type: book # Specifies this project is a book format.
+  type: book
   execute-dir: project
-  # if change this key, maybe you have a problem with the structure output
-  output-dir: docs # Directory where the rendered output files will be placed.
-  # not change this key if you want to deploy in GitHub Pages
+  output-dir: docs # Do not change if deploying to GitHub Pages
   render:
     - index.qmd
     - Article/*.qmd
   #pre-render:
-    #- jupyter nbconvert --execute --to notebook --inplace Scripts/AnalysisScripts/demo_python.ipynb
-resources: # https://quarto.org/docs/projects/quarto-projects.html#project-resources
-  # List of directories containing files needed for rendering (e.g., data, scripts).
-  # These are copied to the output directory.
+    #- jupyter nbconvert --execute --to notebook --inplace Scripts/AnalysisScripts/seu_notebook.ipynb
+resources:
   - Data/
   - Output/
   - Scripts/
-execute: # https://quarto.org/docs/computations/execution-options.html
-  freeze: false # Prevent stale freeze cache from breaking assets across multi-format renders.
-  warning: false # Prevent R code chunk warnings from appearing in the output.
+execute:
+  freeze: false
+  warning: false
 book: # https://quarto.org/docs/books/index.html
-  #google-analytics: "G-2MWSHLX73Q" # replace with your Google Analytics tracking ID or remove this line
-  favicon: cover.jpg # edit or exclude this image/line
-  title: "Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis" # edit your title
-  subtitle: "Operacionalizando o Framework ARTE via Skills para Agentes de IA" # edit your subtitle
-  output-file: "ARTE" # edit your output file name
-  author: "Pablo Rogers e Ricardo Limongi" # edit your name
-  date: today # https://quarto.org/docs/reference/dates.html
-  date-format: long # Format for displaying the date (e.g., "August 8, 2024").
-  doi: 10.17605/OSF.IO/NJDQ5 # put your DOI
-  cover-image: cover.jpg # edit ou exclude this image
-  downloads: pdf # https://quarto.org/docs/books/book-output.html#reader-tools
-  # Adds a button to download the document as a PDF.
-  reader-mode: true # Enables a distraction-free reading mode.
-  sidebar: # Configuration for the website navigation sidebar.
-    align: left # Aligns the sidebar to the left side of the page.
-    collapse-level: 1 # Level of headings to initially collapse in the sidebar.
-  page-footer: # https://quarto.org/docs/reference/formats/html.html#appearance
-  # edit or exclude this footer
-    left: <a href="https://www.phdpablo.com">por Pablo Rogers</a> # Content for the left side of the footer.
-    right: Este artigo foi desenvolvido com <a href="https://quarto.org/">Quarto</a> # Content for the right side of the footer.
-  site-url: "https://phdpablo.github.io/arte/" # edit your site URL
-  # The base URL where the website will be published.
-  repo-url: "https://github.com/phdpablo/arte/" # edit your repo URL
-  # Link to the source code repository for this project.
-  sharing: [twitter, facebook, linkedin] # edit or exclude this sharing
-  # Enables sharing buttons for specified social media platforms.
-  open-graph: true # Generates Open Graph metadata for better social media previews.
-  
-  chapters: # https://quarto.org/docs/books/book-structure.html
-    - index.qmd # The main landing page of the book/website.
-    - Article/01_intro.qmd # Introduction chapter.
-    - Article/02_background.qmd # Theoretical background and synthesis of the Three Acts.
-    - Article/03_architecture.qmd # ARTE 2.0 architecture and adoption protocol.
-    - Article/04_agentic_ai.qmd # AI-assisted research and the ARTE agent skill.
-    - Article/05_empirical_demo.qmd # Empirical demonstration and dual-audience design.
-    - Article/06_conclusion.qmd # Conclusion and governance agenda.
-    - Article/references.qmd # References/Bibliography page.
+  favicon: cover.jpg # Replace or remove if not using a custom cover
+  title: "Título do Artigo" # Edit your title
+  subtitle: "Subtítulo do Artigo (Opcional)" # Edit or remove
+  output-file: "artigo" # Output PDF file name (docs/artigo.pdf)
+  author: "Nome do(a) Autor(a)" # Edit author(s)
+  date: today
+  date-format: long
+  #doi: 10.xxxx/xxxxx # Uncomment and add your DOI when available
+  cover-image: cover.jpg # Replace or remove
+  downloads: pdf
+  reader-mode: true
+  sidebar:
+    align: left
+    collapse-level: 1
+  page-footer:
+    left: "Template ARTE 2.0" # Edit footer left text
+    right: Este artigo foi desenvolvido com <a href="https://quarto.org/">Quarto</a>
+  #site-url: "https://<usuario>.github.io/<repositorio>/" # Edit your GitHub Pages URL
+  #repo-url: "https://github.com/<usuario>/<repositorio>/" # Edit your repository URL
+  sharing: [twitter, facebook, linkedin]
+  open-graph: true
 
-bibliography: Article/references.bib # https://quarto.org/docs/authoring/citations.html
-# File containing the bibliographic references in BibTeX format.
-csl: Article/Citation/apa7th.csl # Citation Style Language (CSL) defining the citation format (APA 7th ed.).
-# Bundled styles in Article/Citation/: ABNT, APA 7th, Chicago, Harvard, IEEE, MLA, Vancouver, etc.
-# Discover more styles at: https://www.zotero.org/styles
+  chapters:
+    - index.qmd
+    - Article/01_intro.qmd
+    - Article/02_background.qmd
+    - Article/03_methods.qmd
+    - Article/04_results.qmd
+    - Article/05_conclusion.qmd
+    - Article/references.qmd
 
-format: # https://quarto.org/docs/reference/formats/html.html
-  html: # Configuration for HTML output format.
-    title-block-style: none # Hides the default title block, using custom styling.
-    toc: true # Includes a table of contents in the HTML output.
-    collapse: true # Allows collapsing/expanding sections in the TOC.
-    html-math-method: mathjax # Uses MathJax to render mathematical equations.
-    code-link: true # Adds a button to copy code chunks to the clipboard.
-    theme: # https://quarto.org/docs/output-formats/html-themes.html
-    # See more theme options at: https://quarto.org/docs/output-formats/html-themes.html
-      light: flatly # Light color theme for the website.
-      dark: darkly # Dark color theme for the website.
-    number-sections: true # Adds section numbers to headings.
-    link-external-newwindow: true # Opens external links in a new browser tab.
-    fig-width: 5 # Default width (in inches) for figures in HTML output.
-    fig-height: 5 # Default height (in inches) for figures in HTML output.
-    fig-align: left # Default horizontal alignment for figures (left, center, right).
-  
-  pdf: # https://quarto.org/docs/reference/formats/pdf.html
-    documentclass: article # LaTeX document class to use for PDF output.
-    papersize: A4 # Paper size for the PDF.
-    top-level-division: section # Treats top-level headings (e.g., # Header) as \section{} in LaTeX.
-    geometry: # Page margins and dimensions for the PDF.
-      - paperwidth=8.27in # Width of the paper.
-      - paperheight=11.69in # Height of the paper.
-      - left=1.25in # Left margin.
-      - textwidth= 5.25in # Width of the text block.
-      - top=1.00in # Top margin.
-      - textheight=8.25in # Height of the text block.
-    toc: false # Disables the table of contents in the PDF output.
-    colorlinks: true # Colors hyperlinks in the PDF instead of using boxes.
-    link-citations: true # Links citations in the PDF.
-    linkcolor: blue # Colors hyperlink links in the PDF.
-    citecolor: blue # Colors citation links in the PDF.
-    fig-width: 5 # Default width (in inches) for figures in PDF output.
-    fig-height: 5 # Default height (in inches) for figures in PDF output.
-    fig-align: left # Default horizontal alignment for figures in PDF.
-    keep-tex: false # Keeps the intermediate .tex file generated during PDF creation.
-    fig-pos: "H" # Keep figures strictly in-place below their respective headings
-    tbl-colwidths: auto # Automatically fit tables within text margins in PDF
+bibliography: Article/references.bib
+csl: Article/Citation/apa7th.csl # Bundled styles in Article/Citation/: ABNT, APA, Chicago, Harvard, IEEE, MLA, Vancouver, etc.
 
-editor: source # Sets the default editor mode to source (WYSIWYG) in RStudio.
+format:
+  html:
+    title-block-style: none
+    toc: true
+    collapse: true
+    html-math-method: mathjax
+    code-link: true
+    theme:
+      light: flatly
+      dark: darkly
+    number-sections: true
+    link-external-newwindow: true
+    fig-width: 5
+    fig-height: 5
+    fig-align: left
+
+  pdf:
+    documentclass: article
+    papersize: A4
+    top-level-division: section
+    geometry:
+      - paperwidth=8.27in
+      - paperheight=11.69in
+      - left=1.25in
+      - textwidth= 5.25in
+      - top=1.00in
+      - textheight=8.25in
+    toc: false
+    colorlinks: true
+    link-citations: true
+    linkcolor: blue
+    citecolor: blue
+    fig-width: 5
+    fig-height: 5
+    fig-align: left
+    keep-tex: false
+    fig-pos: "H"
+    tbl-colwidths: auto
+
+editor: source

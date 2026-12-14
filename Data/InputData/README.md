@@ -6,20 +6,17 @@ O diretório `InputData` armazena as bases de dados brutas e originais empregada
 
 ## Estrutura do Diretório
 
-### 1. Bases de Dados Brutas do Projeto Demonstrativo
+### 1. Bases de Dados Brutas da Pesquisa
 
-Nesse artigo metodológico, o diretório abriga dois conjuntos de dados utilizados nas demonstrações empíricas do artigo (`Article/05_empirical_demo.qmd`):
+Deposite nesta pasta os arquivos de dados primários coletados ou extraídos para o seu estudo (por exemplo: `dados_brutos.csv`, `questionario.xlsx`, `serie_historica.parquet`).
 
-- **`whoqol.csv` (Demonstração 1: CFA em R)**: Microdados empíricos do instrumento WHOQOL-Bref (*World Health Organization Quality of Life*), contemplando 26 itens psicométricos avaliados em escala Likert e distribuídos em quatro domínios de qualidade de vida (Físico, Psicológico, Relações Sociais e Meio Ambiente). Essa base é consumida diretamente na modelagem de Análise Fatorial Confirmatória via pacote `lavaan` em linguagem R.
-- **`diamonds.csv` (Demonstração 2: Visualização em Python)**: Base de dados reunindo registros e atributos de cerca de 54 mil diamantes (quilate, qualidade do corte, escala de cor, claridade, dimensões físicas e preço de mercado). Esse conjunto de dados é consumido pelo caderno interativo `Scripts/AnalysisScripts/demo_python.ipynb` para demonstrar a interoperabilidade com Python, sumarizações estatísticas e geração de painéis gráficos.
-
-> **Flexibilidade de Adoção (Template Clean):**  
-> Para a condução de novas pesquisas empíricas ou ao utilizar o ramo `template-clean`, os arquivos `whoqol.csv` e `diamonds.csv` devem ser substituídos pelas bases de dados primárias da respectiva investigação, acompanhados da atualização correspondente dos livros de códigos e guias de fontes em `Metadata/`.
+> **Boas Práticas ao Iniciar o Projeto:**  
+> Sempre que incluir um novo arquivo de microdados em `InputData/`, registre sua proveniência e seu dicionário de variáveis (*codebook*) na subpasta `Metadata/`.
 
 ### 2. Metadados e Livros de Códigos (`Metadata/`)
 
-- **Finalidade**: Documentar a proveniência dos dados, contexto institucional de coleta e dicionários de variáveis (*codebooks*, como o `codebook_whoqol.csv`).
-- **Conteúdo**: Reúne guias com referências das fontes primárias, definições conceituais de variáveis, unidades de medida e esquemas de codificação para valores omissos ou categorias discretas.
+- **Finalidade**: Documentar a proveniência dos dados, contexto institucional de coleta e dicionários de variáveis (*codebooks*, por exemplo `codebook_dados.csv`).
+- **Conteúdo**: Reúne o guia de fontes (diretamente no `Metadata/README.md`) com referências das fontes primárias, definições conceituais de variáveis, unidades de medida e esquemas de codificação para valores omissos ou categorias discretas.
 
 ## Diretrizes Fundamentais
 

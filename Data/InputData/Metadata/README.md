@@ -2,27 +2,27 @@
 
 ## Visão Geral
 
-O diretório `Metadata` reúne a documentação sobre as fontes de dados primárias e os respectivos arquivos brutos depositados em `Data/InputData/`. No padrão do ARTE 2.0, **este próprio `README.md` cumpre o papel do Guia de Fontes de Dados (*Data Sources Guide*)** previsto no **Protocolo TIER 4.0**, centralizando a proveniência das bases e as instruções sobre os *codebooks*. Essas informações sustentam a transparência e a auditabilidade do processo investigativo.
+O diretório `Metadata` reúne a documentação sobre as fontes de dados primárias e os respectivos arquivos brutos depositados em `Data/InputData/`. No padrão do ARTE 2.0, **este próprio `README.md` cumpre o papel do Guia de Fontes de Dados (*Data Sources Guide*)** previsto no **Protocolo TIER 4.0**, centralizando a proveniência das bases e as instruções sobre os *codebooks* sem duplicar arquivos. Essas informações sustentam a transparência e a auditabilidade do processo investigativo.
 
 ## Estrutura do Diretório
 
-### 1. Livros de Códigos (*Codebooks*) do Projeto Demonstrativo
+### 1. Livros de Códigos (*Codebooks*)
 
-Nesse compêndio, a documentação das variáveis é disponibilizada em formato tabular aberto (`.csv`), estruturada em colunas padronizadas (`position_in_data;code_name;variable_label;measure_level;value_labels`):
+Recomenda-se disponibilizar a documentação das variáveis em formato tabular aberto (`.csv`), estruturada em colunas padronizadas (`position_in_data;code_name;variable_label;measure_level;value_labels`), por exemplo `codebook_base_principal.csv`.
 
-- **`codebook_whoqol.csv` (Demonstração 1: CFA em R)**: Dicionário de variáveis da base `whoqol.csv`. Especifica a posição ordinal das colunas, os códigos identificadores (`ID`, `Q1` a `Q26`), a formulação textual de cada item do instrumento WHOQOL-Bref, o nível de mensuração psicométrica (`nominal` e `ordinal`) e os rótulos das categorias em escala Likert de 5 pontos (`1.0=Very poor | ... | 5.0=Very good`).
-- **`codebook_diamonds.csv` (Demonstração 2: Visualização em Python)**: Dicionário de variáveis da base `diamonds.csv`. Especifica as 10 variáveis do conjunto de dados (`carat`, `cut`, `color`, `clarity`, `depth`, `table`, `price`, `x`, `y`, `z`), os níveis de mensuração (`scale` e `ordinal`) e os intervalos numéricos ou ordenações de categorias válidas.
-
-> **Flexibilidade de Adoção (Template Clean):**  
-> Para a condução de novas pesquisas empíricas ou ao utilizar o ramo `template-clean`, os arquivos de dicionário demonstrativos devem ser substituídos pelos *codebooks* das novas bases primárias inseridas em `InputData/`. O esquema tabular adotado serve de modelo de referência para manter os metadados legíveis por humanos e simultaneamente auditáveis por rotinas computacionais.
+- **Colunas recomendadas:** posição ordinal da coluna, nome exato da variável no arquivo bruto, rótulo descritivo completo, nível de mensuração (`nominal`, `ordinal`, `scale`) e catálogo de categorias ou intervalos válidos.
+- **Legibilidade dupla:** o esquema tabular aberto mantém os metadados legíveis por humanos e simultaneamente auditáveis por rotinas computacionais e agentes de IA.
 
 ### 2. Guia de Fontes de Dados (*Data Sources Guide*) e Contexto Institucional
 
-No ARTE 2.0, esta seção do `README.md` atua diretamente como o Guia de Fontes de Dados da pasta `InputData/`, reunindo a origem institucional, metodológica e legal dos microdados brutos:
+No ARTE 2.0, esta seção do `README.md` atua diretamente como o Guia de Fontes de Dados da pasta `InputData/`, reunindo a origem institucional, metodológica e legal dos microdados brutos sem necessidade de um arquivo separado.
 
-- **`whoqol.csv`**: Microdados empíricos anonimizados do instrumento WHOQOL-Bref (*World Health Organization Quality of Life*, 26 itens, $N = 1.243$). Arquivo em CSV delimitado por ponto e vírgula (`;`), codificação UTF-8, acompanhado por `codebook_whoqol.csv`.
-- **`diamonds.csv`**: Conjunto público de precificação de diamantes distribuído originalmente pelo pacote `ggplot2` (53.940 observações e 10 variáveis), empregado nas demonstrações em Python. Arquivo em CSV delimitado por vírgula (`,`), codificação UTF-8, acompanhado por `codebook_diamonds.csv`.
-- **Em novos projetos (`template-clean`)**: substitua os registros acima pela identificação dos repositórios de custódia primária, URLs ou DOIs de proveniência, datas de extração, termos de licenciamento, restrições ético-legais (LGPD/CEP) e parâmetros amostrais das novas coletas.
+Ao adicionar suas bases em `Data/InputData/`, documente abaixo para cada arquivo:
+
+- **Nome do arquivo e codebook associado:** ex. `base_principal.csv` (`codebook_base_principal.csv`).
+- **Instituição / fonte primária e URL ou DOI:** onde os dados foram obtidos e a data de extração.
+- **População, amostra e cobertura temporal:** escopo empírico dos registros.
+- **Licenciamento e aspectos ético-legais:** termos de uso, anonimização, aprovação em Comitê de Ética (CEP) ou restrições da LGPD/GDPR.
 
 ## Diretrizes Fundamentais
 

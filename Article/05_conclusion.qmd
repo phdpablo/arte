@@ -1,0 +1,3 @@
+# Considerações Finais {#sec-conclusion}
+
+Esta seção é um espaço reservado para sintetizar as contribuições do estudo, discutir suas limitações e delinear recomendações para pesquisas futuras. Ao concluir o manuscrito, execute a auditoria de reprodutibilidade (`quarto render`, `make docker-audit` ou `docker\arte.bat audit`) para validar a compilação limpa em HTML e PDF antes da submissão ou do depósito em servidor de preprints [@rogers2025].

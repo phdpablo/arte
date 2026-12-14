@@ -10,6 +10,7 @@
 COMPOSE_FILE = docker/docker-compose.yml
 -include docker/.env
 ARTE_IMAGE ?= phdpablo/arte:2.0
+export ARTE_IMAGE
 
 # Interactive default help
 help:
@@ -55,22 +56,22 @@ clean:
 # Docker Commands (Level 2)
 # -----------------------------------------------------------------------------
 docker-dev:
-	ARTE_IMAGE=$(ARTE_IMAGE) docker compose -f $(COMPOSE_FILE) up -d dev
+	docker compose -f $(COMPOSE_FILE) up -d dev
 	@echo "Dev service running: RStudio at http://127.0.0.1:8787 | Jupyter at http://127.0.0.1:8888/lab"
 
 docker-rstudio:
-	ARTE_IMAGE=$(ARTE_IMAGE) docker compose -f $(COMPOSE_FILE) up -d rstudio
+	docker compose -f $(COMPOSE_FILE) up -d rstudio
 	@echo "RStudio Server running: http://127.0.0.1:8787"
 
 docker-jupyter:
-	ARTE_IMAGE=$(ARTE_IMAGE) docker compose -f $(COMPOSE_FILE) up -d jupyter
+	docker compose -f $(COMPOSE_FILE) up -d jupyter
 	@echo "JupyterLab running: http://127.0.0.1:8888/lab"
 
 docker-audit:
-	ARTE_IMAGE=$(ARTE_IMAGE) docker compose -f $(COMPOSE_FILE) --profile audit run --rm audit
+	docker compose -f $(COMPOSE_FILE) --profile audit run --rm audit
 
 docker-down:
-	ARTE_IMAGE=$(ARTE_IMAGE) docker compose -f $(COMPOSE_FILE) down
+	docker compose -f $(COMPOSE_FILE) down
 
 docker-build:
 	docker build -t $(ARTE_IMAGE) -f docker/Dockerfile .

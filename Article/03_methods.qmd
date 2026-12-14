@@ -1,0 +1,3 @@
+# Metodologia {#sec-methods}
+
+Esta seção é um espaço reservado para descrever a amostra, a coleta e o tratamento dos dados, o desenho empírico e os procedimentos estatísticos ou computacionais adotados. Em conformidade com o Protocolo TIER 4.0 e o framework ARTE 2.0 [@limongi2025b; @rogers2025], mantenha os microdados originais inalterados em `Data/InputData/`, documente as variáveis em `Data/InputData/Metadata/`, concentre as rotinas de limpeza em `Scripts/ProcessingScripts/` e salve as bases tratadas em `Data/AnalysisData/`.

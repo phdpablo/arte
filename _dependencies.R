@@ -18,3 +18,6 @@
 
 library(downlit)
 library(xml2)
+library(knitr)
+library(rmarkdown)
+library(here)

@@ -20,7 +20,7 @@ O diretório `Scripts` reúne todos os códigos computacionais responsáveis pel
 
 - **Paradigma de Programação Funcional**: Estrutura-se a lógica computacional preferencialmente por meio de funções puras, com entradas e saídas explícitas e manipulação imutável de dados, evitando a mutação de variáveis no ambiente global.
 - **Modularidade**: Separam-se as etapas da pesquisa em scripts dedicados, evitando concentrar todas as tarefas (limpeza, modelagem e gráficos) em um único arquivo extenso.
-- **Resolução Estrita de Caminhos Relativos**: Empregam-se caminhos relativos à raiz do projeto (por exemplo, `Data/InputData/whoqol.csv`), sendo vedado o uso de caminhos absolutos atrelados a sistemas operacionais específicos.
+- **Resolução Estrita de Caminhos Relativos**: Empregam-se caminhos relativos à raiz do projeto (por exemplo, `Data/InputData/dados_brutos.csv`), sendo vedado o uso de caminhos absolutos atrelados a sistemas operacionais específicos.
 - **Guias de Estilo**:
   - **Código em R**: Segue as convenções do [Tidyverse Style Guide](https://style.tidyverse.org/) (auditado com `styler` ou `lintr`).
   - **Código em Python**: Segue as diretrizes da [PEP 8](https://peps.python.org/pep-0008/) (formatado via `ruff` ou `black`).

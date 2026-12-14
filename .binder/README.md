@@ -14,8 +14,8 @@ Ao contrário do diretório `docker/` (concebido para o desenvolvimento ativo no
 
 - **Efemeridade e Não-Persistência**: As sessões instanciadas no MyBinder possuem caráter temporário (com duração de até aproximadamente 12 horas e encerramento após períodos de inatividade), destinando-se à verificação e validação do artigo científico publicado.
 - **Runtime Pré-Compilado**: A receita herda da imagem pré-construída `phdpablo/arte:binder`, evitando que o cluster do MyBinder restaure dezenas de bibliotecas de R, Python ou LaTeX a partir do zero a cada inicialização.
-- **Navegação**: A interface padrão abre no **JupyterLab**, onde se pode executar cadernos em Python (`Scripts/AnalysisScripts/demo_python.ipynb`), rodar rotinas em R via `IRkernel` ou acionar o ícone do **RStudio** no Launcher para abrir uma sessão completa do RStudio Server em nova aba via `jupyter-rsession-proxy`.
-- **Verificação via Terminal**: Para verificar a execução do artigo no contêiner em nuvem, abre-se um terminal e executa-se `quarto render`, inspecionando-se os produtos sincronizados em `docs/` (`docs/index.html` e `docs/ARTE.pdf`).
+- **Navegação**: A interface padrão abre no **JupyterLab**, onde se pode executar cadernos em Python (`Scripts/AnalysisScripts/`), rodar rotinas em R via `IRkernel` ou acionar o ícone do **RStudio** no Launcher para abrir uma sessão completa do RStudio Server em nova aba via `jupyter-rsession-proxy`.
+- **Verificação via Terminal**: Para verificar a execução do artigo no contêiner em nuvem, abre-se um terminal e executa-se `quarto render`, inspecionando-se os produtos sincronizados em `docs/` (`docs/index.html` e o PDF compilado).
 - **Acesso em 1 Clique**:
-  Aciona-se o badge a seguir para inicializar a sessão interativa:  
-  [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/phdpablo/arte/main)
+  Após publicar seu repositório no GitHub, atualize o link abaixo apontando para `<seu-usuario>/<seu-repositorio>/<ramo>`:  
+  `[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/<seu-usuario>/<seu-repositorio>/main)`

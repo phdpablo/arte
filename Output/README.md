@@ -13,10 +13,7 @@ Em conformidade com o **Protocolo TIER 4.0** e as diretrizes de governança do f
 
 ### 1. Ativos Visuais Autorais e Diagramas Conceituais (Raiz)
 
-Armazena as ilustrações que integram o texto teórico e metodológico, concebidas externamente às rotinas de estimação estatística:
-
-- **`arte-folders.jpg`**: Diagrama da anatomia de pastas e governança do framework ARTE 2.0 (exibido em `Article/03_architecture.qmd` e no `README.md` principal);
-- **`roadmap1.jpg` e `roadmap2.jpg`**: Ilustrações conceituais do roteiro metodológico e do espectro progressivo de maturidade e adoção da reprodutibilidade científica (exibidas no `README.md` principal).
+Armazena ilustrações conceituais que integram o texto teórico e metodológico, concebidas externamente às rotinas de estimação estatística (por exemplo, diagramas teóricos, modelos conceituais ou esquemas de desenho de pesquisa).
 
 > **Diretriz de Preservação:** Esses arquivos integram o material visual autoral da pesquisa e não derivam de código analítico. Devem ser preservados no controle de versão e mantidos durante auditorias de reprodução.
 
@@ -24,8 +21,8 @@ Armazena as ilustrações que integram o texto teórico e metodológico, concebi
 
 Subpasta dedicada exclusivamente aos produtos gerados pelas análises de dados e exibidos no artigo:
 
-- **`Figures/`**: Gráficos e figuras derivados dos dados (como `fig-cfa-model.png`, gerado em R, e os painéis de `fig-diamonds-*.png`, gerados em Python);
-- **`Tables/`**: Tabelas numéricas de modelos, parâmetros e índices de ajuste (como `tbl-cfa-parameters.csv`), exportadas via rotinas computacionais.
+- **`Figures/`**: Gráficos e figuras derivados dos dados (por exemplo, `fig-modelo.png`, `fig-dispersao.png`), gerados via R ou Python;
+- **`Tables/`**: Tabelas numéricas de modelos, parâmetros e estatísticas descritivas (por exemplo, `tbl-descritivas.csv`, `tbl-regressao.csv`), exportadas via rotinas computacionais.
 
 > **Regra de Ouro TIER 4.0:** Todo conteúdo dentro de `Results/` é **100% descartável**. A execução de `quarto render` ou `docker/arte.bat audit` deve ser capaz de recriar integralmente todos os arquivos dessa subpasta a partir dos dados limpos em `Data/AnalysisData/`.
 
@@ -40,7 +37,7 @@ Subpasta destinada aos artefatos de documentação suplementar gerados pelas rot
 
 - **Separação por Origem**: É vedado alocar figuras geradas por scripts diretamente na raiz de `Output/`, assim como é vedado depositar diagramas conceituais desenhados manualmente dentro de `Results/` ou `DataAppendixOutput/`. Essa fronteira preserva a integridade dos testes automatizados de reprodução.
 - **Auditoria de Reprodutibilidade Limpa**: Para testar a reprodutibilidade dos resultados empíricos, excluem-se unicamente os conteúdos de `Output/Results/` e `Output/DataAppendixOutput/`. A reconstituição bem-sucedida desses artefatos via pipeline de execução comprova a integridade computacional da pesquisa.
-- **Convenções de Nomenclatura**: Nomes de arquivos analíticos em `Results/` adotam formato padronizado compatível com os rótulos de *chunks* do Quarto (`fig-cfa-model.png`, `tbl-diamonds-summary.csv`).
+- **Convenções de Nomenclatura**: Nomes de arquivos analíticos em `Results/` adotam formato padronizado compatível com os rótulos de *chunks* do Quarto (por exemplo, `fig-modelo.png`, `tbl-resultados.csv`).
 
 ## Recursos Adicionais
 

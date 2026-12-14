@@ -1,13 +1,10 @@
 # =============================================================================
-# ARTE 2.0 - Python Dependencies for Reproducible Research
+# ARTE 2.0 - Python Dependencies (Clean Template)
 # =============================================================================
-# Core packages for data processing, analysis, and visualization (Demo 2 / TIER 4.0)
-pandas==3.1.0
-matplotlib==3.11.2
-seaborn==0.13.2
-tabulate==0.10.0
+# Add your project's analytical packages below (e.g., pandas, numpy, matplotlib,
+# seaborn, statsmodels, scikit-learn) and pin versions for reproducibility.
 
-# Jupyter runtime and notebook execution for Quarto (pre-render & embed)
+# Core Jupyter runtime for Quarto Python chunks and notebook embedding
 jupyter==1.1.1
 jupyterlab==4.6.5
 jupyterhub==5.2.1

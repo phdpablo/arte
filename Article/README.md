@@ -10,18 +10,17 @@ Com o sistema de publicação científica [Quarto](https://quarto.org/), o manus
 
 ### 1. Capítulos do Manuscrito
 
-Nesse projeto de demonstração metodológica, os capítulos estão organizados nos seguintes arquivos `.qmd`:
-- `00_abstract.qmd`: Resumo executivo em português e inglês (incorporado à página inicial `index.qmd`);
+Neste template limpo (`template-clean-pt`), o manuscrito adota a divisão clássica IMRaD em arquivos `.qmd` numerados sequencialmente:
+- `00_abstract.qmd`: Resumo e palavras-chave (incorporado à página inicial `index.qmd`);
 - `01_intro.qmd`: Introdução e contextualização da pesquisa;
 - `02_background.qmd`: Fundamentação teórica e revisão da literatura;
-- `03_architecture.qmd`: Arquitetura do framework e protocolo de adoção;
-- `04_agentic_ai.qmd`: Camada de agentes de inteligência artificial e habilidades (*skills*);
-- `05_empirical_demo.qmd`: Demonstração empírica e rotinas analíticas integradas;
-- `06_conclusion.qmd`: Conclusões e considerações finais;
+- `03_methods.qmd`: Metodologia, dados e estratégia empírica;
+- `04_results.qmd`: Resultados empíricos e discussão;
+- `05_conclusion.qmd`: Considerações finais;
 - `references.qmd`: Página de ancoragem para renderização automática das referências bibliográficas (`::: {#refs} :::`).
 
-> **Flexibilidade de Estruturação (Template Clean):**  
-> A organização dos capítulos pode ser adaptada ao escopo de cada investigação. Ao iniciar uma nova pesquisa ou utilizar o ramo `template-clean`, o pesquisador pode adotar a divisão clássica de um artigo empírico (por exemplo: `00_abstract.qmd`, `01_intro.qmd`, `02_background.qmd`, `03_methods.qmd`, `04_results.qmd`, `05_conclusion.qmd` e `references.qmd`), bastando atualizar a lista correspondente na chave `chapters` do arquivo `_quarto.yml`.
+> **Flexibilidade de Estruturação:**  
+> A organização dos capítulos pode ser adaptada livremente ao escopo de cada investigação, bastando atualizar a lista correspondente na chave `chapters` do arquivo `_quarto.yml`.
 
 ### 2. Governança Bibliográfica e Estilos de Citação
 

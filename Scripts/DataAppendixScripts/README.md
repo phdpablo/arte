@@ -6,8 +6,7 @@ O diretório `DataAppendixScripts` reúne os scripts destinados a gerar a docume
 
 ## Estrutura do Diretório
 
-1. **`helpers.R`**: Funções puras de auxílio à visualização, cálculo descritivo e formatação tabular do apêndice de dados.
-2. **`models.R`**: Especificações formais de modelos estatísticos estruturais e latentes (como sintaxes do pacote `lavaan`), desacopladas dos scripts de análise principal.
+Aloque nesta pasta funções auxiliares reutilizáveis, definições de modelos desacopladas e rotinas destinadas ao Apêndice de Dados (por exemplo: `helpers.R`, `models.R` ou `data_appendix.py`).
 
 ## Diretrizes Fundamentais
 

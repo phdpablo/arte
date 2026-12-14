@@ -1,0 +1,11 @@
+# Resultados {#sec-results}
+
+Esta seção é um espaço reservado para a apresentação e discussão dos resultados empíricos. No ARTE 2.0 [@rogers2025], tabelas e figuras podem ser geradas diretamente por blocos executáveis em R ou Python (com `#| echo: false`) ou incorporadas de cadernos externos em `Scripts/AnalysisScripts/` via shortcode `embed`, mantendo cópias regeneráveis em `Output/Results/`.
+
+:::: {.content-visible when-format="html"}
+
+::: {.callout-note title="Exemplo de conteúdo exclusivo para a versão HTML" collapse="true"}
+Este bloco colapsável ilustra o padrão de dupla audiência do ARTE 2.0: ele aparece apenas no livro dinâmico em HTML e é suprimido automaticamente no PDF de submissão editorial via diretiva `unless-format="pdf"`ou `when-format="html"`. Utilize este espaço para detalhar o racional computacional e exibir código dobrado abaixo de suas tabelas e figuras.
+:::
+
+::::
