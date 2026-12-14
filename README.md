@@ -203,18 +203,19 @@ Requer o [Docker Desktop](https://www.docker.com/products/docker-desktop/) insta
      [0] Exit
    =============================================================================
    ```
-3. Digita-se `1` para disparar a auditoria de reprodutibilidade. O launcher aciona a imagem `phdpablo/arte:2.0` (caso ainda não exista no computador do usuário, o Docker efetua o download automático a partir do Docker Hub) e cria um contêiner isolado. No interior desse contêiner, executa-se o comando `quarto render`, compilando todo o compêndio a partir do zero. Concluída a compilação, o contêiner exporta a pasta `docs/` com todos os documentos gerados (versão web e PDF editorial) diretamente para o computador do pesquisador e se encerra com código de retorno 0.
-4. **Reconstrução da Imagem para o Próprio Artigo (Opção 6 - Build):**  
-   Ao executar a opção `1` diretamente a partir do repositório original, o contêiner compila e exporta a demonstração do artigo ARTE. Para aplicar o framework à própria investigação:
-   - O pesquisador insere seus dados em `Data/`, desenvolve rotinas em `Scripts/`, redige o manuscrito em `Article/` e atualiza seus manifestos de dependências (`renv.lock` e `requirements.txt`);
-   - Em seguida, seleciona-se a **opção `6` (`Rebuild Docker Image`)** no launcher `arte.bat` (ou executa-se `docker\arte.bat build` / `make docker-build`). O Docker reconstrói a imagem localmente a partir de `docker/Dockerfile`, integrando os novos dados, códigos e bibliotecas instaladas;
-   - Uma vez gerada a nova imagem, qualquer avaliador ou colega que receber o compêndio e acionar a opção `1` terá o manuscrito e os resultados da nova pesquisa compilados e exportados diretamente para a pasta `docs/`.
+3. Digita-se `1` para disparar a auditoria de reprodutibilidade. O launcher aciona a imagem base genérica `phdpablo/arte:2.0` (caso ainda não exista no computador do usuário, o Docker efetua o download automático a partir do Docker Hub), monta o repositório local em modo somente leitura (`:ro`), copia os arquivos do projeto para uma área isolada limpa dentro do contêiner (ignorando caches locais do host) e executa `quarto render` do zero. Concluída a compilação, o contêiner exporta a pasta `docs/` com todos os documentos gerados (versão web e PDF editorial) diretamente para o computador do pesquisador e se encerra com código de retorno 0.
+4. **Aplicação ao Próprio Artigo e Atualização da Imagem Base (Opção 6 - Build):**  
+   Como a imagem `phdpablo/arte:2.0` não embute arquivos específicos do manuscrito e audita diretamente o repositório local montado, o pesquisador pode inserir seus dados em `Data/`, desenvolver rotinas em `Scripts/`, redigir o manuscrito em `Article/` e acionar a **opção `1` (`Reproducibility Audit`)** imediatamente, sem precisar reconstruir a imagem a cada alteração de texto, código ou dados.
+   - A **opção `6` (`Rebuild Docker Image`)** no launcher `arte.bat` (ou `docker\arte.bat build` / `make docker-build`) é necessária **apenas** quando o projeto incorpora novas dependências de sistema, pacotes LaTeX ou bibliotecas R/Python nos manifestos (`renv.lock`, `requirements.txt` ou `docker/Dockerfile`) e o pesquisador deseja consolidar uma imagem base atualizada.
+   - **Publicação no próprio Docker Hub (`ARTE_IMAGE`):** por padrão, se nenhuma variável for definida, o `build` gera a imagem com o nome `phdpablo/arte:2.0` (adequado para uso local, mas que não permite `docker push` na conta de terceiros). Para publicar a imagem congelada da própria pesquisa no Docker Hub do autor, defina antes a variável `ARTE_IMAGE=<seu-usuario>/<seu-projeto>:1.0` (no terminal ou em `docker/.env`, arquivo ignorado pelo Git):
+     - No Windows (PowerShell): `$env:ARTE_IMAGE="seu-usuario/meu-artigo:1.0"; docker\arte.bat build` (e depois `docker push seu-usuario/meu-artigo:1.0`).
+     - No macOS / Linux: `make docker-build ARTE_IMAGE=seu-usuario/meu-artigo:1.0` (e depois `docker push seu-usuario/meu-artigo:1.0`).
 
 #### No macOS / Linux:
 Utiliza-se o `Makefile` a partir da raiz do repositório:
 ```bash
-make docker-audit   # Auditoria cega headless (quarto render)
-make docker-build   # Reconstroi a imagem Docker com os dados e scripts do proprio artigo
+make docker-audit   # Auditoria cega headless do projeto local montado em :ro (quarto render)
+make docker-build   # Reconstroi a imagem base local (opcional: ARTE_IMAGE=usuario/projeto:1.0)
 ```
 
 ---
@@ -246,12 +247,12 @@ O quadro a seguir relaciona, para as Opções B e C, os atalhos do launcher inte
 | Ação Pretendida | Windows (CLI / Batch) | macOS & Linux (`Makefile`) | Finalidade Operacional |
 | :--- | :--- | :--- | :--- |
 | **Menu Interativo** | `docker\arte.bat` (ou duplo-clique) | *(Utilizam-se os alvos abaixo)* | Exibe o menu numérico de opções no terminal |
-| **Auditoria Cega (Headless)** | `docker\arte.bat audit` (Opção 1) | `make docker-audit` | Compila o manuscrito para `docs/` e retorna código 0 |
+| **Auditoria Cega (Headless)** | `docker\arte.bat audit` (Opção 1) | `make docker-audit` | Monta o projeto local em `:ro`, compila para `docs/` e retorna código 0 |
 | **Servidor RStudio Dedicado** | `docker\arte.bat rstudio` (Opção 2) | `make docker-rstudio` | Inicia o RStudio Server na porta 8787 |
 | **Servidor JupyterLab Dedicado**| `docker\arte.bat jupyter` (Opção 3) | `make docker-jupyter` | Inicia o JupyterLab na porta 8888 |
 | **Ambiente Completo Dev** | `docker\arte.bat dev` (Opção 4) | `make docker-dev` | Inicia simultaneamente o RStudio e o JupyterLab |
 | **Parar Todos os Serviços** | `docker\arte.bat down` (Opção 5) | `make docker-down` | Encerra os contêineres preservando dados e caches |
-| **Reconstruir Imagem Docker** | `docker\arte.bat build` (Opção 6) | `make docker-build` | Recompila a imagem local com o código e dados do projeto |
+| **Reconstruir Imagem Base** | `docker\arte.bat build` (Opção 6) | `make docker-build` | Recompila a imagem base local ao adicionar novas dependências |
 
 ---
 

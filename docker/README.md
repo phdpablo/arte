@@ -8,7 +8,7 @@ Essa camada separa o ambiente de pesquisa das configurações do sistema operaci
 
 ## Estrutura do Diretório
 
-1. **`Dockerfile`**: Define a imagem base do projeto (`phdpablo/arte:2.0`), construída sobre a base `rocker/verse:4.5.2` com extensões para Python 3.12, Quarto CLI, IRkernel e TinyTeX.
+1. **`Dockerfile`**: Define a imagem base genérica do ambiente (`phdpablo/arte:2.0`), construída sobre `rocker/verse:4.5.2` com Python 3.12, Quarto CLI, IRkernel e TinyTeX, sem embutir arquivos específicos do manuscrito para permitir reutilização em qualquer projeto ou idioma.
 2. **`Dockerfile.binder`**: Receita de referência para a compilação da imagem pública `phdpablo/arte:binder`, utilizada no MyBinder.
 3. **`docker-compose.yml`**: Orquestrador multisserviço com suporte a quatro modos operacionais:
    - `dev`: Ambiente integrado de IDEs (RStudio Server na porta 8787 e JupyterLab na porta 8888);
@@ -23,7 +23,8 @@ Essa camada separa o ambiente de pesquisa das configurações do sistema operaci
 
 - **Persistência Seletiva e Mascaramento de Volumes**: O diretório raiz do projeto é montado bidirecionalmente em `/home/rstudio/project`. Volumes nomeados preservam `renv_cache`, `renv_library`, `texlive_data` e o ambiente virtual `/opt/venv`. O diretório `.venv` do host é mascarado no contêiner para prevenir inconsistências de binários entre Windows e Linux.
 - **Alocação Dinâmica de IPs de Loopback**: No Windows, o script `arte.bat` varre endereços de loopback disponíveis (`127.0.0.1`, `127.0.0.2`...), vinculando o contêiner ao primeiro IP livre e viabilizando a execução simultânea de múltiplos projetos ARTE sem conflito de portas.
-- **Auditoria de Reprodutibilidade**: O serviço `audit` compila o artigo a partir do zero em lote, sem dependência de interfaces gráficas, exportando os produtos para `docs/` e retornando mensagem sem erro em caso de êxito.
+- **Auditoria de Reprodutibilidade**: O serviço `audit` monta o repositório do projeto em modo somente leitura (`:ro`), copia os arquivos para uma área isolada limpa dentro do contêiner (ignorando caches locais do host), executa `quarto render` em lote sem interfaces gráficas e exporta os produtos finais para `docs/`. Dessa forma, a mesma imagem genérica `phdpablo/arte:2.0` audita tanto o ARTE quanto qualquer nova pesquisa derivada do template.
+- **Customização do Nome da Imagem (`ARTE_IMAGE`)**: Por padrão, os serviços utilizam `phdpablo/arte:2.0`. Caso o pesquisador reconstrua a imagem com novas dependências para publicá-la em sua própria conta do Docker Hub, deve definir `ARTE_IMAGE=<seu-usuario>/<seu-projeto>:1.0` (via variável de ambiente ou em `docker/.env`), evitando erro de permissão ao tentar enviar para `phdpablo/arte:2.0`.
 - **Procedimentos de Execução**:
   - *No Windows (Launcher):* Executa-se `docker\arte.bat` para acesso ao menu interativo, ou comandos diretos como `docker\arte.bat audit` (auditoria), `docker\arte.bat dev` (RStudio + Jupyter) e `docker\arte.bat down` (parada segura).
   - *No macOS / Linux (`Makefile`):* Utilizam-se os alvos do `Makefile` a partir da raiz do repositório (`make docker-audit`, `make docker-dev`, `make docker-rstudio`, `make docker-jupyter`, `make docker-down`).

@@ -8,6 +8,8 @@
         docker-dev docker-rstudio docker-jupyter docker-audit docker-down docker-build
 
 COMPOSE_FILE = docker/docker-compose.yml
+-include docker/.env
+ARTE_IMAGE ?= phdpablo/arte:2.0
 
 # Interactive default help
 help:
@@ -27,7 +29,7 @@ help:
 	@echo "    make docker-jupyter  - Start dedicated JupyterLab (port 8888)"
 	@echo "    make docker-audit    - Run 1-command headless blind reproducibility audit"
 	@echo "    make docker-down     - Stop running Docker containers preserving caches"
-	@echo "    make docker-build    - Rebuild Docker base image locally"
+	@echo "    make docker-build    - Rebuild Docker base image locally (override: ARTE_IMAGE=user/repo:1.0)"
 	@echo "============================================================================="
 
 # -----------------------------------------------------------------------------
@@ -53,22 +55,22 @@ clean:
 # Docker Commands (Level 2)
 # -----------------------------------------------------------------------------
 docker-dev:
-	docker compose -f $(COMPOSE_FILE) up -d dev
+	ARTE_IMAGE=$(ARTE_IMAGE) docker compose -f $(COMPOSE_FILE) up -d dev
 	@echo "Dev service running: RStudio at http://127.0.0.1:8787 | Jupyter at http://127.0.0.1:8888/lab"
 
 docker-rstudio:
-	docker compose -f $(COMPOSE_FILE) up -d rstudio
+	ARTE_IMAGE=$(ARTE_IMAGE) docker compose -f $(COMPOSE_FILE) up -d rstudio
 	@echo "RStudio Server running: http://127.0.0.1:8787"
 
 docker-jupyter:
-	docker compose -f $(COMPOSE_FILE) up -d jupyter
+	ARTE_IMAGE=$(ARTE_IMAGE) docker compose -f $(COMPOSE_FILE) up -d jupyter
 	@echo "JupyterLab running: http://127.0.0.1:8888/lab"
 
 docker-audit:
-	docker compose -f $(COMPOSE_FILE) --profile audit run --rm audit
+	ARTE_IMAGE=$(ARTE_IMAGE) docker compose -f $(COMPOSE_FILE) --profile audit run --rm audit
 
 docker-down:
-	docker compose -f $(COMPOSE_FILE) down
+	ARTE_IMAGE=$(ARTE_IMAGE) docker compose -f $(COMPOSE_FILE) down
 
 docker-build:
-	docker build -t phdpablo/arte:2.0 -f docker/Dockerfile .
+	docker build -t $(ARTE_IMAGE) -f docker/Dockerfile .

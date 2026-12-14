@@ -15,7 +15,7 @@ services:
   # MAIN SERVICE: Active Development (Dual IDE + Local Cache per Project)
   # ===========================================================================
   dev:
-    image: phdpablo/arte:2.0
+    image: ${ARTE_IMAGE:-phdpablo/arte:2.0}
     container_name: ${PROJECT_NAME:-arte}-dev
     ports:
       - "${RSTUDIO_IP:-127.0.0.1}:8787:8787"
@@ -60,7 +60,7 @@ services:
   # DEDICATED SERVICE: RStudio Server (Port 8787)
   # ===========================================================================
   rstudio:
-    image: phdpablo/arte:2.0
+    image: ${ARTE_IMAGE:-phdpablo/arte:2.0}
     container_name: ${PROJECT_NAME:-arte}-rstudio
     ports:
       - "${RSTUDIO_IP:-127.0.0.1}:8787:8787"
@@ -95,7 +95,7 @@ services:
   # DEDICATED SERVICE: JupyterLab (Port 8888)
   # ===========================================================================
   jupyter:
-    image: phdpablo/arte:2.0
+    image: ${ARTE_IMAGE:-phdpablo/arte:2.0}
     container_name: ${PROJECT_NAME:-arte}-jupyter
     ports:
       - "${RSTUDIO_IP:-127.0.0.1}:8888:8888"
@@ -129,20 +129,34 @@ services:
     restart: unless-stopped
 
   # ===========================================================================
-  # AUDIT SERVICE: Headless Compilation (For Reviewers, Editors, and CI/CD)
+  # AUDIT SERVICE: Headless Compilation (Project-Agnostic, Read-Only Host Mount)
   # ===========================================================================
   audit:
-    image: phdpablo/arte:2.0
+    image: ${ARTE_IMAGE:-phdpablo/arte:2.0}
     container_name: ${PROJECT_NAME:-arte}-audit
     volumes:
+      - ..:/workspace:ro
       - ../docs:/export/docs
+      - renv_cache:/renv/cache
+      - renv_library:/renv/library
+      - texlive_data:/home/rstudio/.TinyTeX
+      - python_venv:/opt/venv
+    environment:
+      - RENV_PATHS_CACHE=/renv/cache
+      - RENV_PATHS_LIBRARY=/renv/library
+      - QUARTO_PYTHON=/opt/venv/bin/python
     command: >
       /bin/sh -ec "
+      echo '[ARTE 2.0] Preparing clean isolated workspace from host repository...';
+      rm -rf /home/rstudio/project/* /home/rstudio/project/.[!.]* 2>/dev/null || true;
+      tar --exclude='./.venv' --exclude='./.quarto' --exclude='./docs' --exclude='./Adm' --exclude='Adm' --exclude='./docker/cache' --exclude='./.git' --exclude='./renv/library' --exclude='./renv/staging' -C /workspace -cf - . | tar -C /home/rstudio/project -xf -;
+      chown -R rstudio:rstudio /home/rstudio/project /renv /home/rstudio/.TinyTeX /opt/venv 2>/dev/null || true;
       echo '[ARTE 2.0] Running blind reproducibility audit (quarto render)...';
-      su rstudio -c 'quarto render';
+      su rstudio -c 'cd /home/rstudio/project && quarto render';
       test -d /export/docs;
       test -d /home/rstudio/project/docs;
       echo '[ARTE 2.0] Exporting compiled artifacts to docs/...';
+      rm -rf /export/docs/* /export/docs/.[!.]* 2>/dev/null || true;
       cp -a /home/rstudio/project/docs/. /export/docs/ 2>/dev/null || cp -r /home/rstudio/project/docs/* /export/docs/;
       chown -R rstudio:rstudio /export/docs 2>/dev/null || true;
       echo '[ARTE 2.0] Audit completed successfully!';

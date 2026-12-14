@@ -11,6 +11,12 @@ setlocal enabledelayedexpansion
 
 set "SCRIPT_DIR=%~dp0"
 set "COMPOSE_FILE=%SCRIPT_DIR%docker-compose.yml"
+if not defined ARTE_IMAGE if exist "%SCRIPT_DIR%.env" (
+  for /f "usebackq tokens=1,* delims==" %%a in ("%SCRIPT_DIR%.env") do (
+    if /i "%%a"=="ARTE_IMAGE" set "ARTE_IMAGE=%%b"
+  )
+)
+if not defined ARTE_IMAGE set "ARTE_IMAGE=phdpablo/arte:2.0"
 
 for %%i in ("%SCRIPT_DIR%..") do (
   set "PROJECT_DIR=%%~fi"
@@ -43,9 +49,10 @@ echo     rstudio   - Start RStudio Server (port 8787)
 echo     jupyter   - Start JupyterLab (port 8888)
 echo     dev       - Start full development environment (RStudio 8787 + JupyterLab 8888)
 echo     down      - Stop containers safely preserving data and caches (alias: stop)
-echo     build     - Rebuild Docker image locally (phdpablo/arte:2.0)
+echo     build     - Rebuild Docker image locally (default: phdpablo/arte:2.0)
 echo     help      - Display this help message (aliases: -h, --help)
 echo.
+echo   Optional env var: set ARTE_IMAGE=user/project:1.0 to build/use your own image.
 echo   Without arguments: Opens the interactive menu for user-friendly selection.
 echo =============================================================================
 exit /b 0
@@ -405,14 +412,15 @@ goto end_action
 :do_build
 echo.
 echo =============================================================================
-echo   Rebuilding official Docker image phdpablo/arte:2.0
+echo   Rebuilding Docker image: %ARTE_IMAGE%
+echo   (To publish to your own Docker Hub, set ARTE_IMAGE=user/project:1.0)
 echo =============================================================================
-docker build -t phdpablo/arte:2.0 -f "%SCRIPT_DIR%Dockerfile" "%PROJECT_DIR%"
+docker build -t "%ARTE_IMAGE%" -f "%SCRIPT_DIR%Dockerfile" "%PROJECT_DIR%"
 set "EXIT_CODE=%errorlevel%"
 
 if !EXIT_CODE! equ 0 (
   echo.
-  echo [SUCCESS] Image phdpablo/arte:2.0 rebuilt successfully!
+  echo [SUCCESS] Image %ARTE_IMAGE% rebuilt successfully!
 ) else (
   echo.
   echo [ERROR] Failed to build Docker image.

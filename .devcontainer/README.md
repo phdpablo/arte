@@ -17,4 +17,4 @@ Essa configuração viabiliza o desenvolvimento integrado nas IDEs baseadas no *
 - **Integridade do Versionamento (Git)**: O comando pós-inicialização (`postStartCommand`) cadastra a raiz de trabalho como diretório seguro (`safe.directory`), além de fixar `core.filemode false` e `core.autocrlf true`, prevenindo divergências de permissão de arquivos entre sistemas hospedeiros Windows e contêineres Linux.
 - **Procedimento de Inicialização**:
   - *No VS Code Local:* Abre-se a raiz do projeto e aciona-se `F1` > `Dev Containers: Reopen in Container` (ou aceita-se a notificação automática de reabertura).
-  - *No GitHub Codespaces:* Aciona-se o badge [Open in Codespaces](https://codespaces.new/phdpablo/arte?ref=new_infra) para instanciar a estação de trabalho completa no navegador.
+  - *No GitHub Codespaces:* Aciona-se o badge [Open in Codespaces](https://codespaces.new/phdpablo/arte?ref=main) para instanciar a estação de trabalho completa no navegador.

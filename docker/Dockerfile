@@ -6,7 +6,7 @@ FROM rocker/verse:4.5.2
 
 LABEL maintainer="Pablo Rogers <pablorogers@ufu.br>" \
       version="2.0.0" \
-      description="Container for the ARTE 2.0 executable research compendium."
+      description="Project-agnostic runtime image (R + Python + Quarto + TinyTeX) for ARTE 2.0 research compendiums."
 
 USER root
 
@@ -62,7 +62,7 @@ RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
     ln -sf /opt/venv/bin/* /usr/local/bin/
 
 # 6. Restore R dependencies via renv and register IRkernel
-RUN R -s -e "renv::restore()"
+RUN R -s -e "renv::restore(prompt = FALSE)"
 RUN R --vanilla -e "install.packages(c('IRkernel', 'languageserver', 'httpgd'), repos = 'https://p3m.dev/cran/latest'); IRkernel::installspec(user = FALSE)" || true
 
 # 7. Install and configure TinyTeX with required fonts and packages
@@ -84,11 +84,12 @@ COPY docker/jupyter_server_config.py /etc/jupyter/jupyter_server_config.py
 RUN cp /etc/jupyter/jupyter_server_config.py /home/rstudio/.jupyter/jupyter_server_config.py && \
     chown rstudio:rstudio /home/rstudio/.jupyter/jupyter_server_config.py
 
-# 9. Copy orchestration script and full compendium (Publication / Self-Contained mode)
+# 9. Copy entrypoint script and keep /home/rstudio/project empty (project files are mounted at runtime)
 COPY --chmod=755 docker/entrypoint.sh /usr/local/bin/entrypoint.sh
-RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh && chmod +x /usr/local/bin/entrypoint.sh
-
-COPY --chown=rstudio:rstudio . /home/rstudio/project
+RUN sed -i 's/\r$//' /usr/local/bin/entrypoint.sh && \
+    chmod +x /usr/local/bin/entrypoint.sh && \
+    rm -rf /home/rstudio/project/* /home/rstudio/project/.[!.]* && \
+    chown -R rstudio:rstudio /home/rstudio/project
 
 # Expose service ports: 8787 (RStudio Server) and 8888 (JupyterLab)
 EXPOSE 8787 8888
