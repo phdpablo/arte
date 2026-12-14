@@ -23,10 +23,10 @@ RUN rm -rf /home/rstudio/project && ln -sfn /home/rstudio /home/rstudio/project
 
 # Sync any additional project-specific Python/R dependencies declared in the study (delta only)
 USER root
-RUN if [ -f requirements.txt ]; then /opt/venv/bin/pip install --no-cache-dir -r requirements.txt; fi && \
-    if [ -f renv.lock ]; then R -s -e "options(renv.config.cache.symlinks = FALSE); options(repos = c(CRAN = 'https://p3m.dev/cran/__linux__/noble/latest')); renv::restore(prompt = FALSE)"; fi && \
-    chown -R rstudio:rstudio /renv /opt/venv /home/rstudio
+RUN if [ -f requirements.txt ]; then /opt/venv/bin/pip install --no-cache-dir -r requirements.txt; fi
 
 USER rstudio
+RUN if [ -f renv.lock ]; then R -s -e "options(renv.config.cache.symlinks = FALSE); options(repos = c(CRAN = 'https://p3m.dev/cran/__linux__/noble/latest')); renv::restore(prompt = FALSE)"; fi
+
 ENTRYPOINT []
 CMD ["jupyter", "lab", "--ip=0.0.0.0", "--no-browser"]
