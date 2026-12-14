@@ -176,8 +176,20 @@ def audit_tier(repo_dir):
     raw = repo_dir / 'Data/InputData'
     metadata = raw / 'Metadata'
     if raw.is_dir() and any(p.suffix.lower() in DATA_EXTS for p in raw.iterdir() if p.is_file()):
-        names = [p.name.lower() for p in metadata.rglob('*') if p.is_file()] if metadata.exists() else []
-        if not any('datasource' in n for n in names):
+        meta_files = [p for p in metadata.rglob('*') if p.is_file()] if metadata.exists() else []
+        names = [p.name.lower() for p in meta_files]
+        has_sources_guide = any('datasource' in n for n in names)
+        if not has_sources_guide:
+            for p in meta_files:
+                if p.name.lower() == 'readme.md':
+                    try:
+                        readme_text = p.read_text(encoding='utf-8-sig').lower()
+                        if 'data sources' in readme_text or 'fontes de dados' in readme_text:
+                            has_sources_guide = True
+                            break
+                    except (OSError, UnicodeError):
+                        pass
+        if not has_sources_guide:
             warnings.append('Data Sources Guide missing')
         if not any('codebook' in n or 'dictionary' in n for n in names):
             warnings.append('Codebook missing')

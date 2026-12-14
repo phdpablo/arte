@@ -73,6 +73,8 @@ ehthumbs.db
 # 7. Data Governance & Security Shield
 # ------------------------------------------------------------------------------
 # Protect sensitive, confidential, and large raw data (> 50 MB)
+.env
+.env.production
 *.pem
 *.key
 *.secret

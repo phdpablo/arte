@@ -1,21 +1,21 @@
-O presente documento constitui a versão executável do **ARTE 2.0: Article Reproducibility Template & Environment**. Esse compêndio atua simultaneamente como artigo científico autoexemplificador, protocolo instrucional e ambiente determinístico de pesquisa para pesquisadores humanos e agentes de IA.
+A reprodutibilidade computacional nas Ciências Sociais Aplicadas enfrenta barreiras operacionais decorrentes sobretudo da carência de literacia técnica para estruturar dados, códigos e ambientes de execução. O objetivo do presente artigo é apresentar a arquitetura do ARTE 2.0 (*Article Reproducibility Template & Environment*) e seu ecossistema de *agent skills*, demonstrando como a assistência supervisionada por agentes de inteligência artificial pode ser incorporada à rotina empírica. Concebido como artigo executável autoexemplificador, o projeto articula a organização de diretórios do Protocolo TIER 4.0, redação dinâmica em Quarto, controle de versão em Git e ambientes isolados via `renv`, ambientes virtuais Python, Docker e Dev Containers, estruturados em três níveis progressivos de adoção. Para orientar agentes de linguagem sem depender de pacotes fechados, o repositório reúne onze *skills* abertas em Markdown e YAML, coordenadas por quatro modos operacionais no `arte-protocol` e apoiadas por restrições ativas (*guardrails*). Duas demonstrações empíricas em R e Python ilustram uma proposta de arquitetura dupla a partir de um único arquivo-fonte: um manuscrito clássico em PDF para submissão e uma versão expandida em HTML com caixas colapsáveis de racional técnico abaixo dos outputs, incorporação de cadernos externos via `embed` e painéis visuais adaptáveis. Conclui-se que a mediação das *skills* reduz o atrito técnico e gera artefatos duráveis e auditáveis, enquanto o desenho metodológico e a supervisão crítica permanecem sob responsabilidade do pesquisador humano.
 
-A estrutura do projeto adota as diretrizes do **Protocolo TIER 4.0**, assegurando a segregação estrita entre dados brutos imutáveis (`Data/`), rotinas analíticas modulares (`Scripts/`), artefatos descartáveis (`Output/`) e o manuscrito dinâmico (`Article/`). Demonstra-se a interoperabilidade poliglota entre **R** e **Python**, a execução conteinerizada via **Docker** e **Dev Containers**, bem como a publicação simplificada em ambiente web por meio do **Quarto CLI** e do **MyBinder**.
+**Palavras-chave:** Ciência Aberta, Reprodutibilidade Computacional, Artigo Executável, Protocolo TIER 4.0, Agentes de IA, Agent Skills.
 
-**Palavras-chave:** Ciência Aberta, Reprodutibilidade Computacional, Quarto, Protocolo TIER 4.0, R, Python, Docker, Dev Containers, Agentes de IA, GitHub Pages.
+**Como citar o artigo:**
 
-**Como citar este compêndio:**
+Rogers, P., & Limongi, R. (2026). Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis: Operacionalizando o Framework ARTE via Skills para Agentes de IA [Preprint]. SciELO Preprints.
 
-Rogers, P., & Limongi, R. (2025). Open Science in Three Acts: Foundations, Practice, and Implementation. *BAR - Brazilian Administration Review*.
-
-::: {.content-visible unless-format="pdf"}
+::: {.content-visible when-format="html"}
 ```bibtex
-@article{rogers2025arte,
-  title = {Reproducible Article on How to Write Reproducible Articles: Operationalizing the ARTE Framework Through AI Agent Skill},
-  author = {Rogers, Pablo and Limongi, Ricardo},
-  year = {2026},
-  journal = {BAR - Brazilian Administration Review},
-  doi = {10.17605/OSF.IO/NJDQ5}
+@misc{rogers2026,
+  author       = {Rogers, Pablo and Limongi, Ricardo},
+  title        = {Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis: Operacionalizando o Framework ARTE via Skills para Agentes de IA},
+  year         = {2026},
+  publisher    = {SciELO Preprints},
+  note         = {Preprint},
+  doi          = {xxxx},
+  url          = {xxxx}
 }
 ```
 :::

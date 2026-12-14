@@ -89,6 +89,7 @@ O ARTE 2.0 permite adotar práticas de reprodutibilidade de forma progressiva. O
   - [Arquivamento em Repositórios Científicos e Preprints](#arquivamento-em-repositórios-científicos-e-preprints)
 - [Citação e Obras Vinculadas](#citação-e-obras-vinculadas)
 - [Licença](#licença)
+- [Declaração de Uso de Inteligência Artificial](#declaração-de-uso-de-inteligência-artificial)
 
 ---
 
@@ -430,3 +431,16 @@ A licença permite:
 Sob as seguintes condições:
 - **Atribuição**: conceder o crédito acadêmico apropriado, prover um link para a licença e indicar se foram realizadas alterações;
 - **NãoComercial**: não utilizar o material para finalidades comerciais.
+
+---
+
+## Declaração de Uso de Inteligência Artificial
+
+Em conformidade com as diretrizes de transparência e integridade científica (COPE e recomendações editoriais de Ciência Aberta), os autores declaram o emprego de ferramentas de Inteligência Artificial Generativa e agentes computacionais assistivos no desenvolvimento desse repositório e do manuscrito associado, restrito às seguintes finalidades:
+
+- **Documentação do repositório:** elaboração, estruturação e padronização dos arquivos `README.md`, guias operacionais, metadados e notas técnicas dos diretórios do projeto.
+- **Auxílio à programação e à análise computacional:** escrita, refatoração, formatação e depuração de scripts em R, cadernos Jupyter em Python, blocos executáveis em Quarto (`.qmd`) e scripts auxiliares de verificação estrutural.
+- **Engenharia de software, ambientes e conteinerização:** construção, diagnóstico e padronização da infraestrutura reprodutível, abrangendo gerenciamento de dependências (`renv` e ambientes virtuais Python), configurações de contêineres Docker (`Dockerfile`, `docker-compose.yml`), Dev Containers, MyBinder, automação via linha de comando (`Makefile` e `arte.bat`) e especificação dos manuais procedimentais das *agent skills* (`.agents/skills/`).
+- **Revisão textual e tradução:** apoio à revisão linguística e estilística do manuscrito em português, bem como suporte à tradução acadêmica para a versão em língua inglesa.
+
+Todas as etapas executadas com apoio de ferramentas de IA ocorreram sob supervisão direta dos autores (*scientist-in-the-loop*), com inspeção crítica, validação computacional e revisão integral de cada código, arquivo de configuração e trecho textual. A concepção intelectual, as escolhas metodológicas, a interpretação teórica e a responsabilidade integral pela veracidade, integridade e conteúdo final do projeto e do artigo pertencem exclusivamente aos autores.

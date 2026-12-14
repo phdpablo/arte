@@ -2,7 +2,7 @@
 
 ## Visão Geral
 
-O diretório `Metadata` reúne a documentação sobre as fontes de dados primárias e os respectivos arquivos brutos depositados em `Data/InputData/`. Essas informações são indispensáveis para a compreensão do contexto, da estrutura interna e do conteúdo das variáveis, sustentando a transparência e a auditabilidade do processo investigativo em estrita consonância com o **Protocolo TIER 4.0**.
+O diretório `Metadata` reúne a documentação sobre as fontes de dados primárias e os respectivos arquivos brutos depositados em `Data/InputData/`. No padrão do ARTE 2.0, **este próprio `README.md` cumpre o papel do Guia de Fontes de Dados (*Data Sources Guide*)** previsto no **Protocolo TIER 4.0**, centralizando a proveniência das bases e as instruções sobre os *codebooks*. Essas informações sustentam a transparência e a auditabilidade do processo investigativo.
 
 ## Estrutura do Diretório
 
@@ -16,10 +16,13 @@ Nesse compêndio, a documentação das variáveis é disponibilizada em formato 
 > **Flexibilidade de Adoção (Template Clean):**  
 > Para a condução de novas pesquisas empíricas ou ao utilizar o ramo `template-clean`, os arquivos de dicionário demonstrativos devem ser substituídos pelos *codebooks* das novas bases primárias inseridas em `InputData/`. O esquema tabular adotado serve de modelo de referência para manter os metadados legíveis por humanos e simultaneamente auditáveis por rotinas computacionais.
 
-### 2. Guia de Fontes de Dados e Contexto Institucional
+### 2. Guia de Fontes de Dados (*Data Sources Guide*) e Contexto Institucional
 
-- **Finalidade**: Detalhar a origem institucional, metodológica e legal dos microdados brutos.
-- **Conteúdo**: Identificação clara dos repositórios de custódia primária, endereços eletrônicos (URLs) ou DOIs de proveniência, datas de extração, termos de licenciamento e parâmetros amostrais das coletas.
+No ARTE 2.0, esta seção do `README.md` atua diretamente como o Guia de Fontes de Dados da pasta `InputData/`, reunindo a origem institucional, metodológica e legal dos microdados brutos:
+
+- **`whoqol.csv`**: Microdados empíricos anonimizados do instrumento WHOQOL-Bref (*World Health Organization Quality of Life*, 26 itens, $N = 1.243$). Arquivo em CSV delimitado por ponto e vírgula (`;`), codificação UTF-8, acompanhado por `codebook_whoqol.csv`.
+- **`diamonds.csv`**: Conjunto público de precificação de diamantes distribuído originalmente pelo pacote `ggplot2` (53.940 observações e 10 variáveis), empregado nas demonstrações em Python. Arquivo em CSV delimitado por vírgula (`,`), codificação UTF-8, acompanhado por `codebook_diamonds.csv`.
+- **Em novos projetos (`template-clean`)**: substitua os registros acima pela identificação dos repositórios de custódia primária, URLs ou DOIs de proveniência, datas de extração, termos de licenciamento, restrições ético-legais (LGPD/CEP) e parâmetros amostrais das novas coletas.
 
 ## Diretrizes Fundamentais
 
