@@ -420,25 +420,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p class="subtitle lead">Operacionalizando o Framework ARTE via Skills para Agentes de IA</p>
 <p class="author">Pablo Rogers e Ricardo Limongi</p>
 
-<p class="date">26 de novembro de 2026</p>
+<p class="date">14 de dezembro de 2026</p>
 </header>
 
 
 
 <section id="sec-abstract" class="level1 unnumbered">
 <h1 class="unnumbered">Resumo</h1><p><img src="cover.jpg" title="Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis" class="quarto-cover-image nolightbox img-fluid"></p>
-<p>O presente documento constitui a versão executável do <strong>ARTE 2.0: Article Reproducibility Template &amp; Environment</strong>. Esse compêndio atua simultaneamente como artigo científico autoexemplificador, protocolo instrucional e ambiente determinístico de pesquisa para pesquisadores humanos e agentes de IA.</p>
-<p>A estrutura do projeto adota as diretrizes do <strong>Protocolo TIER 4.0</strong>, assegurando a segregação estrita entre dados brutos imutáveis (<code>Data/</code>), rotinas analíticas modulares (<code>Scripts/</code>), artefatos descartáveis (<code>Output/</code>) e o manuscrito dinâmico (<code>Article/</code>). Demonstra-se a interoperabilidade poliglota entre <strong>R</strong> e <strong>Python</strong>, a execução conteinerizada via <strong>Docker</strong> e <strong>Dev Containers</strong>, bem como a publicação simplificada em ambiente web por meio do <strong>Quarto CLI</strong> e do <strong>MyBinder</strong>.</p>
-<p><strong>Palavras-chave:</strong> Ciência Aberta, Reprodutibilidade Computacional, Quarto, Protocolo TIER 4.0, R, Python, Docker, Dev Containers, Agentes de IA, GitHub Pages.</p>
-<p><strong>Como citar este compêndio:</strong></p>
-<p>Rogers, P., &amp; Limongi, R. (2025). Open Science in Three Acts: Foundations, Practice, and Implementation. <em>BAR - Brazilian Administration Review</em>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">@article</span>{<span class="ot">rogers2025arte</span>,</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {Reproducible Article on How to Write Reproducible Articles: Operationalizing the ARTE Framework Through AI Agent Skill},</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {Rogers, Pablo and Limongi, Ricardo},</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span> = {2026},</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">journal</span> = {BAR - Brazilian Administration Review},</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">doi</span> = {10.17605/OSF.IO/NJDQ5}</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A reprodutibilidade computacional nas Ciências Sociais Aplicadas enfrenta barreiras operacionais decorrentes sobretudo da carência de literacia técnica para estruturar dados, códigos e ambientes de execução. O objetivo do presente artigo é apresentar a arquitetura do ARTE 2.0 (<em>Article Reproducibility Template &amp; Environment</em>) e seu ecossistema de <em>agent skills</em>, demonstrando como a assistência supervisionada por agentes de inteligência artificial pode ser incorporada à rotina empírica. Concebido como artigo executável autoexemplificador, o projeto articula a organização de diretórios do Protocolo TIER 4.0, redação dinâmica em Quarto, controle de versão em Git e ambientes isolados via <code>renv</code>, ambientes virtuais Python, Docker e Dev Containers, estruturados em três níveis progressivos de adoção. Para orientar agentes de linguagem sem depender de pacotes fechados, o repositório reúne onze <em>skills</em> abertas em Markdown e YAML, coordenadas por quatro modos operacionais no <code>arte-protocol</code> e apoiadas por restrições ativas (<em>guardrails</em>). Duas demonstrações empíricas em R e Python ilustram uma proposta de arquitetura dupla a partir de um único arquivo-fonte: um manuscrito clássico em PDF para submissão e uma versão expandida em HTML com caixas colapsáveis de racional técnico abaixo dos outputs, incorporação de cadernos externos via <code>embed</code> e painéis visuais adaptáveis. Conclui-se que a mediação das <em>skills</em> reduz o atrito técnico e gera artefatos duráveis e auditáveis, enquanto o desenho metodológico e a supervisão crítica permanecem sob responsabilidade do pesquisador humano.</p>
+<p><strong>Palavras-chave:</strong> Ciência Aberta, Reprodutibilidade Computacional, Artigo Executável, Protocolo TIER 4.0, Agentes de IA, Agent Skills.</p>
+<p><strong>Como citar o artigo:</strong></p>
+<p>Rogers, P., &amp; Limongi, R. (2026). Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis: Operacionalizando o Framework ARTE via Skills para Agentes de IA [Preprint]. SciELO Preprints.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">rogers2026</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>       = {Rogers, Pablo and Limongi, Ricardo},</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>        = {Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis: Operacionalizando o Framework ARTE via Skills para Agentes de IA},</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>         = {2026},</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">publisher</span>    = {SciELO Preprints},</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span>         = {Preprint},</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">doi</span>          = {xxxx},</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span>          = {xxxx}</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 </section>
