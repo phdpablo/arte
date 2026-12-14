@@ -51,7 +51,6 @@ services:
       - HISTFILE=/home/rstudio/.local/.bash_history
     command: >
       /bin/sh -c "
-      chown -R rstudio:rstudio /renv /home/rstudio/.TinyTeX /opt/venv /home/rstudio/.config /home/rstudio/.local /home/rstudio/.rstudio /home/rstudio/.R /home/rstudio/.cache /home/rstudio/.jupyter /home/rstudio/.ipython /home/rstudio/project/.quarto 2>/dev/null || true;
       su rstudio -c '/opt/venv/bin/jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --ServerApp.token=\"\" --ServerApp.password=\"\" --notebook-dir=/home/rstudio/project' &
       exec /init
       "
@@ -87,8 +86,6 @@ services:
       - HISTFILE=/home/rstudio/.local/.bash_history
     command: >
       /bin/sh -c "
-      rm -rf /home/rstudio/project/.quarto/quarto-session-temp* 2>/dev/null || true;
-      chown -R rstudio:rstudio /renv /home/rstudio/.TinyTeX /opt/venv /home/rstudio/.config /home/rstudio/.rstudio /home/rstudio/.R /home/rstudio/.local /home/rstudio/.cache /home/rstudio/project/.quarto 2>/dev/null || true;
       exec /init
       "
     restart: unless-stopped
@@ -125,8 +122,6 @@ services:
       - HISTFILE=/home/rstudio/.local/.bash_history
     command: >
       /bin/sh -c "
-      rm -rf /home/rstudio/project/.quarto/quarto-session-temp* 2>/dev/null || true;
-      chown -R rstudio:rstudio /renv /home/rstudio/.TinyTeX /opt/venv /home/rstudio/.config /home/rstudio/.local /home/rstudio/.rstudio /home/rstudio/.R /home/rstudio/.cache /home/rstudio/.jupyter /home/rstudio/.ipython /home/rstudio/project/.quarto 2>/dev/null || true;
       exec su rstudio -c '/opt/venv/bin/jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --ServerApp.token=\"\" --ServerApp.password=\"\" --notebook-dir=/home/rstudio/project'
       "
     restart: unless-stopped
