@@ -87,4 +87,4 @@ Ao utilizar este template em sua pesquisa, cite a trilogia metodológica de refe
 
 ## Licença
 
-Template disponibilizado sob licença **Creative Commons Atribuição-NãoComercial 4.0 Internacional (CC BY-NC 4.0)** — consulte [LICENSE](LICENSE). Adapte a licença conforme as necessidades da sua pesquisa ao publicar seu próprio repositório.
+Template disponibilizado sob licença **Creative Commons Atribuição-NãoComercial 4.0 Internacional (CC BY-NC 4.0)** — consulte [LICENSE.md](LICENSE.md). Adapte a licença conforme as necessidades da sua pesquisa ao publicar seu próprio repositório.
