@@ -423,7 +423,7 @@ Ao utilizar o framework ARTE 2.0 como template em pesquisas empíricas, recomend
 
 ## Licença
 
-Esse projeto é disponibilizado sob os termos da licença **Creative Commons Atribuição-NãoComercial 4.0 Internacional (CC BY-NC 4.0)**. Consulte o arquivo [LICENSE](LICENSE) para obter o texto jurídico integral.
+Esse projeto é disponibilizado sob os termos da licença **Creative Commons Atribuição-NãoComercial 4.0 Internacional (CC BY-NC 4.0)**. Consulte o arquivo [LICENSE.md](LICENSE.md) para obter os termos completos.
 
 A licença permite:
 - **Compartilhar**: copiar e redistribuir o material em qualquer suporte ou formato;

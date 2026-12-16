@@ -11,8 +11,8 @@ project: # https://quarto.org/docs/projects/quarto-projects.html
   render:
     - index.qmd
     - Article/*.qmd
-  #pre-render:
-    #- jupyter nbconvert --execute --to notebook --inplace Scripts/AnalysisScripts/demo_python.ipynb
+  pre-render:
+    - jupyter nbconvert --execute --to notebook --inplace Scripts/AnalysisScripts/demo_python.ipynb
 resources: # https://quarto.org/docs/projects/quarto-projects.html#project-resources
   # List of directories containing files needed for rendering (e.g., data, scripts).
   # These are copied to the output directory.
@@ -31,12 +31,13 @@ book: # https://quarto.org/docs/books/index.html
   author: "Pablo Rogers e Ricardo Limongi" # edit your name
   date: today # https://quarto.org/docs/reference/dates.html
   date-format: long # Format for displaying the date (e.g., "August 8, 2024").
-  doi: 10.17605/OSF.IO/NJDQ5 # put your DOI
+  doi: xxxx # put your DOI
   cover-image: cover.jpg # edit ou exclude this image
   downloads: pdf # https://quarto.org/docs/books/book-output.html#reader-tools
   # Adds a button to download the document as a PDF.
   reader-mode: true # Enables a distraction-free reading mode.
   sidebar: # Configuration for the website navigation sidebar.
+    title: "ARTE 2.0" # Short title displayed above the left navigation sidebar.
     align: left # Aligns the sidebar to the left side of the page.
     collapse-level: 1 # Level of headings to initially collapse in the sidebar.
   page-footer: # https://quarto.org/docs/reference/formats/html.html#appearance
