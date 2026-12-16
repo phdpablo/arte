@@ -120,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta property="og:site_name" content="Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -306,7 +306,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis</a> 
+      <a href="./">ARTE 2.0</a> 
         <div class="sidebar-tools-main tools-wide">
     <a href="https://github.com/phdpablo/arte/" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
     <a href="./ARTE.pdf" title="Baixar PDF" class="quarto-navigation-tool px-1" aria-label="Baixar PDF"><i class="bi bi-file-pdf"></i></a>
@@ -402,15 +402,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Índice</h2>
-   
-  <ul>
-  <li><a href="#sec-abstract" id="toc-sec-abstract" class="nav-link active" data-scroll-target="#sec-abstract">Resumo</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis</h1></header>
 
@@ -420,14 +412,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p class="subtitle lead">Operacionalizando o Framework ARTE via Skills para Agentes de IA</p>
 <p class="author">Pablo Rogers e Ricardo Limongi</p>
 
-<p class="date">14 de dezembro de 2026</p>
+<p class="date">16 de dezembro de 2026</p>
 </header>
 
 
 
-<section id="sec-abstract" class="level1 unnumbered">
-<h1 class="unnumbered">Resumo</h1><p><img src="cover.jpg" title="Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis" class="quarto-cover-image nolightbox img-fluid"></p>
-<p>A reprodutibilidade computacional nas Ciências Sociais Aplicadas enfrenta barreiras operacionais decorrentes sobretudo da carência de literacia técnica para estruturar dados, códigos e ambientes de execução. O objetivo do presente artigo é apresentar a arquitetura do ARTE 2.0 (<em>Article Reproducibility Template &amp; Environment</em>) e seu ecossistema de <em>agent skills</em>, demonstrando como a assistência supervisionada por agentes de inteligência artificial pode ser incorporada à rotina empírica. Concebido como artigo executável autoexemplificador, o projeto articula a organização de diretórios do Protocolo TIER 4.0, redação dinâmica em Quarto, controle de versão em Git e ambientes isolados via <code>renv</code>, ambientes virtuais Python, Docker e Dev Containers, estruturados em três níveis progressivos de adoção. Para orientar agentes de linguagem sem depender de pacotes fechados, o repositório reúne onze <em>skills</em> abertas em Markdown e YAML, coordenadas por quatro modos operacionais no <code>arte-protocol</code> e apoiadas por restrições ativas (<em>guardrails</em>). Duas demonstrações empíricas em R e Python ilustram uma proposta de arquitetura dupla a partir de um único arquivo-fonte: um manuscrito clássico em PDF para submissão e uma versão expandida em HTML com caixas colapsáveis de racional técnico abaixo dos outputs, incorporação de cadernos externos via <code>embed</code> e painéis visuais adaptáveis. Conclui-se que a mediação das <em>skills</em> reduz o atrito técnico e gera artefatos duráveis e auditáveis, enquanto o desenho metodológico e a supervisão crítica permanecem sob responsabilidade do pesquisador humano.</p>
+<section id="sec-abstract" class="level1 unnumbered unlisted">
+<h1 class="unnumbered unlisted">Resumo</h1><p><img src="cover.jpg" title="Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis" class="quarto-cover-image nolightbox img-fluid"></p>
+<p>A reprodutibilidade computacional nas Ciências Sociais Aplicadas enfrenta barreiras operacionais decorrentes sobretudo da carência de letramento técnico para estruturar dados, códigos e ambientes de execução. O objetivo do presente artigo é apresentar a arquitetura do ARTE 2.0 (<em>Article Reproducibility Template &amp; Environment</em>) e seu ecossistema de <em>agent skills</em>, demonstrando como a assistência supervisionada por agentes de inteligência artificial pode ser incorporada à rotina empírica. Concebido como artigo executável autoexemplificador, o projeto articula a organização de diretórios do Protocolo TIER 4.0, redação dinâmica em Quarto, controle de versão em Git e ambientes isolados via <code>renv</code>, ambientes virtuais Python, Docker e Dev Containers, estruturados em três níveis progressivos de adoção. Para orientar agentes de linguagem sem depender de pacotes específicos, o repositório reúne onze <em>skills</em> abertas em Markdown e YAML, coordenadas por quatro modos operacionais no <code>arte-protocol</code> e apoiadas por rotinas determinísticas de auditoria (<em>guardrails</em>). Duas demonstrações empíricas em R e Python ilustram uma proposta de arquitetura dupla a partir de um único arquivo-fonte: um manuscrito clássico em PDF para submissão e uma versão expandida em HTML com caixas colapsáveis de racional técnico abaixo dos outputs, incorporação de cadernos externos via <code>embed</code> e painéis visuais adaptáveis. Conclui-se que a mediação das <em>skills</em> reduz o atrito técnico e gera artefatos duráveis e auditáveis, enquanto o desenho metodológico e a supervisão crítica permanecem sob responsabilidade do pesquisador humano.</p>
 <p><strong>Palavras-chave:</strong> Ciência Aberta, Reprodutibilidade Computacional, Artigo Executável, Protocolo TIER 4.0, Agentes de IA, Agent Skills.</p>
 <p><strong>Como citar o artigo:</strong></p>
 <p>Rogers, P., &amp; Limongi, R. (2026). Artigo Reprodutível sobre como Escrever Artigos Reprodutíveis: Operacionalizando o Framework ARTE via Skills para Agentes de IA [Preprint]. SciELO Preprints.</p>
