@@ -9,15 +9,15 @@
 <p align="center">
   <a href="https://mybinder.org/v2/gh/phdpablo/arte/main"><img src="https://mybinder.org/badge_logo.svg" alt="Abrir no Binder"></a>
   <a href="https://codespaces.new/phdpablo/arte?ref=main"><img src="https://img.shields.io/badge/Codespaces-Open-blue?logo=github" alt="Abrir no Codespaces"></a>
-  <a href="https://bar.anpad.org.br/index.php/bar/article/view/722"><img src="https://img.shields.io/badge/Cite%20BAR%20Article-PDF-red" alt="Citar Artigo BAR"></a>
+  <a href="https://bar.anpad.org.br/index.php/bar/article/view/722"><img src="https://img.shields.io/badge/Artigo%20de%20refer%C3%AAncia-BAR-red" alt="Artigo metodológico de referência na BAR"></a>
   <a href="https://www.projecttier.org/tier-protocol/protocol-4-0/"><img src="https://img.shields.io/badge/TIER%20Protocol-4.0-green" alt="TIER Protocol 4.0"></a>
   <a href="https://phdpablo.github.io/arte/"><img src="https://img.shields.io/badge/GitHub%20Pages-Live%20Book-blue?logo=github" alt="GitHub Pages"></a>
   <a href="https://osf.io/njdq5/"><img src="https://img.shields.io/badge/OSF-10.17605/OSF.IO/NJDQ5-blue" alt="OSF"></a>
-  <a href="https://doi.org/10.5281/zenodo.17057679"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.17057679.svg" alt="Zenodo DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.17057679"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.17057679.svg" alt="DOI no Zenodo do projeto anterior, article-template" title="Depósito anterior — article-template"></a>
   <a href="https://creativecommons.org/licenses/by-nc/4.0/"><img src="https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg" alt="Licença"></a>
   <br>
-  <a href="https://www.r-project.org/"><img src="https://img.shields.io/badge/R-4.5.2%20%7C%204.4.2-276DC3?logo=r" alt="Versão do R"></a>
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python" alt="Versão do Python"></a>
+  <a href="https://www.r-project.org/"><img src="https://img.shields.io/badge/R-Docker%204.5.2%20%7C%20Binder%204.4.2-276DC3?logo=r" alt="R 4.5.2 no Docker e 4.4.2 no Binder"></a>
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python" alt="Python 3.12, versão de referência no Docker e no Binder"></a>
   <a href="https://quarto.org/"><img src="https://img.shields.io/badge/Quarto-1.9.37-447099?logo=quarto" alt="Versão do Quarto"></a>
   <a href="https://hub.docker.com/r/phdpablo/arte"><img src="https://img.shields.io/badge/Docker-phdpablo%2Farte%3A2.0-2496ED?logo=docker" alt="Docker Hub"></a>
   <a href="https://rstudio.github.io/renv/"><img src="https://img.shields.io/badge/renv-1.3.1-blue" alt="Versão do renv"></a>
@@ -132,7 +132,7 @@ O ARTE 2.0 acomoda distintos graus de maturidade técnica e demandas de infraest
        cd meu-artigo
        ```
   2. **Configuração do Host Nativo e Restauração de Dependências:**
-     - **Pré-requisitos no sistema:** Interpretadores locais instalados: [R](https://cloud.r-project.org/) (>= 4.4.0) com o pacote `renv`, [Python](https://www.python.org/) (>= 3.10) e [Quarto CLI](https://quarto.org/docs/get-started/) (>= 1.9.0);
+     - **Pré-requisitos no sistema:** Interpretadores locais instalados: [R](https://cloud.r-project.org/) (4.5.2, conforme `renv.lock`) com o pacote `renv`, [Python](https://www.python.org/) (3.12, versão de referência do projeto) e [Quarto CLI](https://quarto.org/docs/get-started/) (>= 1.9.0);
      - **No Ecossistema R:** Executa-se `Rscript -e "renv::restore()"` para reconstituir o ecossistema exato de pacotes a partir do `renv.lock`;
      - **No Ecossistema Python:** Cria-se o ambiente virtual isolado e instalam-se as bibliotecas listadas no manifesto:
        ```bash
@@ -383,20 +383,20 @@ Esse comando compila o projeto e sincroniza o livro interativo com o serviço Gi
 
 ### Arquivamento em Repositórios Científicos e Preprints
 
-O arquivamento e a disseminação do compêndio podem ser realizados em diferentes repositórios acadêmicos. As duas principais plataformas de referência exemplificadas no projeto ARTE 2.0 são:
+O ARTE 2.0 prevê o depósito do software no Zenodo e a publicação do preprint em português no SciELO Preprints.
 
 - **Zenodo (Preservação de Código, Dados e Emissão de DOI):**  
   Plataforma indicada para o depósito definitivo de versões estáveis (*releases*) do repositório no GitHub. A integração com o Zenodo emite um identificador persistente (DOI) citável tanto para os códigos quanto para os dados empíricos, garantindo atribuição acadêmica permanente. Para orientar e auditar esse processo, o compêndio disponibiliza a skill oficial **`zenodo-publish`**, que valida automaticamente os metadados (`CITATION.cff` e `.zenodo.json`) antes do arquivamento.
-- **Open Science Framework (OSF - Preprints e Guarda Permanente de Dados):**  
-  O OSF atua como repositório aberto para preservação de dados e, fundamentalmente, como intermediário de servidores de *preprints*. Essa plataforma permite depositar a versão preliminar do artigo com identificador persistente próprio, antecipando o acesso da comunidade científica aos achados da pesquisa e assegurando a precedência temporal enquanto a submissão formal tramita nos periódicos.
+- **SciELO Preprints.** O preprint em português será submetido separadamente e citará o DOI da versão do software usada no artigo.
+- **Open Science Framework (OSF).** O [projeto no OSF](https://osf.io/njdq5/) reúne materiais associados à proposta original do ARTE.
 
 ---
 
 ## Citação e Obras Vinculadas
 
-Ao utilizar o framework ARTE 2.0 como template em pesquisas empíricas, recomenda-se citar a publicação metodológica de referência:
+O DOI do software ARTE 2.0 e a referência do preprint em português serão acrescentados a esta seção após as respectivas publicações. O [DOI já disponível no Zenodo](https://doi.org/10.5281/zenodo.17057679) identifica o depósito anterior, associado ao repositório [`article-template`](https://github.com/phdpablo/article-template). O Terceiro Ato é a referência metodológica da proposta original.
 
-### Artigo Metodológico de Referência (O Terceiro Ato):
+### Artigo metodológico de referência na BAR
 > Rogers, P., & Limongi, R. (2025). Open Science in Three Acts: Foundations, Practice, and Implementation - Third Act. *BAR - Brazilian Administration Review*, *22*(3), e250162.  
 > DOI: [https://doi.org/10.1590/1807-7692bar2025250162](https://doi.org/10.1590/1807-7692bar2025250162)
 

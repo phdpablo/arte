@@ -1,3 +1,10 @@
+---
+format:
+  html:
+    pagetitle: "ARTE 2.0"
+    title-prefix: "ARTE 2.0"
+---
+
 # Resumo {#sec-abstract .unnumbered .unlisted}
 
 {{< include Article/00_abstract.qmd >}}

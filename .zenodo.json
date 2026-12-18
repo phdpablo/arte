@@ -1,0 +1,41 @@
+{
+  "title": "ARTE 2.0 — Article Reproducibility Template & Environment (edição em português)",
+  "upload_type": "software",
+  "description": "<p>O ARTE 2.0 é um template e ambiente para organizar, executar e publicar pesquisas computacionalmente reprodutíveis. O compêndio combina a estrutura do Protocolo TIER 4.0 com manuscritos dinâmicos em Quarto, ambientes de execução em R e Python e rotinas de verificação. As skills orientam agentes de IA nas tarefas do projeto sob supervisão do pesquisador. Esta release arquiva a edição em português, com o artigo demonstrativo e exemplos de análise em R e Python.</p>\n<p>O ARTE 2.0 deriva do <a href=\"https://github.com/phdpablo/article-template\">Article Template</a> e tem registro próprio. O <a href=\"https://github.com/phdpablo/arte/tree/6701e5ae9639318da4478e9c1f0072cea02b79d7\">template limpo em português</a> está disponível no GitHub como <a href=\"https://github.com/phdpablo/arte/archive/6701e5ae9639318da4478e9c1f0072cea02b79d7.zip\">ZIP do commit correspondente</a>.</p>",
+  "creators": [
+    {
+      "name": "Rogers, Pablo",
+      "orcid": "0000-0002-0093-3834",
+      "affiliation": "Universidade Federal de Uberlândia"
+    },
+    {
+      "name": "Limongi, Ricardo",
+      "orcid": "0000-0003-3231-7515",
+      "affiliation": "Universidade Federal de Goiás"
+    }
+  ],
+  "access_right": "open",
+  "license": "CC-BY-NC-4.0",
+  "version": "2.0.0",
+  "language": "por",
+  "keywords": [
+    "ciência aberta",
+    "reprodutibilidade computacional",
+    "compêndio de pesquisa",
+    "Quarto",
+    "agentes de IA"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.10443127",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/phdpablo/arte/tree/pt-v2.0.0",
+      "relation": "isIdenticalTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
+}

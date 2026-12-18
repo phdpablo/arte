@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Se você usar este software, cite esta versão do ARTE."
+type: software
+title: "ARTE 2.0 — Article Reproducibility Template & Environment (edição em português)"
+authors:
+  - family-names: Rogers
+    given-names: Pablo
+    orcid: https://orcid.org/0000-0002-0093-3834
+    affiliation: Universidade Federal de Uberlândia
+  - family-names: Limongi
+    given-names: Ricardo
+    orcid: https://orcid.org/0000-0003-3231-7515
+    affiliation: Universidade Federal de Goiás
+version: "2.0.0"
+license: CC-BY-NC-4.0
+repository-code: https://github.com/phdpablo/arte
+url: https://phdpablo.github.io/arte/
+abstract: >-
+  O ARTE 2.0 é um template e ambiente para organizar, executar e publicar pesquisas computacionalmente reprodutíveis. O compêndio combina a estrutura do Protocolo TIER 4.0 com manuscritos dinâmicos em Quarto, ambientes de execução em R e Python e rotinas de verificação. As skills orientam agentes de IA nas tarefas do projeto sob supervisão do pesquisador. Esta release arquiva a edição em português, com o artigo demonstrativo e exemplos de análise em R e Python.
+keywords:
+  - ciência aberta
+  - reprodutibilidade computacional
+  - compêndio de pesquisa
+  - Quarto
+  - agentes de IA
