@@ -4,7 +4,7 @@ A operacionalização prática da arquitetura descrita na @sec-architecture requ
 
 ## Taxonomia do ecossistema de skills {#sec-skills-taxonomy}
 
-No contexto da computação científica, uma *skill* define-se como um pacote estruturado de instruções procedimentais, restrições metodológicas e critérios de validação formulados para guiar agentes inteligentes na execução consistente de tarefas especializadas da pesquisa empírica [@dunn2026; @lulla2026]. A cada demanda, o agente mobiliza a especificação correspondente sem depender de orientações dispersas em chat, o que assegura uniformidade técnica e adesão rigorosa aos padrões do projeto.
+No contexto da computação científica, uma *skill* define-se como um pacote estruturado de instruções procedimentais, restrições metodológicas e critérios de validação formulados para guiar agentes inteligentes na execução consistente de tarefas especializadas da pesquisa empírica [@ren2026]. A cada demanda, o agente mobiliza a especificação correspondente sem depender de orientações dispersas em chat, o que assegura uniformidade técnica e adesão rigorosa aos padrões do projeto. Na pesquisa biomédica, por exemplo, @roberts2026 empregaram *skills* especializadas no OpenScientist e disponibilizaram registros de execução para que pesquisadores pudessem inspecionar as etapas da análise.
 
 O ecossistema do ARTE reúne onze *skills* articuladas por uma coordenação transversal e quatro camadas funcionais, conforme sintetizado na @tbl-agent-skills. A organização contempla desde o roteamento do fluxo de trabalho até convenções de estilo e qualidade de código nas duas principais linguagens (R e Python) utilizadas por cientistas sociais.
 
@@ -41,7 +41,7 @@ A quarta camada consolida a auditoria e a preservação perene da pesquisa. Por 
 
 A composição desse ecossistema fundamenta-se em uma estratégia de proveniência híbrida. As cinco habilidades nucleares (`arte-protocol`, `tier-protocol`, `git-research-patterns`, `renv-patterns` e `python-env-patterns`) foram concebidas e desenvolvidas pelos autores para operacionalizar as diretrizes do Protocolo TIER 4.0 e da CA em Ciências Sociais Aplicadas [@domingos2021]. Complementarmente, o projeto incorpora e adapta seis habilidades oriundas da comunidade internacional de desenvolvimento aberto voltadas à autoria, formatação, revisão de código e arquivamento. Essa integração absorve contribuições do software livre sem enfraquecer os preceitos metodológicos centrais da investigação.
 
-## Modos operacionais e a máquina de estados do arte-protocol {#sec-arte-modes}
+## Modos operacionais do arte-protocol {#sec-arte-modes}
 
 A coordenação das diferentes habilidades no fluxo de trabalho cotidiano apoia-se em uma lógica de detecção de estados (*state sensing*) gerenciada pelo `arte-protocol`. O coordenador avalia o grau de maturidade do projeto e a solicitação do pesquisador para ativar um de quatro modos operacionais bem definidos.
 
@@ -53,7 +53,7 @@ O Modo 3 (*Active Empirical Research*) rege o ciclo diário de investigação em
 
 O Modo 4 (*Publication Audit & Release*) conduz o fechamento editorial e o congelamento do projeto antes da submissão formal a periódicos ou repositórios públicos. O coordenador dispara a auditoria adversária de códigos, executa a compilação integral sem interface gráfica em contêiner Docker isolado, congela as dependências analíticas em novos snapshots e cria a tag anotada de controle de versão (como `v1.0.0-submitted`) para vincular o manuscrito aprovado a um estado histórico reprodutível.
 
-Essa divisão em modos operacionais exerce uma função computacional relevante na interação com agentes de IA. Conforme demonstrado empiricamente por @gloaguen2026 e @lulla2026, modelos de linguagem sofrem perda de aderência normativa quando expostos a conjuntos extensos e simultâneos de regras em janelas longas de contexto. Ao carregar exclusivamente as instruções pertinentes ao modo em execução, o `arte-protocol` previne a dispersão atencional do modelo, minimiza a ocorrência de alucinações e mantém estabilidade na execução das etapas de pesquisa.
+Essa divisão em modos operacionais exerce uma função computacional relevante na interação com agentes de IA. A forma de apresentar as *skills* ao agente pode afetar tanto o sucesso da tarefa quanto o custo de contexto [@ren2026]. No ARTE, o `arte-protocol` carrega as instruções pertinentes ao modo em execução para limitar o volume de orientações simultâneas.
 
 ## Cenários concretos de coordenação interativa {#sec-orchestration-scenarios}
 
@@ -69,7 +69,7 @@ No quarto cenário, referente à auditoria pré-submissão e ao arquivamento per
 
 ## Diagnóstico estrutural e independência tecnológica {#sec-diagnostic-independence}
 
-A segurança do fluxo de trabalho é complementada por ferramentas de inspeção objetiva integradas ao projeto. O `arte-protocol` incorpora o utilitário de diagnóstico `doctor_arte.py`, executável via linha de comando ou pelo próprio agente durante as sessões de pesquisa. Esse script inspeciona a integridade da hierarquia de diretórios, a consistência dos parâmetros declarados no `_quarto.yml`, o estado dos arquivos de travamento e a ausência de caminhos absolutos vazados, e retorna códigos de término booleanos (0 para conformidade e 1 para erros). Essa abordagem assegura que o agente tome decisões de ajuste ancorado em diagnósticos computacionais objetivos, e não em expectativas probabilísticas.
+A segurança do fluxo de trabalho é complementada por ferramentas de inspeção objetiva integradas ao projeto. O `arte-protocol` incorpora o utilitário de diagnóstico `doctor_arte.py`, executável via linha de comando ou pelo próprio agente durante as sessões de pesquisa. Esse script inspeciona a integridade da hierarquia de diretórios, a consistência dos parâmetros declarados no `_quarto.yml`, o estado dos arquivos de ambientes e a ausência de caminhos absolutos vazados, e retorna códigos de término booleanos (0 para conformidade e 1 para erros). Essa abordagem assegura que o agente tome decisões de ajuste ancorado em diagnósticos computacionais objetivos, e não em expectativas probabilísticas.
 
 Adicionalmente, a arquitetura destaca-se pela independência em relação a plataformas proprietárias de IA. Como as especificações de habilidades são formuladas em arquivos abertos de texto (`SKILL.md` em formato Markdown e YAML), o ARTE 2.0 opera com diferentes interfaces e modelos do ecossistema computacional, tais como Claude Code, Cursor, Codex, Google Antigravity entre outros. Como o repositório centraliza todas as regras de governança, o pesquisador usufrui da assistência agêntica sem transferir a custódia de seus dados para ambientes fechados e sem criar vínculos tecnológicos que impeçam a replicação futura de seu trabalho, inclusive se desejar migrar para uma solução de IA aberta.
 
