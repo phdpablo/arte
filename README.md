@@ -13,7 +13,7 @@
   <a href="https://www.projecttier.org/tier-protocol/protocol-4-0/"><img src="https://img.shields.io/badge/TIER%20Protocol-4.0-green" alt="TIER Protocol 4.0"></a>
   <a href="https://phdpablo.github.io/arte/"><img src="https://img.shields.io/badge/GitHub%20Pages-Live%20Book-blue?logo=github" alt="GitHub Pages"></a>
   <a href="https://osf.io/njdq5/"><img src="https://img.shields.io/badge/OSF-10.17605/OSF.IO/NJDQ5-blue" alt="OSF"></a>
-  <a href="https://doi.org/10.5281/zenodo.17057679"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.17057679.svg" alt="DOI no Zenodo do projeto anterior, article-template" title="Depósito anterior — article-template"></a>
+  <a href="https://doi.org/10.5281/zenodo.25394162"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25394162.svg" alt="DOI do software ARTE 2.0 no Zenodo"></a>
   <a href="https://creativecommons.org/licenses/by-nc/4.0/"><img src="https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg" alt="Licença"></a>
   <br>
   <a href="https://www.r-project.org/"><img src="https://img.shields.io/badge/R-Docker%204.5.2%20%7C%20Binder%204.4.2-276DC3?logo=r" alt="R 4.5.2 no Docker e 4.4.2 no Binder"></a>
@@ -394,7 +394,7 @@ O ARTE 2.0 prevê o depósito do software no Zenodo e a publicação do preprint
 
 ## Citação e Obras Vinculadas
 
-O DOI do software ARTE 2.0 e a referência do preprint em português serão acrescentados a esta seção após as respectivas publicações. O [DOI já disponível no Zenodo](https://doi.org/10.5281/zenodo.17057679) identifica o depósito anterior, associado ao repositório [`article-template`](https://github.com/phdpablo/article-template). O Terceiro Ato é a referência metodológica da proposta original.
+Para citar o compêndio em português, use o [DOI da versão 2.0.0](https://doi.org/10.5281/zenodo.25394163), associado à [release `pt-v2.0.0`](https://github.com/phdpablo/arte/releases/tag/pt-v2.0.0). O [DOI conceitual do ARTE 2.0](https://doi.org/10.5281/zenodo.25394162) reúne suas versões. O [depósito anterior](https://doi.org/10.5281/zenodo.17057679) está associado ao repositório [`article-template`](https://github.com/phdpablo/article-template). O Terceiro Ato é a referência metodológica da proposta original. A referência do preprint em português será incluída após a publicação no SciELO Preprints.
 
 ### Artigo metodológico de referência na BAR
 > Rogers, P., & Limongi, R. (2025). Open Science in Three Acts: Foundations, Practice, and Implementation - Third Act. *BAR - Brazilian Administration Review*, *22*(3), e250162.  
