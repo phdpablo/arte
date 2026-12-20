@@ -40,6 +40,9 @@ env/
 # ------------------------------------------------------------------------------
 .quarto/
 /.quarto/
+/_quarto-scielo.yml
+/.scielo/
+/_scielo/
 _book/
 _site/
 _temp/

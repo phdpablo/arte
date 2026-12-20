@@ -12,7 +12,6 @@
   <a href="https://bar.anpad.org.br/index.php/bar/article/view/722"><img src="https://img.shields.io/badge/Artigo%20de%20refer%C3%AAncia-BAR-red" alt="Artigo metodológico de referência na BAR"></a>
   <a href="https://www.projecttier.org/tier-protocol/protocol-4-0/"><img src="https://img.shields.io/badge/TIER%20Protocol-4.0-green" alt="TIER Protocol 4.0"></a>
   <a href="https://phdpablo.github.io/arte/"><img src="https://img.shields.io/badge/GitHub%20Pages-Live%20Book-blue?logo=github" alt="GitHub Pages"></a>
-  <a href="https://osf.io/njdq5/"><img src="https://img.shields.io/badge/OSF-10.17605/OSF.IO/NJDQ5-blue" alt="OSF"></a>
   <a href="https://doi.org/10.5281/zenodo.25394162"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25394162.svg" alt="DOI do software ARTE 2.0 no Zenodo"></a>
   <a href="https://creativecommons.org/licenses/by-nc/4.0/"><img src="https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg" alt="Licença"></a>
   <br>
@@ -383,7 +382,7 @@ Esse comando compila o projeto e sincroniza o livro interativo com o serviço Gi
 
 ### Arquivamento em Repositórios Científicos e Preprints
 
-O ARTE 2.0 prevê o depósito do software no Zenodo e a publicação do preprint em português no SciELO Preprints.
+O software ARTE 2.0 está arquivado no Zenodo. O preprint em português será publicado separadamente no SciELO Preprints.
 
 - **Zenodo (Preservação de Código, Dados e Emissão de DOI):**  
   Plataforma indicada para o depósito definitivo de versões estáveis (*releases*) do repositório no GitHub. A integração com o Zenodo emite um identificador persistente (DOI) citável tanto para os códigos quanto para os dados empíricos, garantindo atribuição acadêmica permanente. Para orientar e auditar esse processo, o compêndio disponibiliza a skill oficial **`zenodo-publish`**, que valida automaticamente os metadados (`CITATION.cff` e `.zenodo.json`) antes do arquivamento.
@@ -394,7 +393,10 @@ O ARTE 2.0 prevê o depósito do software no Zenodo e a publicação do preprint
 
 ## Citação e Obras Vinculadas
 
-Para citar o compêndio em português, use o [DOI da versão 2.0.0](https://doi.org/10.5281/zenodo.25394163), associado à [release `pt-v2.0.0`](https://github.com/phdpablo/arte/releases/tag/pt-v2.0.0). O [DOI conceitual do ARTE 2.0](https://doi.org/10.5281/zenodo.25394162) reúne suas versões. O [depósito anterior](https://doi.org/10.5281/zenodo.17057679) está associado ao repositório [`article-template`](https://github.com/phdpablo/article-template). O Terceiro Ato é a referência metodológica da proposta original. A referência do preprint em português será incluída após a publicação no SciELO Preprints.
+- **Software e compêndio em português.** Use o DOI [10.5281/zenodo.25394163](https://doi.org/10.5281/zenodo.25394163) para citar a [release `pt-v2.0.0`](https://github.com/phdpablo/arte/releases/tag/pt-v2.0.0). O DOI [10.5281/zenodo.25394162](https://doi.org/10.5281/zenodo.25394162), exibido no badge, reúne as versões do software.
+- **Preprint em português.** O artigo terá DOI próprio no SciELO Preprints. A referência será incluída nesta seção após a publicação.
+
+O [depósito anterior](https://doi.org/10.5281/zenodo.17057679) está associado ao repositório [`article-template`](https://github.com/phdpablo/article-template). O Terceiro Ato é a referência metodológica da proposta original.
 
 ### Artigo metodológico de referência na BAR
 > Rogers, P., & Limongi, R. (2025). Open Science in Three Acts: Foundations, Practice, and Implementation - Third Act. *BAR - Brazilian Administration Review*, *22*(3), e250162.  
